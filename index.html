@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Импровизаторы</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#211d36;color:#fff;font-family:monospace}
+button{font:inherit;cursor:pointer;border:2px solid #fff;background:#676ab1;color:white;padding:12px;border-radius:5px}
+button:active{transform:translateY(2px)}
+button:disabled{opacity:.4;cursor:default}
+.screen{max-width:900px;margin:auto;padding:20px}
+h1,h2{text-align:center;color:#e8dfff}
+.panel{background:#393451;border:3px solid #948ed8;padding:15px;margin:12px 0;border-radius:6px}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.person{text-align:left;min-height:75px}
+.person.selected{border:3px solid #ffe58a;background:#514b78}
+.stats{font-size:12px;line-height:1.8;color:#ddd}
+.bar{height:13px;background:#211d36;border:1px solid #aaa;margin:6px 0}
+.fill{height:100%;background:#a5df9a;width:50%;transition:width .3s}
+.audience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.spectator{background:#514b78;padding:12px;border:2px solid #948ed8;border-radius:5px;cursor:pointer}
+.spectator.selected{border:3px solid #ffe58a}
+.stage{background:#76518c;border:4px solid #d4a4e8;padding:18px;text-align:center;min-height:125px}
+.stage .emoji{font-size:38px}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.small{font-size:12px;color:#d7d2ed}
+#message{min-height:42px;color:#ffe58a;text-align:center;padding:10px}
+@media(max-width:480px){
+.screen{padding:10px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.person{font-size:12px;padding:8px}
+}
+</style>
+</head>
+<body>
+<main class="screen">
+
+<section id="home">
+<h1>🎭 ИМПРОВИЗАТОРЫ</h1>
+<div class="panel">
+<p style="text-align:center">Твоя задача — рассмешить весь зал!</p>
+<p style="text-align:center">У тебя есть три минуты. Выбирай зрителей, подбирай подходящий юмор и набирай счастье зала.</p>
+<p style="text-align:center">🏆 Рекорд: <b id="record">0%</b></p>
+<button style="width:100%" onclick="showSelection()">НАЧАТЬ ИГРУ</button>
+</div>
+</section>
+
+<section id="selection" class="hidden">
+<h2>Выбери комика</h2>
+<div id="characters" class="grid"></div>
+<button style="width:100%;margin-top:15px" onclick="startGame()">ВЫЙТИ НА СЦЕНУ</button>
+</section>
+
+<section id="game" class="hidden">
+<div class="panel">
+<div style="display:flex;justify-content:space-between">
+<b id="heroName">Комик</b>
+<b id="timer">03:00</b>
+</div>
+<div class="small">Счастье всего зала</div>
+<div class="bar"><div id="totalBar" class="fill"></div></div>
+<div id="totalText" style="text-align:center">0%</div>
+</div>
+
+<div class="stage">
+<div class="emoji" id="heroEmoji">🎤</div>
+<b id="stageName">Ты на сцене!</b>
+<div class="small">Выбери зрителя и попробуй его рассмешить</div>
+</div>
+
+<div class="panel">
+<h3>Зрители</h3>
+<div class="audience" id="audience"></div>
+</div>
+
+<div class="panel">
+<h3>Выбери тип шутки</h3>
+<div class="actions" id="jokes">
+<button onclick="makeJoke('intellect')">🧠 Интеллектуальная</button>
+<button onclick="makeJoke('absurd')">🌀 Абсурдная</button>
+<button onclick="makeJoke('sarcasm')">😏 Сарказм</button>
+<button onclick="makeJoke('simple')">🤡 Бытовая / простая</button>
+<button onclick="makeJoke('emotional')">❤️ Эмоциональная</button>
+</div>
+<div id="message">Сначала выбери зрителя!</div>
+</div>
+<button style="width:100%" onclick="endGame()">ЗАВЕРШИТЬ ИГРУ</button>
+</section>
+
+<section id="result" class="hidden">
+<h1>🎬 КОНЕЦ ВЫСТУПЛЕНИЯ</h1>
+<div class="panel" style="text-align:center">
+<h2 id="resultTitle">Результат</h2>
+<div style="font-size:42px" id="resultScore">0%</div>
+<p id="resultDescription"></p>
+<p>Твой рекорд: <b id="resultRecord"></b></p>
+<button style="width:100%" onclick="showSelection()">ИГРАТЬ ЕЩЁ</button>
+<button style="width:100%;margin-top:10px" onclick="showHome()">В ГЛАВНОЕ МЕНЮ</button>
+</div>
+</section>
+</main>
+
+<script>
+const characters = [
+{name:"Денис",emoji:"😎",s:[9,5,3,7,3]},
+{name:"Яна",emoji:"😏",s:[5,3,5,9,5]},
+{name:"Андрей",emoji:"🎭",s:[9,5,7,5,7]},
+{name:"Слава",emoji:"🙂",s:[6,5,5,5,5]},
+{name:"Даша",emoji:"🤪",s:[7,3,9,7,5]},
+{name:"Даша Экзотика",emoji:"🦋",s:[7,3,7,5,6]},
+{name:"Алла",emoji:"🤓",s:[5,9,7,3,5]},
+{name:"Катя",emoji:"✨",s:[6,7,3,3,9]},
+{name:"Оля",emoji:"😄",s:[7,7,5,7,7]},
+{name:"Вика",emoji:"🙄",s:[7,5,1,7,5]}
+];
+const statNames=["Харизма","Интеллект","Абсурдность","Сарказм","Сыгранность"];
+const jokeNames={
+intellect:"Интеллектуальная",absurd:"Абсурдная",
+sarcasm:"Сарказм",simple:"Бытовая / простая",
+emotional:"Эмоциональная"
+};
+const jokeStats={
+intellect:1,absurd:2,sarcasm:3,simple:0,emotional:0
+};
+const types=Object.keys(jokeNames);
+const preferences=["intellect","absurd","sarcasm","simple","emotional"];
+let hero=null,selected=-1,audience=[],time=180,interval=null,ended=false;
+let record=Number(localStorage.getItem("improvRecord")||0);
+
+document.getElementById("record").textContent=record+"%";
+
+function show(id){
+["home","selection","game","result"].forEach(x=>
+document.getElementById(x).classList.toggle("hidden",x!==id));
+}
+function showHome(){show("home")}
+function showSelection(){
+show("selection");
+document.getElementById("characters").innerHTML=characters.map((c,i)=>
+`<button class="person ${hero===c?"selected":""}" onclick="chooseHero(${i})">
+<b>${c.emoji} ${c.name}</b>
+<div class="stats">${c.s.map((v,j)=>statNames[j]+": "+v).join(" · ")}</div>
+</button>`).join("");
+}
+function chooseHero(i){
+hero=characters[i];
+showSelection();
+}
+function startGame(){
+if(!hero){hero=characters[0]}
+time=180;selected=-1;ended=false;
+audience=Array.from({length:4},(_,i)=>({
+name:["Зритель №1","Зритель №2","Зритель №3","Зритель №4"][i],
+pref:preferences[Math.floor(Math.random()*preferences.length)],
+happy:35,last:0
+}));
+document.getElementById("heroName").textContent=hero.name;
+document.getElementById("heroEmoji").textContent=hero.emoji;
+document.getElementById("stageName").textContent=hero.name+" на сцене";
+show("game");renderAudience();renderScore();renderTimer();
+clearInterval(interval);
+interval=setInterval(tick,1000);
+}
+function renderAudience(){
+document.getElementById("audience").innerHTML=audience.map((a,i)=>
+`<div class="spectator ${selected===i?"selected":""}" onclick="selectAudience(${i})">
+<b>${["👩","🧔","👨","👵"][i]} ${a.name}</b>
+<div class="small">Любит: ${jokeNames[a.pref]}</div>
+<div class="bar"><div class="fill" style="width:${a.happy}%"></div></div>
+<div class="small">Счастье: ${Math.round(a.happy)}%</div>
+<div class="small">${a.happy<20?"😴 Скучает":a.happy>75?"😂 В восторге":"🙂 Слушает"}</div>
+</div>`).join("");
+}
+function selectAudience(i){
+if(ended)return;
+selected=i;renderAudience();
+document.getElementById("message").textContent="Выбран "+audience[i].name+". Какую шутку расскажем?";
+}
+function makeJoke(type){
+if(ended)return;
+if(selected<0){
+document.getElementById("message").textContent="Сначала выбери зрителя!";
+return;
+}
+const a=audience[selected];
+const statIndex=jokeStats[type];
+const stat=hero.s[statIndex];
+let power=5+(stat-5)*1.2+hero.s[0]*0.35;
+if(a.pref===type)power+=12;
+else power-=2;
+power+=(Math.random()*5);
+a.happy=Math.max(0,Math.min(100,a.happy+power));
+a.last=0;
+document.getElementById("message").textContent=
+a.pref===type?"😂 Попал прямо в его чувство юмора!":"🙂 Шутка сработала не идеально.";
+selected=-1;
+renderAudience();renderScore();
+if(audience.every(x=>x.happy>=100)){endGame(true)}
+}
+function renderScore(){
+const score=Math.round(audience.reduce((sum,a)=>sum+a.happy,0)/4);
+document.getElementById("totalBar").style.width=score+"%";
+document.getElementById("totalText").textContent=score+"%";
+}
+function renderTimer(){
+const m=Math.floor(time/60),s=time%60;
+document.getElementById("timer").textContent=
+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+function tick(){
+if(ended)return;
+time--;renderTimer();
+audience.forEach(a=>{
+a.last++;
+if(a.last>=7){
+a.happy=Math.max(0,a.happy-1.5);
+}
+});
+renderAudience();renderScore();
+if(time<=0)endGame();
+}
+function endGame(won=false){
+if(ended)return;
+ended=true;clearInterval(interval);
+const score=Math.round(audience.reduce((sum,a)=>sum+a.happy,0)/4);
+if(score>record){
+record=score;localStorage.setItem("improvRecord",record);
+}
+show("result");
+document.getElementById("resultTitle").textContent=won?"Зал покорён!":"Выступление окончено";
+document.getElementById("resultScore").textContent=score+"%";
+document.getElementById("resultDescription").textContent=
+won?"Все зрители счастливы!":"Средний уровень счастья зала по окончании игры.";
+document.getElementById("resultRecord").textContent=record+"%";
+}
+</script>
+</body>
+</html>
