@@ -3,912 +3,674 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#171329">
-<title>Импровизаторы — Comedy Game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Смешно? — Импровизационная игра</title>
 <style>
 :root {
-  --bg:#171329; --panel:#29233f; --panel2:#39304f;
-  --violet:#a394d8; --gold:#f3d184; --pink:#e994b5;
-  --green:#9bdfa5; --text:#f5efff; --muted:#b9adc9;
+  --purple:#676AB1;
+  --lilac:#948ED8;
+  --light:#EAE8F8;
+  --ink:#29263C;
+  --cream:#FFF7E8;
+  --green:#8BCB9A;
+  --red:#E77D83;
+  --gold:#F4C96B;
 }
-* { box-sizing:border-box }
-body {
-  margin:0; background:radial-gradient(ellipse at 50% 0%,#45315c 0%,transparent 55%),var(--bg);
-  color:var(--text); font-family:"Courier New",monospace;
+*{box-sizing:border-box}
+body{
+  margin:0;background:#242238;color:var(--cream);
+  font-family:system-ui,-apple-system,sans-serif;
 }
-button { font:inherit; color:inherit; cursor:pointer }
-button:disabled { opacity:.45; cursor:not-allowed }
-.hidden { display:none!important }
-.screen { width:min(1050px,100%); margin:auto; padding:12px }
-h1,h2 { color:#f6e8ff; text-align:center }
-h1 { font-size:clamp(28px,6vw,55px); text-shadow:4px 4px #714b83 }
-h2 { font-size:22px }
-.btn {
-  background:#7565aa; border:3px solid #c6b4ec; padding:12px 17px;
-  font-weight:bold; box-shadow:3px 3px #100d1c;
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.app{max-width:1050px;margin:auto;padding:14px}
+header{text-align:center;padding:8px 0 14px}
+h1{margin:0;font-size:clamp(25px,5vw,42px);letter-spacing:2px}
+.subtitle{color:#c5c0e9;font-size:13px;margin-top:4px}
+.panel{
+  background:#34314d;border:2px solid #565276;border-radius:14px;
+  padding:12px;margin-bottom:12px;
 }
-.btn.alt { background:#39304f; border-color:#9586b9 }
-.btn:hover { background:#9280c9 }
-.muted { color:var(--muted); font-size:11px }
-.center { text-align:center }
-.label { font-size:10px; color:var(--muted); letter-spacing:2px }
-.bar { height:11px; background:#100d1c; border:2px solid #887ba5; overflow:hidden }
-.bar>div { height:100%; width:50%; transition:width .3s }
-.happy>div { background:linear-gradient(90deg,#78bb83,#b7ed9f) }
-.energy>div { background:linear-gradient(90deg,#c18c59,#f5d18b) }
-.mood>div { background:linear-gradient(90deg,#9c72bd,#e7a5d3) }
-.card { background:var(--panel); border:3px solid #6e608f; padding:12px }
-
-/* Главное меню */
-.menu {
-  min-height:90vh; display:flex; flex-direction:column;
-  justify-content:center; align-items:center; text-align:center;
+.hidden{display:none!important}
+.section-title{font-weight:800;margin-bottom:10px;color:#fff}
+.characters{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px
 }
-.logo { font-size:clamp(35px,8vw,68px); line-height:1.05; letter-spacing:2px }
-.tagline { letter-spacing:4px; color:#d7c5e9; font-size:12px; margin:14px }
-.menu-theater {
-  width:100%; max-width:700px; height:250px; position:relative;
-  overflow:hidden; margin:20px auto 28px; border:5px solid #a88ac9;
-  background:linear-gradient(#29213e 0 70%,#744c70 70%);
+.character-choice{
+  background:#45415f;border:2px solid #69648d;border-radius:10px;
+  color:white;padding:9px 4px;min-height:72px;font-size:12px;
 }
-.menu-theater:before,.menu-theater:after {
-  content:""; position:absolute; top:0; bottom:0; width:18%; z-index:3;
-  background:repeating-linear-gradient(90deg,#592345 0 12px,#873e68 12px 24px);
+.character-choice.selected{border-color:var(--gold);background:#625b83}
+.character-choice strong{display:block;font-size:14px;margin-bottom:3px}
+.character-choice small{color:#d5d0ec}
+.primary{
+  border:0;background:var(--gold);color:#342b35;font-weight:900;
+  padding:13px 22px;border-radius:10px;width:100%;margin-top:12px
 }
-.menu-theater:before { left:0 }
-.menu-theater:after { right:0 }
-.spotlight {
-  position:absolute; inset:0 20%; background:linear-gradient(#fff4c655,transparent);
-  clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.hud{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px
 }
-.menu-hero { position:absolute; bottom:25px; left:50%; transform:translateX(-50%); z-index:2; font-size:75px }
-.menu-floor { position:absolute; bottom:0; height:30px; width:100%; background:repeating-linear-gradient(90deg,#8e5278 0 35px,#a96889 35px 70px) }
-.menu-actions { display:grid; gap:12px; width:min(350px,100%) }
-
-/* Выбор персонажа */
-.characters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px }
-.character {
-  display:flex; align-items:flex-start; gap:9px; background:#302943;
-  border:3px solid #66577f; padding:10px; text-align:left; min-height:115px;
+.stat{
+  background:#34314d;border:1px solid #565276;border-radius:10px;
+  padding:8px;text-align:center;min-width:0
 }
-.character.selected { border-color:var(--gold); background:#4a3c5e }
-.avatar {
-  width:53px; height:53px; flex-shrink:0; display:grid; place-items:center;
-  font-size:32px; background:#59496f; border:3px solid #c4a5dc;
-  box-shadow:3px 3px #171329;
+.stat-label{font-size:10px;color:#c7c2e5;text-transform:uppercase;letter-spacing:.5px}
+.stat-value{font-size:19px;font-weight:900;margin-top:2px}
+.meter{height:7px;background:#211f32;border-radius:8px;overflow:hidden;margin-top:5px}
+.meter-fill{height:100%;width:50%;background:var(--green);transition:width .25s}
+.scene-wrap{
+  position:relative;background:#171629;border:3px solid #625d8b;
+  border-radius:14px;overflow:hidden;
 }
-.character-name { font-weight:bold; color:#ffe6a9; margin-bottom:5px }
-.statline { font-size:10px; color:#cfc2df; line-height:1.6 }
-.statline b { color:#f5dda2 }
-.select-actions { display:grid; gap:10px; margin-top:16px }
-
-/* Игровой интерфейс */
-.hud {
-  display:grid; grid-template-columns:85px 1fr 1fr; gap:9px; align-items:center;
-  background:var(--panel); border:3px solid #796a9d; padding:8px; margin-bottom:9px;
+#scene{display:block;width:100%;height:auto}
+.scene-hint{
+  text-align:center;font-size:11px;color:#c9c5e5;padding:7px;
+  background:#302d48
 }
-.timer { font-size:22px; color:var(--gold); font-weight:bold }
-.hud-value { font-size:14px; font-weight:bold }
-.hud-block { min-width:0 }
-.hud-block .label { margin-bottom:4px }
-.game-layout { border:4px solid #a88ac9; background:#211a32; overflow:hidden }
-.stage-area {
-  position:relative; min-height:245px; overflow:hidden;
-  background:linear-gradient(#29213e 0 65%,#70486e 65% 100%);
+svg text{font-family:system-ui,sans-serif;user-select:none}
+.person{cursor:pointer}
+.person:focus{outline:none}
+.person .hit{fill:transparent;stroke:transparent;stroke-width:4}
+.person:focus .hit{stroke:var(--gold)}
+.audience{cursor:pointer}
+.audience:focus{outline:none}
+.audience:focus .audience-outline{stroke:var(--gold);stroke-width:5}
+.event-mark{font-size:24px;font-weight:900;pointer-events:none}
+.event-banner{
+  margin-top:9px;padding:10px;border-radius:10px;
+  background:#45415f;border:1px solid #77719d;font-size:13px;
+  text-align:center;min-height:42px
 }
-.stage-light {
-  position:absolute; top:0; left:50%; transform:translateX(-50%);
-  width:65%; height:100%; background:linear-gradient(180deg,#fff3c755,transparent);
-  clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);
+.event-banner.idea{border-color:var(--gold);color:#ffe5a2}
+.event-banner.debuff{border-color:var(--red);color:#ffc4c4}
+.event-banner.helping{border-color:var(--green);color:#c5f2ce}
+.actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px
 }
-.curtain {
-  position:absolute; z-index:4; top:0; bottom:0; width:8%;
-  background:repeating-linear-gradient(90deg,#592345 0 12px,#873e68 12px 24px);
+.action-btn{
+  border:1px solid #77719d;background:#45415f;color:white;
+  border-radius:9px;padding:10px;font-size:13px;font-weight:700
 }
-.curtain.left { left:0 }
-.curtain.right { right:0 }
-.stage-sign {
-  position:absolute; top:8px; left:0; right:0; text-align:center;
-  color:#f3d18c; font-size:10px; letter-spacing:3px;
+.action-btn:disabled{opacity:.4;cursor:not-allowed}
+.log{
+  max-height:125px;overflow:auto;font-size:12px;line-height:1.5;
+  color:#d7d2ef;padding-left:18px;margin:5px 0 0
 }
-.stage-floor {
-  position:absolute; bottom:0; left:0; right:0; height:25px;
-  background:repeating-linear-gradient(90deg,#8e5278 0 35px,#a96889 35px 70px);
-}
-.hero-stage {
-  position:absolute; bottom:19px; left:50%; transform:translateX(-50%);
-  text-align:center; z-index:3;
-}
-.hero-stage .avatar { width:68px; height:68px; font-size:42px; margin:auto }
-.hero-stage .character-name { background:#29213e; padding:4px 7px; margin-top:5px; font-size:11px }
-.hero-mic { position:absolute; right:-20px; top:9px; font-size:22px }
-.coworkers {
-  position:absolute; bottom:22px; left:9%; right:9%; display:flex;
-  justify-content:space-around; align-items:flex-end; flex-wrap:wrap; gap:2px; z-index:2;
-}
-.coworker {
-  position:relative; text-align:center; cursor:pointer; min-width:35px;
-  padding:2px 3px; border:1px solid transparent; border-radius:3px;
-  background:#241b36aa;
-}
-.coworker-face { font-size:25px; display:block; filter:drop-shadow(2px 2px #25192d) }
-.coworker small { display:block; font-size:7px; color:#eee1f3; white-space:nowrap }
-.coworker.active { outline:2px solid var(--pink); background:#6b345b }
-.coworker.idea-active { outline:2px solid var(--gold); background:#65502d }
-.coworker-alert {
-  position:absolute; top:-19px; left:50%; transform:translateX(-50%);
-  background:var(--gold); color:#31213c; padding:2px 4px;
-  font-weight:bold; font-size:11px; white-space:nowrap; animation:bob .6s infinite alternate;
-}
-@keyframes bob { to { margin-top:-4px } }
-
-/* Зрители */
-.audience-area { padding:9px; background:#211a32 }
-.audience-title { text-align:center; color:var(--gold); letter-spacing:3px; font-size:11px; margin-bottom:8px }
-.audience { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px }
-.spectator {
-  min-width:0; cursor:pointer; text-align:center; background:#39304f;
-  border:3px solid #685b83; padding:7px 3px; transition:background .2s,border-color .2s;
-}
-.spectator:active { transform:translateY(1px) }
-.spectator:hover { border-color:#bca6d9 }
-.spectator-face { font-size:29px; display:block; margin:2px }
-.spectator-name { font-size:9px; display:block }
-.preference { font-size:8px; color:#d1c3df; min-height:20px; margin-top:4px }
-.happy-label { font-size:9px; color:#f5dda2 }
-.spectator .bar { margin:5px 0 }
-.spectator .bar>div { background:linear-gradient(90deg,#72b780,#b6eea1) }
-.reaction { font-size:9px; min-height:14px; color:#e6d8ed }
-.click-hint { text-align:center; color:#d8c9e7; font-size:10px; padding:7px 2px 0 }
-.status-row { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:9px }
-.resource { background:var(--panel); border:2px solid #66577f; padding:8px; min-width:0 }
-.resource-head { display:flex; justify-content:space-between; gap:4px; font-size:10px; margin-bottom:5px }
-.resource-head b { color:var(--gold) }
-#message { min-height:33px; text-align:center; padding:9px 4px; color:#ffe19a; font-size:11px }
-.event-panel { display:none; margin-top:8px; padding:10px; text-align:center }
-.event-panel.show { display:block }
-.idea-panel { background:#51452d; border:3px solid var(--gold) }
-.debuff-panel { background:#542f49; border:3px solid var(--pink) }
-.event-title { font-weight:bold }
-.progress { height:9px; background:#211329; margin-top:8px; border:1px solid #d59ab6 }
-.progress>div { height:100%; width:0%; background:#f2bdce }
-.bottom-actions { display:flex; justify-content:center; margin-top:9px }
-
-/* Результат */
-.result-box {
-  text-align:center; background:var(--panel); border:4px solid var(--violet);
-  box-shadow:5px 5px #0d0a18; padding:23px;
-}
-.big-score { font-size:clamp(45px,10vw,72px); color:var(--gold); font-weight:bold }
-.result-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:18px 0 }
-.result-stat { background:#403653; padding:12px }
-.result-stat b { display:block; font-size:21px; color:var(--gold); margin-top:5px }
-.result-actions { display:grid; gap:10px; margin-top:18px }
-
-@media(max-width:600px) {
-  .screen { padding:6px }
-  .hud { grid-template-columns:67px 1fr 1fr; gap:5px; padding:6px }
-  .timer { font-size:19px }
-  .stage-area { min-height:205px }
-  .hero-stage .avatar { width:57px; height:57px; font-size:35px }
-  .coworkers { left:8%; right:8%; bottom:21px; gap:1px 0 }
-  .coworker { min-width:30px; padding:1px }
-  .coworker-face { font-size:20px }
-  .coworker small { font-size:6px }
-  .audience-area { padding:6px }
-  .audience { gap:4px }
-  .spectator { padding:4px 2px }
-  .spectator-face { font-size:24px }
-  .spectator-name { font-size:8px }
-  .preference { font-size:7px; min-height:18px }
-  .reaction { font-size:8px }
-  .characters { gap:6px }
-  .character { padding:7px; min-height:105px; gap:6px }
-  .character .avatar { width:42px; height:42px; font-size:25px }
-  .character-name { font-size:10px }
-  .statline { font-size:8px }
-  .status-row { gap:4px }
-  .resource { padding:6px }
-  .resource-head { font-size:8px }
-}
-@media(max-height:730px) and (max-width:600px) {
-  .screen { padding:4px }
-  .hud { margin-bottom:5px }
-  .stage-area { min-height:175px }
-  .hero-stage .avatar { width:49px; height:49px; font-size:30px }
-  .coworker-face { font-size:17px }
-  .audience-area { padding:4px }
-  .spectator-face { font-size:21px }
-  .spectator { padding:2px }
-  .audience-title { margin-bottom:4px }
-  .preference { margin-top:2px; min-height:15px }
-  .spectator .bar { margin:3px 0 }
-  .status-row { margin-top:5px }
-  .resource { padding:4px }
-}
-@media(max-width:360px) {
-  .audience { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .characters { grid-template-columns:1fr }
-  .stage-area { min-height:190px }
+.log li{margin-bottom:3px}
+.result{text-align:center;padding:18px}
+.result h2{font-size:28px;margin:5px}
+.result-score{font-size:48px;font-weight:950;color:var(--gold)}
+.result button{margin-top:10px}
+footer{text-align:center;color:#8f8aa9;font-size:10px;padding:14px}
+@media(max-width:600px){
+  .app{padding:8px}
+  header{padding:4px 0 9px}
+  .panel{padding:9px}
+  .characters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .character-choice{min-height:56px}
+  .hud{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .stat{padding:6px 3px}
+  .stat-label{font-size:8px;letter-spacing:0}
+  .stat-value{font-size:15px}
+  .scene-wrap{border-width:2px}
+  .scene-hint{font-size:10px;padding:6px 3px}
+  .actions{gap:5px}
+  .action-btn{font-size:11px;padding:9px 4px}
 }
 </style>
 </head>
 <body>
-<main class="screen">
+<div class="app">
+<header>
+  <h1>СМЕШНО?</h1>
+  <div class="subtitle">Три минуты. Четыре зрителя. Одна задача — рассмешить зал.</div>
+</header>
 
-<section id="home" class="menu">
-  <div class="logo">ИМПРО<span style="color:var(--gold)">ВИЗАТОРЫ</span></div>
-  <div class="tagline">THE COMEDY GAME</div>
-  <div class="menu-theater">
-    <div class="spotlight"></div>
-    <div class="menu-hero">🎤</div>
-    <div class="menu-floor"></div>
-  </div>
-  <div class="menu-actions">
-    <button class="btn" onclick="showSelection()">▶ НАЧАТЬ ВЫСТУПЛЕНИЕ</button>
-    <button class="btn alt" onclick="showRecords()">🏆 МОИ РЕКОРДЫ</button>
-  </div>
-  <p class="muted" style="margin-top:24px">ОДИН КОМИК. ЧЕТЫРЕ ЗРИТЕЛЯ. ТРИ МИНУТЫ.</p>
+<section id="startScreen" class="panel">
+  <div class="section-title">Выбери комика</div>
+  <div id="characterChoices" class="characters"></div>
+  <button id="startButton" class="primary">ВЫЙТИ НА СЦЕНУ</button>
 </section>
 
-<section id="selection" class="hidden">
-  <h2>ВЫБЕРИ СВОЕГО КОМИКА</h2>
-  <p class="muted center">У каждого свой стиль и свои сильные стороны</p>
-  <div id="characters" class="characters"></div>
-  <div class="select-actions">
-    <button class="btn" onclick="startGame()">🎤 ВЫЙТИ НА СЦЕНУ</button>
-    <button class="btn alt" onclick="showHome()">НАЗАД</button>
-  </div>
-</section>
-
-<section id="game" class="hidden">
+<section id="gameScreen" class="hidden">
   <div class="hud">
-    <div>
-      <div class="label">ОСТАЛОСЬ</div>
-      <div id="timer" class="timer">03:00</div>
+    <div class="stat">
+      <div class="stat-label">Время</div>
+      <div class="stat-value" id="timer">3:00</div>
     </div>
-    <div class="hud-block">
-      <div class="label">СЧАСТЬЕ ЗАЛА</div>
-      <div class="hud-value" id="totalText">40%</div>
-      <div class="bar happy"><div id="totalBar"></div></div>
+    <div class="stat">
+      <div class="stat-label">Счастье зала</div>
+      <div class="stat-value" id="totalHappiness">0%</div>
+      <div class="meter"><div class="meter-fill" id="totalMeter"></div></div>
     </div>
-    <div class="hud-block">
-      <div class="label">НАСТРОЕНИЕ</div>
-      <div class="hud-value" id="moodText">100%</div>
-      <div class="bar mood"><div id="moodBar"></div></div>
+    <div class="stat">
+      <div class="stat-label">Энергия</div>
+      <div class="stat-value" id="energyValue">100%</div>
+      <div class="meter"><div class="meter-fill" id="energyMeter"></div></div>
     </div>
-  </div>
-
-  <div class="game-layout">
-    <div class="stage-area">
-      <div class="stage-light"></div>
-      <div class="stage-sign">★ СЕГОДНЯ НА СЦЕНЕ ★</div>
-      <div class="curtain left"></div>
-      <div class="curtain right"></div>
-      <div class="coworkers" id="coworkers"></div>
-      <div class="hero-stage">
-        <div class="avatar" id="heroAvatar">🎤</div>
-        <span class="hero-mic">🎙️</span>
-        <div class="character-name" id="heroName">Комик</div>
-      </div>
-      <div class="stage-floor"></div>
-    </div>
-
-    <div class="audience-area">
-      <div class="audience-title">ЗРИТЕЛЬНЫЙ ЗАЛ</div>
-      <div class="audience" id="audience"></div>
-      <div class="click-hint">👆 НАЖМИ НА ЗРИТЕЛЯ, ЧТОБЫ РАССКАЗАТЬ ЕМУ ШУТКУ</div>
+    <div class="stat">
+      <div class="stat-label">Уверенность</div>
+      <div class="stat-value" id="confidenceValue">50%</div>
+      <div class="meter"><div class="meter-fill" id="confidenceMeter"></div></div>
     </div>
   </div>
 
-  <div class="status-row">
-    <div class="resource">
-      <div class="resource-head"><span>⚡ ЭНЕРГИЯ</span><b id="energyText">100%</b></div>
-      <div class="bar energy"><div id="energyBar"></div></div>
-    </div>
-    <div class="resource">
-      <div class="resource-head"><span>🎭 УВЕРЕННОСТЬ</span><b id="confidenceText">100%</b></div>
-      <div class="bar mood"><div id="confidenceBar"></div></div>
-    </div>
-    <div class="resource">
-      <div class="resource-head"><span>🤝 СЫГРАННОСТЬ</span><b id="chemistryText">5</b></div>
-      <div class="bar"><div id="chemistryBar"></div></div>
-    </div>
+  <div class="stat" style="margin-bottom:9px">
+    <div class="stat-label">Настроение комика</div>
+    <div class="stat-value" id="moodValue">Нормальное</div>
   </div>
 
-  <div id="message">Нажми на зрителя — комик сам подберёт шутку!</div>
+  <div class="scene-wrap">
+    <svg id="scene" viewBox="0 0 1000 700" role="group" aria-label="Театральная сцена с комиками и зрителями">
+      <defs>
+        <pattern id="floorPattern" width="24" height="24" patternUnits="userSpaceOnUse">
+          <rect width="24" height="24" fill="#5c4260"/>
+          <rect width="12" height="12" fill="#654b68"/>
+          <rect x="12" y="12" width="12" height="12" fill="#654b68"/>
+        </pattern>
+        <linearGradient id="spotlight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff4bd" stop-opacity=".30"/>
+          <stop offset="1" stop-color="#fff4bd" stop-opacity=".02"/>
+        </linearGradient>
+      </defs>
 
-  <div class="event-panel idea-panel" id="ideaPanel">
-    <div class="event-title">💡 КОЛЛЕГА ПРИДУМАЛ ШУТКУ!</div>
-    <p id="ideaText" class="muted">Нажми на коллегу с лампочкой, чтобы рассказать совместную шутку.</p>
-    <div class="muted" id="ideaCountdown"></div>
+      <!-- Театр и занавес -->
+      <rect width="1000" height="700" fill="#171629"/>
+      <rect x="0" y="0" width="1000" height="35" fill="#3c294d"/>
+      <path d="M0 0 H1000 V420 Q900 380 820 420 Q700 380 600 420 Q500 380 400 420 Q300 380 180 420 Q80 380 0 420Z" fill="#783c58"/>
+      <path d="M0 0 Q130 80 90 420 Q160 390 190 420 Q220 150 170 0Z" fill="#9b4b67"/>
+      <path d="M1000 0 Q870 80 910 420 Q840 390 810 420 Q780 150 830 0Z" fill="#9b4b67"/>
+      <rect x="0" y="400" width="1000" height="14" fill="#d19a68"/>
+      <path d="M260 60 L740 60 L880 445 L120 445Z" fill="url(#spotlight)"/>
+      <rect x="100" y="410" width="800" height="175" fill="url(#floorPattern)"/>
+      <rect x="100" y="410" width="800" height="13" fill="#d39b69"/>
+      <rect x="0" y="585" width="1000" height="115" fill="#252239"/>
+      <path d="M0 585 Q250 550 500 585 Q750 550 1000 585" fill="none" stroke="#a66a73" stroke-width="8"/>
+
+      <!-- Декорации -->
+      <rect x="35" y="330" width="40" height="80" fill="#392b4d"/>
+      <rect x="925" y="330" width="40" height="80" fill="#392b4d"/>
+      <rect x="45" y="315" width="20" height="15" fill="#f3cb78"/>
+      <rect x="935" y="315" width="20" height="15" fill="#f3cb78"/>
+      <text x="500" y="28" text-anchor="middle" font-size="15" fill="#f4d99a" letter-spacing="5">ТЕАТР ИМПРОВИЗАЦИИ</text>
+
+      <!-- Персонажи на сцене -->
+      <g id="stagePeople"></g>
+
+      <!-- Разделитель сцены и зала -->
+      <rect x="0" y="574" width="1000" height="8" fill="#d39b69"/>
+      <text x="500" y="608" text-anchor="middle" font-size="15" fill="#d5c9ef" letter-spacing="4">ЗРИТЕЛЬНЫЙ ЗАЛ</text>
+
+      <!-- Зрители -->
+      <g id="audiencePeople"></g>
+    </svg>
+    <div class="scene-hint">Нажимай на зрителей, чтобы шутить. Нажимай на коллег, когда над ними появляется значок события.</div>
   </div>
 
-  <div class="event-panel debuff-panel" id="debuffPanel">
-    <div class="event-title">⚠ КОЛЛЕГЕ НУЖНО ТВОЁ ВНИМАНИЕ</div>
-    <p id="debuffText"></p>
-    <div class="progress"><div id="resolveProgress"></div></div>
-    <p class="muted" id="resolveText">Нажми на коллегу и подожди 3 секунды</p>
+  <div id="eventBanner" class="event-banner">Ты на сцене. Попробуй рассмешить зрителей!</div>
+
+  <div class="actions">
+    <button id="restButton" class="action-btn">Передохнуть</button>
+    <button id="encourageButton" class="action-btn">Взять себя в руки</button>
   </div>
 
-  <div class="bottom-actions">
-    <button class="btn alt" onclick="endGame()">ЗАВЕРШИТЬ ВЫСТУПЛЕНИЕ</button>
-  </div>
-</section>
-
-<section id="result" class="hidden">
-  <div class="result-box">
-    <h1 id="resultTitle">ШОУ ОКОНЧЕНО</h1>
-    <div class="label">СРЕДНЕЕ СЧАСТЬЕ ЗАЛА</div>
-    <div class="big-score" id="resultScore">0%</div>
-    <p id="resultDescription"></p>
-    <div class="result-grid">
-      <div class="result-stat">Шуток рассказано<b id="statJokes">0</b></div>
-      <div class="result-stat">Совместных шуток<b id="statTeam">0</b></div>
-      <div class="result-stat">Коллегам помогла<b id="statHelp">0</b></div>
-      <div class="result-stat">Личный рекорд<b id="statRecord">0%</b></div>
-    </div>
-    <div class="result-actions">
-      <button class="btn" onclick="showSelection()">ЕЩЁ ОДНО ВЫСТУПЛЕНИЕ</button>
-      <button class="btn alt" onclick="showHome()">ГЛАВНОЕ МЕНЮ</button>
-    </div>
+  <div class="panel" style="margin-top:10px">
+    <div class="section-title">Что происходит</div>
+    <ul class="log" id="eventLog">
+      <li>Ты вышел на сцену. Зал ждёт.</li>
+    </ul>
   </div>
 </section>
 
-<section id="records" class="hidden">
-  <div class="result-box">
-    <h2>🏆 МОИ РЕКОРДЫ</h2>
-    <div class="big-score" id="recordScore">0%</div>
-    <p class="muted">ЛУЧШЕЕ ВЫСТУПЛЕНИЕ</p>
-    <div id="recordDetails" class="muted"></div>
-    <button class="btn alt" style="width:100%;margin-top:20px" onclick="showHome()">НАЗАД</button>
-  </div>
+<section id="resultScreen" class="panel hidden result">
+  <div class="section-title">Выступление окончено</div>
+  <h2 id="resultTitle">Хорошее выступление!</h2>
+  <div class="result-score" id="resultScore">0%</div>
+  <div id="resultDetails"></div>
+  <button class="primary" id="againButton">СЫГРАТЬ ЕЩЁ РАЗ</button>
+  <p id="recordText" style="color:#f4d99a;font-size:13px"></p>
 </section>
 
-</main>
+<footer>Игра для вашей импровизационной труппы · Прогресс сохраняется в этом браузере</footer>
+</div>
 
 <script>
-// ХАРАКТЕРИСТИКИ КОМИКОВ
-// Порядок: харизма, интеллект, абсурдность, сарказм, сыгранность.
-// Значения соответствуют твоей исходной таблице.
-const characters = [
-  {name:"Денис",emoji:"😎",s:[9,5,3,7,3],debuff:"Слишком увлёкся"},
-  {name:"Яна",emoji:"😏",s:[5,3,5,9,5],debuff:"Начала волноваться"},
-  {name:"Андрей",emoji:"🎭",s:[9,5,7,5,7],debuff:"Потерял сюжет"},
-  {name:"Слава",emoji:"🙂",s:[5,5,5,5,5],debuff:"Не услышал идею"},
-  {name:"Даша",emoji:"🤪",s:[7,3,9,7,5],debuff:"Начала сходить с ума"},
-  {name:"Даша Экзотика",emoji:"🦋",s:[7,3,7,5,5],debuff:"Расхотела играть"},
-  {name:"Алла",emoji:"🤓",s:[5,9,7,3,5],debuff:"Начала загоняться"},
-  {name:"Катя",emoji:"✨",s:[5,7,3,3,9],debuff:"Потеряла мотивацию"},
-  {name:"Оля",emoji:"😄",s:[7,7,5,7,7],debuff:"Ударилась головой"},
-  {name:"Вика",emoji:"🙄",s:[7,5,1,7,5],debuff:"Закатила глаза"}
+"use strict";
+
+/* Характеристики персонажей: значения соответствуют согласованной таблице */
+const cast = [
+ {id:"denis",name:"Денис",charisma:9,intellect:5,absurd:3,sarcasm:7,teamwork:3,hair:"#17151c",skin:"#e5ad83",shirt:"#79513f",glasses:true,style:"short"},
+ {id:"yana",name:"Яна",charisma:5,intellect:3,absurd:5,sarcasm:9,teamwork:5,hair:"#c6a16f",skin:"#f0c19c",shirt:"#a95e79",glasses:false,style:"long"},
+ {id:"andrey",name:"Андрей",charisma:9,intellect:5,absurd:7,sarcasm:5,teamwork:7,hair:"#30221e",skin:"#d7a27f",shirt:"#527b83",glasses:false,beard:true,style:"short"},
+ {id:"slava",name:"Слава",charisma:5,intellect:5,absurd:5,sarcasm:5,teamwork:5,hair:"#30221e",skin:"#e0b18e",shirt:"#e1ad49",glasses:false,vest:true,style:"short"},
+ {id:"dasha1",name:"Даша",charisma:7,intellect:3,absurd:9,sarcasm:7,teamwork:5,hair:"#241b22",skin:"#f0c09b",shirt:"#765d9c",glasses:false,style:"long"},
+ {id:"dasha2",name:"Даша Экзотика",charisma:7,intellect:3,absurd:7,sarcasm:5,teamwork:5,hair:"#e3d0a7",skin:"#f0c19e",shirt:"#c17a62",glasses:false,style:"bob"},
+ {id:"alla",name:"Алла",charisma:5,intellect:9,absurd:7,sarcasm:3,teamwork:5,hair:"#9a6847",skin:"#edbd9d",shirt:"#6579a9",glasses:true,style:"long"},
+ {id:"katya",name:"Катя",charisma:5,intellect:7,absurd:3,sarcasm:3,teamwork:9,hair:"#2c2020",skin:"#e5b193",shirt:"#45a6a5",glasses:false,style:"bob"},
+ {id:"olya",name:"Оля",charisma:7,intellect:7,absurd:5,sarcasm:7,teamwork:7,hair:"#74513c",skin:"#e8b596",shirt:"#b76c83",glasses:false,style:"long"},
+ {id:"vika",name:"Вика",charisma:7,intellect:5,absurd:1,sarcasm:7,teamwork:5,hair:"#553a2d",skin:"#e7b394",shirt:"#789b71",glasses:false,style:"ponytail"}
 ];
 
-const statNames = ["Харизма","Интеллект","Абсурдность","Сарказм","Сыгранность"];
-
-const humorNames = {
-  intellect:"Интеллектуальный юмор",
-  absurd:"Абсурд",
-  sarcasm:"Сарказм",
-  simple:"Простой юмор",
-  emotional:"Эмоциональный юмор"
+const debuffs = {
+ yana:"начала волноваться",
+ slava:"не услышал идею",
+ andrey:"потерял сюжет",
+ denis:"слишком увлёкся",
+ dasha1:"начала сходить с ума",
+ dasha2:"расхотела играть",
+ alla:"начала загоняться",
+ katya:"потеряла мотивацию",
+ olya:"ударилась головой",
+ vika:"закатила глаза"
 };
 
-// Какой показатель влияет на шутку каждого типа.
-const humorStat = {
-  intellect:1,
-  absurd:2,
-  sarcasm:3,
-  simple:0,
-  emotional:0
-};
+const audienceTypes = [
+ {name:"Любитель умного юмора",pref:"intellect",color:"#8ab5dc"},
+ {name:"Фанат абсурда",pref:"absurd",color:"#d4a4e8"},
+ {name:"Ценитель сарказма",pref:"sarcasm",color:"#e5a17d"},
+ {name:"Любитель харизмы",pref:"charisma",color:"#e7cb79"}
+];
 
-const prefKeys = Object.keys(humorNames);
-const faces = ["👩🏻","🧔🏻","👨🏽","👵🏻"];
-
-let hero = null;
+let selectedId = "alla";
+let player = null;
 let audience = [];
-let time = 180;
-let timer = null;
-let ended = false;
-
-let mood = 100;
+let timeLeft = 180;
 let energy = 100;
-let confidence = 100;
+let confidence = 50;
+let mood = 60;
+let running = false;
+let intervalId = null;
+let ideaEvent = null;
+let debuffEvent = null;
+let helping = null;
+let helpSeconds = 0;
+let ideaCooldown = 0;
+let debuffCooldown = 0;
+let jokes = 0;
+let teamJokes = 0;
+let helpedCount = 0;
+let lastRecord = 0;
+let logItems = [];
+let eventSerial = 0;
 
-let jokesCount = 0;
-let teamCount = 0;
-let helpCount = 0;
+const $ = id => document.getElementById(id);
+const clamp = (n,min=0,max=100)=>Math.max(min,Math.min(max,n));
+const random = arr => arr[Math.floor(Math.random()*arr.length)];
+const playerName = () => player ? player.name : "";
 
-let idea = null;
-let activeDebuff = null;
+function loadRecord(id){
+  try{return Number(localStorage.getItem("improv-record-"+id)||0)}
+  catch(e){return 0}
+}
+function saveRecord(id,value){
+  try{localStorage.setItem("improv-record-"+id,String(value))}
+  catch(e){}
+}
 
-let ideaTimeout = null;
-let ideaCountdown = null;
-let debuffTimeout = null;
-let resolveInterval = null;
-
-let record = Number(localStorage.getItem("improvRecord") || 0);
-let recordName = localStorage.getItem("improvRecordName") || "";
-
-// ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ
-function show(id) {
-  ["home","selection","game","result","records"].forEach(x => {
-    document.getElementById(x).classList.toggle("hidden",x !== id);
+function renderChoices(){
+  $("characterChoices").innerHTML = "";
+  cast.forEach(c=>{
+    const b=document.createElement("button");
+    b.className="character-choice"+(c.id===selectedId?" selected":"");
+    b.innerHTML="<strong>"+c.name+"</strong><small>Харизма "+c.charisma+" · Интеллект "+c.intellect+"</small>";
+    b.addEventListener("click",()=>{
+      selectedId=c.id;
+      renderChoices();
+    });
+    $("characterChoices").appendChild(b);
   });
 }
 
-function showHome() {
-  show("home");
+function pixelPerson(c,x,y,scale,hero=false,clickable=false){
+  const s=scale;
+  const w=hero?78:54;
+  const h=hero?140:100;
+  const headW=hero?38:27;
+  const headH=hero?39:29;
+  const headX=x-headW/2;
+  const headY=y;
+  const bodyY=headY+headH+3;
+  const bodyW=hero?48:34;
+  const bodyH=hero?48:34;
+  const labelY=bodyY+bodyH+23;
+  const outline=hero?"#fff0bd":"#252238";
+  const glass=c.glasses?`
+    <rect x="${headX+5*s}" y="${headY+12*s}" width="${9*s}" height="${7*s}" fill="none" stroke="#26232e" stroke-width="${2*s}"/>
+    <rect x="${headX+20*s}" y="${headY+12*s}" width="${9*s}" height="${7*s}" fill="none" stroke="#26232e" stroke-width="${2*s}"/>
+    <rect x="${headX+14*s}" y="${headY+14*s}" width="${6*s}" height="${2*s}" fill="#26232e"/>`:"";
+  const hair=c.style==="ponytail"
+    ? `<rect x="${headX+22*s}" y="${headY-5*s}" width="${8*s}" height="${23*s}" fill="${c.hair}"/><rect x="${headX+25*s}" y="${headY+12*s}" width="${10*s}" height="${8*s}" fill="${c.hair}"/>`
+    : c.style==="bob"
+    ? `<rect x="${headX-3*s}" y="${headY+2*s}" width="${headW+6*s}" height="${headH+5*s}" fill="${c.hair}"/><rect x="${headX+4*s}" y="${headY+18*s}" width="${headW-8*s}" height="${headH-12*s}" fill="${c.skin}"/>`
+    : `<rect x="${headX-2*s}" y="${headY-4*s}" width="${headW+4*s}" height="${10*s}" fill="${c.hair}"/>
+       <rect x="${headX-2*s}" y="${headY+2*s}" width="${6*s}" height="${headH*.8}" fill="${c.hair}"/>
+       <rect x="${headX+headW-4*s}" y="${headY+2*s}" width="${6*s}" height="${headH*.8}" fill="${c.hair}"/>`;
+  const beard=c.beard?`<rect x="${headX+8*s}" y="${headY+25*s}" width="${headW-16*s}" height="${7*s}" fill="#49352d"/>`:"";
+  const vest=c.vest?`<path d="M${x-bodyW/2} ${bodyY} L${x} ${bodyY+bodyH} L${x-bodyW/2+8*s} ${bodyY+bodyH}Z" fill="#383b4b"/><path d="M${x+bodyW/2} ${bodyY} L${x} ${bodyY+bodyH} L${x+bodyW/2-8*s} ${bodyY+bodyH}Z" fill="#383b4b"/>`:"";
+  const clickAttr=clickable?`data-person="${c.id}" tabindex="0" role="button" aria-label="${c.name}"`:"";
+  return `<g class="person" ${clickAttr}>
+    <rect class="hit" x="${x-w/2-9*s}" y="${y-10*s}" width="${w+18*s}" height="${h+44*s}"/>
+    ${c.style==="ponytail"?hair:""}
+    <rect x="${headX}" y="${headY}" width="${headW}" height="${headH}" fill="${c.skin}" stroke="${outline}" stroke-width="${1.5*s}"/>
+    ${c.style!=="ponytail"?hair:""}
+    <rect x="${headX+7*s}" y="${headY+19*s}" width="${4*s}" height="${4*s}" fill="#30242a"/>
+    <rect x="${headX+headW-11*s}" y="${headY+19*s}" width="${4*s}" height="${4*s}" fill="#30242a"/>
+    <rect x="${headX+headW/2-3*s}" y="${headY+28*s}" width="${6*s}" height="${2*s}" fill="#9d5b5d"/>
+    ${glass}${beard}
+    <rect x="${x-bodyW/2}" y="${bodyY}" width="${bodyW}" height="${bodyH}" fill="${c.shirt}" stroke="${outline}" stroke-width="${1.5*s}"/>
+    ${vest}
+    <rect x="${x-bodyW/2+3*s}" y="${bodyY+bodyH}" width="${11*s}" height="${hero?35*s:25*s}" fill="#333047"/>
+    <rect x="${x+bodyW/2-14*s}" y="${bodyY+bodyH}" width="${11*s}" height="${hero?35*s:25*s}" fill="#333047"/>
+    <rect x="${x-bodyW/2+1*s}" y="${bodyY+bodyH+(hero?33:23)*s}" width="${15*s}" height="${5*s}" fill="#171625"/>
+    <rect x="${x+bodyW/2-16*s}" y="${bodyY+bodyH+(hero?33:23)*s}" width="${15*s}" height="${5*s}" fill="#171625"/>
+    <text x="${x}" y="${labelY}" text-anchor="middle" font-size="${hero?17:13}" font-weight="800" fill="${hero?"#fff1bf":"#fff"}">${c.name}</text>
+    ${hero?`<text x="${x}" y="${labelY+18}" text-anchor="middle" font-size="11" fill="#fff0bd">СЕЙЧАС НА СЦЕНЕ</text>`:""}
+  </g>`;
 }
 
-function showRecords() {
-  document.getElementById("recordScore").textContent = record + "%";
-  document.getElementById("recordDetails").textContent =
-    recordName ? "Лучшее выступление: " + recordName : "Пока нет сохранённых результатов";
-  show("records");
+function renderStage(){
+  const others=cast.filter(c=>c.id!==selectedId);
+  const positions=[
+    [165,210],[330,180],[500,165],[670,180],[835,210],
+    [245,315],[410,300],[590,300],[755,315]
+  ];
+  let html="";
+  others.forEach((c,i)=>{
+    const [x,y]=positions[i];
+    html+=pixelPerson(c,x,y,.86,false,true);
+    if(ideaEvent && ideaEvent.id===c.id){
+      html+=`<text x="${x}" y="${y-18}" text-anchor="middle" class="event-mark" fill="#ffe18a">💡</text>`;
+    }
+    if(debuffEvent && debuffEvent.id===c.id){
+      html+=`<text x="${x}" y="${y-18}" text-anchor="middle" class="event-mark" fill="#ff9a9a">!</text>`;
+    }
+    if(helping && helping.id===c.id){
+      html+=`<text x="${x}" y="${y-18}" text-anchor="middle" class="event-mark" fill="#a5e6ad">♥</text>`;
+    }
+  });
+  const hero=cast.find(c=>c.id===selectedId);
+  html+=pixelPerson(hero,500,340,1.15,true,false);
+  $("stagePeople").innerHTML=html;
+
+  let aud="";
+  const xs=[155,385,615,845];
+  audience.forEach((a,i)=>{
+    const x=xs[i],y=625;
+    const face=a.happiness>70?"☺":a.happiness>35?"◡":"☹";
+    aud+=`
+    <g class="audience" data-audience="${i}" tabindex="0" role="button" aria-label="${a.name}, счастье ${Math.round(a.happiness)} процентов">
+      <rect class="audience-outline" x="${x-75}" y="612" width="150" height="79" rx="12" fill="#38344e" stroke="#766f9b" stroke-width="2"/>
+      <rect x="${x-18}" y="620" width="36" height="30" rx="7" fill="${a.color}"/>
+      <rect x="${x-14}" y="624" width="28" height="22" fill="${a.skin}"/>
+      <rect x="${x-9}" y="632" width="4" height="4" fill="#30242a"/>
+      <rect x="${x+5}" y="632" width="4" height="4" fill="#30242a"/>
+      <text x="${x}" y="644" text-anchor="middle" font-size="12" fill="#30242a">${face}</text>
+      <text x="${x}" y="660" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${a.shortName}</text>
+      <rect x="${x-48}" y="667" width="96" height="7" rx="3" fill="#1e1c2d"/>
+      <rect x="${x-48}" y="667" width="${96*a.happiness/100}" height="7" rx="3" fill="${a.happiness>60?"#8bc99b":a.happiness>30?"#e6c66f":"#e77d83"}"/>
+      <text x="${x}" y="686" text-anchor="middle" font-size="10" fill="#ded9f2">${Math.round(a.happiness)}%</text>
+    </g>`;
+  });
+  $("audiencePeople").innerHTML=aud;
 }
 
-// ВЫБОР ПЕРСОНАЖА
-function showSelection() {
-  show("selection");
-
-  document.getElementById("characters").innerHTML = characters.map((c,i) => `
-    <button class="character ${hero === c ? "selected" : ""}" onclick="chooseHero(${i})">
-      <div class="avatar">${c.emoji}</div>
-      <div>
-        <div class="character-name">${c.name}</div>
-        <div class="statline">
-          ${c.s.map((v,j) => statNames[j] + ": <b>" + v + "/10</b>").join("<br>")}
-        </div>
-      </div>
-    </button>
-  `).join("");
-}
-
-function chooseHero(i) {
-  hero = characters[i];
-  showSelection();
-}
-
-// ОЧИСТКА ТАЙМЕРОВ
-function clearTimers() {
-  clearInterval(timer);
-  clearTimeout(ideaTimeout);
-  clearInterval(ideaCountdown);
-  clearTimeout(debuffTimeout);
-  clearInterval(resolveInterval);
-
-  timer = null;
-  ideaTimeout = null;
-  ideaCountdown = null;
-  debuffTimeout = null;
-  resolveInterval = null;
-}
-
-// НАЧАЛО ИГРЫ
-function startGame() {
-  if (!hero) hero = characters[0];
-
-  clearTimers();
-
-  time = 180;
-  ended = false;
-  mood = 100;
-  energy = 100;
-  confidence = 100;
-
-  jokesCount = 0;
-  teamCount = 0;
-  helpCount = 0;
-
-  idea = null;
-  activeDebuff = null;
-
-  audience = Array.from({length:4},(_,i) => ({
-    name:"Зритель " + (i+1),
-    pref:prefKeys[Math.floor(Math.random()*prefKeys.length)],
-    happy:38 + Math.random()*7,
-    last:0,
-    face:faces[i]
+function createAudience(){
+  audience=audienceTypes.map((t,i)=>({
+    name:t.name,shortName:["Умный","Абсурд","Сарказм","Харизма"][i],
+    pref:t.pref,color:t.color,skin:["#e7b894","#d6a17d","#edc5a1","#dca984"][i],
+    happiness:35+Math.floor(Math.random()*16),idle:0
   }));
-
-  document.getElementById("heroAvatar").textContent = hero.emoji;
-  document.getElementById("heroName").textContent = hero.name;
-
-  // На сцене остаются все участники, кроме выбранного игрока.
-  document.getElementById("coworkers").innerHTML =
-    characters.map((c,i) => ({c,i})).filter(x => x.c !== hero).map(({c,i}) => `
-      <div class="coworker" id="colleague-${i}" onclick="clickColleague(${i})">
-        <span class="coworker-face">${c.emoji}</span>
-        <small>${c.name}</small>
-      </div>
-    `).join("");
-
-  document.getElementById("ideaPanel").classList.remove("show");
-  document.getElementById("debuffPanel").classList.remove("show");
-
-  say("Нажми на зрителя — комик сам подберёт шутку!");
-  show("game");
-  renderAll();
-
-  timer = setInterval(tick,1000);
-  scheduleIdea();
-  scheduleDebuff();
 }
 
-// СЧАСТЬЕ ЗАЛА
-function score() {
-  return Math.round(audience.reduce((sum,a) => sum+a.happy,0)/4);
+function averageHappiness(){
+  return audience.length?Math.round(audience.reduce((s,a)=>s+a.happiness,0)/audience.length):0;
 }
 
-// ОТРИСОВКА ЗРИТЕЛЕЙ
-function renderAudience() {
-  document.getElementById("audience").innerHTML = audience.map((a,i) => {
-    let face = a.happy >= 85 ? "😂" : a.happy >= 65 ? "😆" : a.happy >= 40 ? "🙂" : a.happy >= 20 ? "😐" : "🥱";
-    let reaction = a.happy >= 85 ? "В восторге!" : a.happy >= 65 ? "Смеётся" : a.happy >= 40 ? "Слушает" : a.happy >= 20 ? "Скучает" : "Засыпает";
-
-    return `
-      <div class="spectator" onclick="tellJoke(${i})">
-        <span class="spectator-face">${a.face} ${face}</span>
-        <span class="spectator-name">${a.name}</span>
-        <div class="preference">${humorNames[a.pref]}</div>
-        <div class="happy-label">СЧАСТЬЕ ${Math.round(a.happy)}%</div>
-        <div class="bar"><div style="width:${a.happy}%"></div></div>
-        <div class="reaction">${reaction}</div>
-      </div>
-    `;
-  }).join("");
+function addLog(message){
+  logItems.unshift(message);
+  logItems=logItems.slice(0,7);
+  $("eventLog").innerHTML=logItems.map(x=>"<li>"+x+"</li>").join("");
 }
 
-// ОБНОВЛЕНИЕ ИНТЕРФЕЙСА
-function renderAll() {
-  renderAudience();
-
-  const sc = score();
-
-  document.getElementById("totalText").textContent = sc + "%";
-  document.getElementById("totalBar").style.width = sc + "%";
-
-  document.getElementById("timer").textContent =
-    String(Math.floor(time/60)).padStart(2,"0") + ":" +
-    String(time%60).padStart(2,"0");
-
-  document.getElementById("moodText").textContent = Math.round(mood) + "%";
-  document.getElementById("moodBar").style.width = mood + "%";
-
-  document.getElementById("energyText").textContent = Math.round(energy) + "%";
-  document.getElementById("energyBar").style.width = energy + "%";
-
-  document.getElementById("confidenceText").textContent = Math.round(confidence) + "%";
-  document.getElementById("confidenceBar").style.width = confidence + "%";
-
-  document.getElementById("chemistryText").textContent = hero.s[4] + "/10";
-  document.getElementById("chemistryBar").style.width = (hero.s[4]*10) + "%";
+function setBanner(message,type=""){
+  $("eventBanner").className="event-banner "+type;
+  $("eventBanner").textContent=message;
 }
 
-function say(text) {
-  document.getElementById("message").textContent = text;
+function updateHUD(){
+  $("timer").textContent=Math.floor(timeLeft/60)+":"+String(timeLeft%60).padStart(2,"0");
+  const total=averageHappiness();
+  $("totalHappiness").textContent=total+"%";
+  $("totalMeter").style.width=total+"%";
+  $("energyValue").textContent=Math.round(energy)+"%";
+  $("energyMeter").style.width=energy+"%";
+  $("confidenceValue").textContent=Math.round(confidence)+"%";
+  $("confidenceMeter").style.width=confidence+"%";
+  $("moodValue").textContent=mood>75?"На подъёме":mood>45?"Нормальное":mood>20?"Падает":"Плохое";
+  $("restButton").disabled=!running||!!helping;
+  $("encourageButton").disabled=!running||!!helping;
 }
 
-// ШУТКА ПО НАЖАТИЮ НА ЗРИТЕЛЯ
-// Тип шутки определяется предпочтением зрителя автоматически.
-function tellJoke(i) {
-  if (ended) return;
-
-  if (activeDebuff) {
-    say("Сначала помоги коллеге — сейчас нельзя шутить!");
-    return;
-  }
-
-  if (idea) {
-    say("У коллеги есть идея! Нажми на него, чтобы использовать совместную шутку.");
-    return;
-  }
-
-  if (energy < 4) {
-    say("Ты слишком устал. Подожди немного, энергия восстановится.");
-    return;
-  }
-
-  const a = audience[i];
-  const genre = a.pref;
-
-  const stat = hero.s[humorStat[genre]];
-  const charisma = hero.s[0];
-
-  let power = 6 + (stat-5)*1.55 + (charisma-5)*0.7;
-
-  power *= 0.65 + mood/200 + confidence/320;
-  power *= 0.72 + energy/300;
-  power += Math.random()*4;
-
-  a.happy = Math.min(100,Math.max(0,a.happy+power));
-  a.last = 0;
-
-  energy = Math.max(0,energy-5);
-  mood = Math.min(100,mood+(power>12 ? 2 : -1));
-  confidence = Math.min(100,confidence+(power>13 ? 2 : -0.5));
-
-  jokesCount++;
-
-  say("🎤 " + hero.name + " шутит: " + humorNames[genre] + ".");
-  renderAll();
-  checkWin();
+function startGame(){
+  player=cast.find(c=>c.id===selectedId);
+  createAudience();
+  timeLeft=180;energy=100;confidence=50;mood=60;
+  running=true;ideaEvent=null;debuffEvent=null;helping=null;
+  helpSeconds=0;ideaCooldown=9;debuffCooldown=14;
+  jokes=0;teamJokes=0;helpedCount=0;logItems=[];
+  eventSerial=0;
+  $("startScreen").classList.add("hidden");
+  $("resultScreen").classList.add("hidden");
+  $("gameScreen").classList.remove("hidden");
+  addLog(player.name+" вышел на сцену.");
+  setBanner("Ты на сцене. Нажми на зрителя, чтобы рассказать шутку!");
+  renderStage();updateHUD();
+  if(intervalId)clearInterval(intervalId);
+  intervalId=setInterval(tick,1000);
 }
 
-// ИДЕЯ КОЛЛЕГИ
-function scheduleIdea() {
-  if (ended) return;
+function tick(){
+  if(!running)return;
+  timeLeft--;
 
-  ideaTimeout = setTimeout(() => {
-    if (ended) return;
-
-    if (!idea && !activeDebuff) {
-      const colleagues = characters.filter(c => c !== hero);
-      const c = colleagues[Math.floor(Math.random()*colleagues.length)];
-      const idx = characters.indexOf(c);
-
-      idea = {colleague:c,idx:idx,remaining:10};
-
-      const el = document.getElementById("colleague-"+idx);
-
-      if (el) {
-        el.classList.add("idea-active");
-        el.insertAdjacentHTML("beforeend",'<span class="coworker-alert">💡</span>');
-      }
-
-      document.getElementById("ideaPanel").classList.add("show");
-      document.getElementById("ideaText").textContent =
-        c.name + " придумал шутку! Нажми на него на сцене.";
-
-      say("💡 " + c.name + " придумал шутку! Поторопись.");
-
-      let remaining = 10;
-
-      document.getElementById("ideaCountdown").textContent =
-        "Идея исчезнет через 10 секунд";
-
-      ideaCountdown = setInterval(() => {
-        if (!idea || ended) {
-          clearInterval(ideaCountdown);
-          return;
-        }
-
-        remaining--;
-        idea.remaining = remaining;
-
-        document.getElementById("ideaCountdown").textContent =
-          "Идея исчезнет через " + remaining + " сек.";
-
-        if (remaining <= 0) loseIdea();
-      },1000);
-    }
-
-    scheduleIdea();
-  },18000 + Math.random()*12000);
-}
-
-function useIdea() {
-  if (!idea || ended) return;
-
-  const c = idea.colleague;
-  const idx = idea.idx;
-  const chemistry = hero.s[4];
-
-  clearInterval(ideaCountdown);
-  idea = null;
-
-  // Одинаковая механика идеи для всех коллег.
-  // Сыгранность выбранного комика влияет на силу общей шутки.
-  const bonus = 12 + chemistry*1.45 + Math.random()*4;
-
-  audience.forEach(a => {
-    a.happy = Math.min(100,a.happy+bonus);
-    a.last = 0;
-  });
-
-  teamCount++;
-  energy = Math.max(0,energy-7);
-  mood = Math.min(100,mood+7);
-  confidence = Math.min(100,confidence+5);
-
-  const el = document.getElementById("colleague-"+idx);
-
-  if (el) {
-    el.classList.remove("idea-active");
-    el.querySelector(".coworker-alert")?.remove();
-  }
-
-  document.getElementById("ideaPanel").classList.remove("show");
-
-  say("🎭 Совместная шутка с " + c.name + "! Смеётся весь зал.");
-  renderAll();
-  checkWin();
-}
-
-function loseIdea() {
-  if (!idea) return;
-
-  const c = idea.colleague;
-  const idx = idea.idx;
-
-  clearInterval(ideaCountdown);
-  idea = null;
-
-  const el = document.getElementById("colleague-"+idx);
-
-  if (el) {
-    el.classList.remove("idea-active");
-    el.querySelector(".coworker-alert")?.remove();
-  }
-
-  document.getElementById("ideaPanel").classList.remove("show");
-  say(c.name + " не дождался — идея потеряна.");
-}
-
-// ДЕБАФФЫ КОЛЛЕГ
-function scheduleDebuff() {
-  if (ended) return;
-
-  debuffTimeout = setTimeout(() => {
-    if (ended) return;
-
-    if (!activeDebuff && !idea) {
-      const colleagues = characters.filter(c => c !== hero);
-      const c = colleagues[Math.floor(Math.random()*colleagues.length)];
-      const idx = characters.indexOf(c);
-
-      activeDebuff = {colleague:c,idx:idx};
-
-      const el = document.getElementById("colleague-"+idx);
-
-      if (el) {
-        el.classList.add("active");
-        el.insertAdjacentHTML("beforeend",'<span class="coworker-alert">!</span>');
-      }
-
-      document.getElementById("debuffPanel").classList.add("show");
-      document.getElementById("debuffText").textContent =
-        c.name + ": " + c.debuff + ".";
-
-      document.getElementById("resolveText").textContent =
-        "Нажми на коллегу и подожди 3 секунды.";
-
-      say("⚠ " + c.name + " нуждается в твоём внимании! Нажми на него.");
-    }
-
-    scheduleDebuff();
-  },24000 + Math.random()*16000);
-}
-
-function clickColleague(idx) {
-  if (ended) return;
-
-  if (activeDebuff && activeDebuff.idx === idx) {
-    if (resolveInterval) return;
-
-    say("Ты уделяешь внимание " + activeDebuff.colleague.name + "...");
-
-    const started = Date.now();
-    const duration = 3000;
-
-    resolveInterval = setInterval(() => {
-      const progress = Math.min(100,(Date.now()-started)/duration*100);
-
-      document.getElementById("resolveProgress").style.width = progress + "%";
-
-      if (progress >= 100) resolveDebuff();
-    },50);
-
-    return;
-  }
-
-  if (idea && idea.idx === idx) {
-    useIdea();
-    return;
-  }
-
-  const c = characters[idx];
-  say(c.name + " сейчас в порядке. Следи за значками над коллегами.");
-}
-
-function resolveDebuff() {
-  if (!activeDebuff) return;
-
-  const c = activeDebuff.colleague;
-  const idx = activeDebuff.idx;
-
-  clearInterval(resolveInterval);
-  resolveInterval = null;
-
-  const el = document.getElementById("colleague-"+idx);
-
-  if (el) {
-    el.classList.remove("active");
-    el.querySelector(".coworker-alert")?.remove();
-  }
-
-  activeDebuff = null;
-  helpCount++;
-
-  mood = Math.min(100,mood+5);
-  confidence = Math.min(100,confidence+3);
-
-  document.getElementById("debuffPanel").classList.remove("show");
-  document.getElementById("resolveProgress").style.width = "0%";
-
-  say("👏 Ты помог " + c.name + ". Можно продолжать выступление!");
-  renderAll();
-}
-
-// ТАЙМЕР, СКУКА И ВОССТАНОВЛЕНИЕ
-function tick() {
-  if (ended) return;
-
-  time--;
-
-  audience.forEach(a => {
-    a.last++;
-
-    // Если зрителя долго не трогать, он начинает скучать.
-    if (a.last >= 7) {
-      a.happy = Math.max(0,a.happy-1.1);
+  // Скука зрителей: счастье понемногу падает, если их не развлекать.
+  audience.forEach(a=>{
+    a.idle++;
+    if(a.idle>=7){
+      a.happiness=clamp(a.happiness-1);
+      a.idle=0;
     }
   });
 
-  // Энергия постепенно восстанавливается.
-  energy = Math.min(100,energy+0.55);
+  // Постепенное восстановление ресурсов.
+  energy=clamp(energy+0.7);
+  if(!helping){confidence=clamp(confidence+0.15)}
+  mood=clamp(mood+(averageHappiness()>50?0.12:-0.12));
 
-  if (mood < 25) {
-    confidence = Math.max(0,confidence-0.25);
-  } else if (mood > 65) {
-    confidence = Math.min(100,confidence+0.15);
+  if(helping){
+    helpSeconds--;
+    if(helpSeconds<=0){
+      const c=cast.find(x=>x.id===helping.id);
+      addLog("Ты уделил время коллеге "+c.name+". Теперь ему лучше.");
+      helpedCount++;
+      confidence=clamp(confidence+5);
+      mood=clamp(mood+4);
+      helping=null;
+      setBanner("Ты помог коллеге. Можно снова шутить!","helping");
+    }else{
+      setBanner("Ты помогаешь коллеге. Осталось "+helpSeconds+" сек. Шутить пока нельзя.","helping");
+    }
+  }else{
+    if(ideaEvent){
+      ideaEvent.ttl--;
+      if(ideaEvent.ttl<=0){
+        addLog("Идея "+cast.find(c=>c.id===ideaEvent.id).name+" осталась неиспользованной.");
+        ideaEvent=null;
+      }
+    }
+    if(debuffEvent){
+      debuffEvent.ttl--;
+      if(debuffEvent.ttl<=0){
+        addLog("Ты не успел помочь коллеге.");
+        confidence=clamp(confidence-3);
+        debuffEvent=null;
+      }
+    }
+    ideaCooldown--;
+    debuffCooldown--;
+    if(!ideaEvent&&ideaCooldown<=0){
+      const candidates=cast.filter(c=>c.id!==selectedId && (!debuffEvent||c.id!==debuffEvent.id));
+      const c=random(candidates);
+      ideaEvent={id:c.id,ttl:10};
+      ideaCooldown=18+Math.floor(Math.random()*12);
+      addLog(c.name+" придумал совместную шутку! Нажми на него.");
+      setBanner("💡 "+c.name+" предлагает совместную шутку! У тебя 10 секунд.","idea");
+    }
+    if(!debuffEvent&&debuffCooldown<=0){
+      const candidates=cast.filter(c=>c.id!==selectedId && (!ideaEvent||c.id!==ideaEvent.id));
+      const c=random(candidates);
+      debuffEvent={id:c.id,ttl:12};
+      debuffCooldown=22+Math.floor(Math.random()*15);
+      addLog(c.name+" "+debuffs[c.id]+". Ему нужна помощь.");
+      if(!ideaEvent)setBanner("⚠ "+c.name+" "+debuffs[c.id]+". Нажми на него, чтобы помочь.","debuff");
+    }
   }
 
-  renderAll();
-
-  if (time <= 0) endGame();
-}
-
-// ПОБЕДА И ЗАВЕРШЕНИЕ
-function checkWin() {
-  if (score() >= 100) endGame(true);
-}
-
-function endGame(won=false) {
-  if (ended) return;
-
-  ended = true;
-  clearTimers();
-
-  const finalScore = score();
-
-  if (finalScore > record) {
-    record = finalScore;
-    recordName = hero.name;
-
-    localStorage.setItem("improvRecord",record);
-    localStorage.setItem("improvRecordName",recordName);
+  if(timeLeft<=0){
+    timeLeft=0;finishGame();return;
   }
-
-  show("result");
-
-  document.getElementById("resultTitle").textContent =
-    won ? "ЗАЛ ПОКОРЁН!" : "ШОУ ОКОНЧЕНО";
-
-  document.getElementById("resultScore").textContent = finalScore + "%";
-
-  document.getElementById("resultDescription").textContent =
-    won ? "Все зрители счастливы! Ты покорил зал." :
-    "Выступление " + hero.name + " завершено.";
-
-  document.getElementById("statJokes").textContent = jokesCount;
-  document.getElementById("statTeam").textContent = teamCount;
-  document.getElementById("statHelp").textContent = helpCount;
-  document.getElementById("statRecord").textContent = record + "%";
+  renderStage();updateHUD();
 }
+
+function jokePower(a){
+  const stat=player[a.pref];
+  const energyFactor=0.45+energy/180;
+  const confidenceFactor=0.65+confidence/200;
+  const moodFactor=0.7+mood/250;
+  const randomFactor=0.85+Math.random()*0.3;
+  return Math.max(1,Math.round((stat/9)*15*energyFactor*confidenceFactor*moodFactor*randomFactor));
+}
+
+function tellJoke(index){
+  if(!running||helping)return;
+  if(energy<5){
+    setBanner("Ты слишком устал. Передохни немного.");
+    return;
+  }
+  const a=audience[index];
+  if(!a)return;
+  const power=jokePower(a);
+  a.happiness=clamp(a.happiness+power);
+  a.idle=0;
+  energy=clamp(energy-7);
+  confidence=clamp(confidence+(power>=8?2:-1));
+  mood=clamp(mood+(power>=8?3:-2));
+  jokes++;
+  addLog("Ты пошутил для зрителя «"+a.name+"». Счастье +"+power+".");
+  setBanner("Шутка для зрителя: +"+power+" к счастью. Тип юмора подобран автоматически.");
+  renderStage();updateHUD();
+}
+
+function useIdea(id){
+  if(!running||helping||!ideaEvent||ideaEvent.id!==id)return;
+  const c=cast.find(x=>x.id===id);
+  const bonus=Math.round((player.teamwork/9)*14);
+  audience.forEach(a=>{
+    a.happiness=clamp(a.happiness+bonus);
+    a.idle=0;
+  });
+  energy=clamp(energy-10);
+  confidence=clamp(confidence+5);
+  mood=clamp(mood+7);
+  teamJokes++;
+  addLog("Совместная шутка с "+c.name+"! Все зрители получили одинаковый бонус: +"+bonus+".");
+  ideaEvent=null;
+  setBanner("Совместная шутка удалась! Все четыре зрителя получили +"+bonus+".","idea");
+  renderStage();updateHUD();
+}
+
+function helpColleague(id){
+  if(!running||helping||!debuffEvent||debuffEvent.id!==id)return;
+  const c=cast.find(x=>x.id===id);
+  helping={id};
+  helpSeconds=3;
+  debuffEvent=null;
+  ideaEvent=null;
+  addLog("Ты остановился, чтобы помочь коллеге "+c.name+".");
+  setBanner("Помогаешь "+c.name+". Необходимо уделить ему 3 секунды.","helping");
+  renderStage();updateHUD();
+}
+
+function onStageClick(e){
+  const audienceNode=e.target.closest("[data-audience]");
+  if(audienceNode){
+    tellJoke(Number(audienceNode.dataset.audience));
+    return;
+  }
+  const personNode=e.target.closest("[data-person]");
+  if(personNode){
+    const id=personNode.dataset.person;
+    if(ideaEvent&&ideaEvent.id===id){useIdea(id);return}
+    if(debuffEvent&&debuffEvent.id===id){helpColleague(id);return}
+  }
+}
+$("scene").addEventListener("click",onStageClick);
+$("scene").addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){
+    const node=e.target.closest("[data-audience],[data-person]");
+    if(node){e.preventDefault();node.dispatchEvent(new MouseEvent("click",{bubbles:true}))}
+  }
+});
+
+function rest(){
+  if(!running||helping)return;
+  energy=clamp(energy+17);
+  confidence=clamp(confidence-1);
+  addLog("Ты немного передохнул и восстановил энергию.");
+  setBanner("Небольшая пауза: энергия восстановлена.");
+  updateHUD();
+}
+function encourage(){
+  if(!running||helping)return;
+  confidence=clamp(confidence+10);
+  mood=clamp(mood+5);
+  energy=clamp(energy-4);
+  addLog("Ты собрался и вернул уверенность.");
+  setBanner("Ты взял себя в руки. Уверенность выросла.");
+  updateHUD();
+}
+
+function finishGame(){
+  running=false;
+  if(intervalId){clearInterval(intervalId);intervalId=null}
+  const score=averageHappiness();
+  const old=loadRecord(player.id);
+  const isRecord=score>old;
+  if(isRecord)saveRecord(player.id,score);
+  $("gameScreen").classList.add("hidden");
+  $("resultScreen").classList.remove("hidden");
+  $("resultScore").textContent=score+"%";
+  $("resultTitle").textContent=score>=85?"Зал в восторге!":score>=65?"Хорошее выступление!":score>=40?"Есть над чем работать":"Зал остался холоден";
+  $("resultDetails").innerHTML=
+    "<p>Комик: <b>"+player.name+"</b></p>"+
+    "<p>Обычных шуток: <b>"+jokes+"</b></p>"+
+    "<p>Совместных шуток: <b>"+teamJokes+"</b></p>"+
+    "<p>Помощь коллегам: <b>"+helpedCount+"</b></p>"+
+    "<p>Энергия в конце: <b>"+Math.round(energy)+"%</b></p>";
+  $("recordText").textContent=isRecord?"Новый личный рекорд!": "Лучший результат этого комика: "+Math.max(old,score)+"%.";
+}
+
+$("startButton").addEventListener("click",startGame);
+$("againButton").addEventListener("click",()=>{
+  $("resultScreen").classList.add("hidden");
+  $("startScreen").classList.remove("hidden");
+  renderChoices();
+});
+$("restButton").addEventListener("click",rest);
+$("encourageButton").addEventListener("click",encourage);
+
+renderChoices();
 </script>
 </body>
 </html>
