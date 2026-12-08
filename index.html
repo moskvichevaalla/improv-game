@@ -3,454 +3,722 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>КОМ.ЮНИТИ — Импровизация</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КОМ.ЮНИТИ — Игра</title>
 <style>
-*{box-sizing:border-box}
-:root{
- --bg:#171626;--panel:#29273d;--purple:#8f87d5;
- --light:#e9e5ff;--yellow:#f3d47d;--green:#80ce9d;
- --red:#ed777d;--muted:#aaa6bd;
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 18px;
+  background: #29263c;
+  color: #fff;
+  font-family: Arial, sans-serif;
 }
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;touch-action:manipulation}
-button{font:inherit;cursor:pointer}
-button:disabled{opacity:.4}
-#app{max-width:1100px;margin:auto;padding:12px}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.logo{font-weight:900;letter-spacing:2px;font-size:15px}
-.logo span{color:var(--purple)}
-.muted{color:var(--muted);font-size:11px}
-.screen{display:none}
-.screen.active{display:block}
-.panel{background:var(--panel);border:1px solid #48445e;border-radius:13px;padding:13px;margin-bottom:12px}
-h2{font-size:17px;margin:0 0 12px}
-.character-strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px}
-.char{
- flex:0 0 90px;background:#37344e;color:#fff;border:2px solid transparent;
- border-radius:10px;padding:7px 4px;text-align:center
+.game {
+  max-width: 1050px;
+  margin: 0 auto;
 }
-.char.selected{border-color:var(--yellow);background:#49445f}
-.char canvas{width:65px;height:65px;display:block;margin:auto}
-.char b{display:block;font-size:11px;margin-top:4px}
-.char small{font-size:9px;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
-.stat{background:#37344e;border-radius:8px;padding:8px}
-.stat b{font-size:11px}
-.stat strong{float:right;color:var(--yellow);font-size:12px}
-.bar{height:5px;background:#514d68;border-radius:5px;margin-top:7px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--purple)}
-.btn{border:0;border-radius:8px;padding:12px 16px;font-weight:bold}
-.primary{background:var(--purple);color:#171626}
-.secondary{background:#48445f;color:#fff}
-.start{width:100%;margin-top:12px}
-.topstats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}
-.metric{background:var(--panel);border-radius:9px;padding:9px}
-.metric label{display:block;font-size:10px;color:var(--muted)}
-.metric strong{font-size:17px;display:block;margin-top:4px}
-.metric .bar{margin-top:6px}
-#gameCanvas{
- width:100%;display:block;border-radius:12px;
- background:#25233b;image-rendering:pixelated;
- border:2px solid #55506c;touch-action:none;
+h1 {
+  margin: 0 0 6px;
+  font-size: 25px;
+  letter-spacing: 1px;
 }
-.game-actions{display:flex;gap:8px;margin-top:9px}
-.game-actions button{flex:1;min-height:43px}
-#actionBtn{background:var(--yellow);color:#292238}
-#status{background:#37344e;padding:10px;border-radius:8px;font-size:12px;margin-top:9px;min-height:38px;line-height:1.4}
-.warning{color:var(--red);font-weight:bold}
-.audience{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:9px}
-.person{background:#37344e;border-radius:8px;padding:8px;text-align:center}
-.person b{font-size:11px}
-.person small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
-.person .bar{margin-top:7px}
-.controls{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,45px);gap:5px;justify-content:center;margin:12px auto}
-.controls button{background:#48445f;color:white;border:0;border-radius:8px;font-size:20px}
-.controls .up{grid-column:2}
-.controls .left{grid-column:1;grid-row:2}
-.controls .down{grid-column:2;grid-row:2}
-.controls .right{grid-column:3;grid-row:2}
-.help{font-size:11px;color:var(--muted);line-height:1.5}
-.result{text-align:center;padding:30px 15px}
-.result h1{font-size:30px;color:var(--yellow)}
-.hidden{display:none!important}
-@media(max-width:600px){
- #app{padding:8px}
- .stats{grid-template-columns:repeat(2,1fr)}
- .stat:last-child{grid-column:span 2}
- .topstats{grid-template-columns:repeat(2,1fr)}
- .audience{gap:4px}
- .person{padding:6px 2px}
- .person b{font-size:10px}
+.subtitle {
+  color: #c8c3df;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 4px solid #948ed8;
+  border-radius: 12px;
+  background: #eae8f8;
+  image-rendering: pixelated;
+  touch-action: manipulation;
+}
+.panel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.stat {
+  background: #393550;
+  border: 1px solid #57516f;
+  border-radius: 9px;
+  padding: 12px;
+}
+.stat-title {
+  color: #c8c3df;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+.stat-value {
+  font-size: 19px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.bar {
+  width: 100%;
+  height: 9px;
+  background: #211f30;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.fill {
+  height: 100%;
+  width: 50%;
+  background: #a9d9b5;
+  transition: width .2s;
+}
+#energyFill { background: #e9c36e; }
+#confidenceFill { background: #a99ee8; }
+#happinessFill { background: #e99bb5; }
+.status {
+  margin-top: 12px;
+  padding: 14px;
+  background: #393550;
+  border: 1px solid #57516f;
+  border-radius: 9px;
+  min-height: 52px;
+  line-height: 1.4;
+}
+.hint {
+  color: #c8c3df;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+@media(max-width:600px) {
+  body { padding: 9px; }
+  h1 { font-size: 21px; }
+  .panel { gap: 6px; }
+  .stat { padding: 9px; }
+  .stat-title { font-size: 10px; }
+  .stat-value { font-size: 16px; }
 }
 </style>
 </head>
 <body>
-<div id="app">
-<header>
- <div class="logo">КОМ<span>.</span>ЮНИТИ / 8 BIT</div>
- <div class="muted">ИМПРОВИЗАЦИЯ · 001</div>
-</header>
+<div class="game">
+  <h1>КОМ.ЮНИТИ</h1>
+  <div class="subtitle">Закулисье, сцена и немного импровизационного хаоса</div>
 
-<section id="selectScreen" class="screen active">
- <div class="panel">
-  <h2>ВЫБЕРИ СВОЕГО ГЕРОЯ</h2>
-  <div class="character-strip" id="characters"></div>
-  <h2>ХАРАКТЕРИСТИКИ</h2>
-  <div class="stats" id="stats"></div>
-  <button class="btn primary start" id="start">▶ НАЧАТЬ ИГРУ</button>
- </div>
- <div class="panel help">
-  **Задача:** рассмешить всех четырёх зрителей до того, как закончится время.
-  Передвигайся по сцене, шути, восстанавливай энергию за кулисами и избегай злого зрителя.
- </div>
-</section>
+  <canvas id="game" width="1000" height="680"></canvas>
 
-<section id="gameScreen" class="screen">
- <div class="topstats">
-  <div class="metric"><label>ВРЕМЯ</label><strong id="time">03:00</strong></div>
-  <div class="metric"><label>ЭНЕРГИЯ</label><strong id="energy">100</strong><div class="bar"><i id="energyBar"></i></div></div>
-  <div class="metric"><label>НАСТРОЕНИЕ</label><strong id="mood">75</strong><div class="bar"><i id="moodBar"></i></div></div>
-  <div class="metric"><label>УВЕРЕННОСТЬ</label><strong id="confidence">70</strong><div class="bar"><i id="confidenceBar"></i></div></div>
- </div>
+  <div class="panel">
+    <div class="stat">
+      <div class="stat-title">ЭНЕРГИЯ</div>
+      <div class="stat-value" id="energyValue">70%</div>
+      <div class="bar"><div class="fill" id="energyFill"></div></div>
+    </div>
+    <div class="stat">
+      <div class="stat-title">УВЕРЕННОСТЬ</div>
+      <div class="stat-value" id="confidenceValue">50%</div>
+      <div class="bar"><div class="fill" id="confidenceFill"></div></div>
+    </div>
+    <div class="stat">
+      <div class="stat-title">СЧАСТЬЕ ЗРИТЕЛЕЙ</div>
+      <div class="stat-value" id="happinessValue">0%</div>
+      <div class="bar"><div class="fill" id="happinessFill"></div></div>
+    </div>
+  </div>
 
- <canvas id="gameCanvas" width="800" height="470"></canvas>
+  <div class="status" id="status">
+    Выбери участника труппы сверху, а затем отправь его на сцену.
+  </div>
 
- <div class="game-actions">
-  <button class="btn secondary" id="actionBtn">✦ РАССКАЗАТЬ ШУТКУ</button>
-  <button class="btn secondary" id="pauseBtn">Ⅱ ПАУЗА</button>
- </div>
- <div id="status">Подойди к центру сцены и начинай выступление!</div>
- <div class="audience" id="audience"></div>
- <div class="controls">
-  <button class="up" data-dir="up">▲</button>
-  <button class="left" data-dir="left">◀</button>
-  <button class="down" data-dir="down">▼</button>
-  <button class="right" data-dir="right">▶</button>
- </div>
- <div class="help">
-  Управление: WASD / стрелки или кнопки на экране. Подойди к сцене, чтобы шутить. Уйди в OFFSTAGE, чтобы восстановить энергию. Во время появления злого зрителя нужно скрыться там до окончания обратного отсчёта.
- </div>
-</section>
-
-<section id="resultScreen" class="screen">
- <div class="panel result">
-  <div class="muted">ВЫСТУПЛЕНИЕ ЗАВЕРШЕНО</div>
-  <h1 id="resultTitle">ЗАЛ ПОКОРЁН!</h1>
-  <p id="resultText"></p>
-  <button class="btn primary" id="again">↻ СЫГРАТЬ ЕЩЁ</button>
- </div>
-</section>
+  <div class="hint">
+    <b>Как играть:</b> нажми на участника сверху, чтобы выбрать его.
+    Затем нажимай на нужную зону карты. Персонаж сам дойдёт до объекта.
+    На сцене нажимай несколько раз, чтобы рассмешить зрителей.
+    Отдых восстанавливает энергию, микрофоны — уверенность.
+  </div>
 </div>
 
 <script>
-const cast=[
-{id:"denis",name:"Денис",stats:[9,5,3,7,3],hair:"#24212B",skin:"#E7B28D",shirt:"#79513F",style:0,glasses:1},
-{id:"yana",name:"Яна",stats:[5,3,5,9,5],hair:"#D8B77D",skin:"#F1C6A5",shirt:"#B7A1D9",style:1},
-{id:"andrey",name:"Андрей",stats:[9,5,7,5,7],hair:"#33251F",skin:"#D9A17D",shirt:"#5D718D",style:2},
-{id:"slava",name:"Слава",stats:[5,5,5,5,5],hair:"#302B29",skin:"#E8B794",shirt:"#E2A34C",style:0},
-{id:"dasha1",name:"Даша",stats:[7,3,9,7,5],hair:"#39272D",skin:"#F0C5A9",shirt:"#C77D91",style:3},
-{id:"dasha2",name:"Даша Экзотика",stats:[7,3,7,5,5],hair:"#D7C5A1",skin:"#F0C6A8",shirt:"#7C9DAA",style:4},
-{id:"alla",name:"Алла",stats:[5,9,7,3,5],hair:"#A77B4E",skin:"#F0C6A7",shirt:"#8D83C4",style:1,glasses:1},
-{id:"katya",name:"Катя",stats:[5,7,3,3,9],hair:"#34262A",skin:"#E8B99A",shirt:"#49A6A6",style:4},
-{id:"olya",name:"Оля",stats:[7,7,5,7,7],hair:"#594137",skin:"#E8B99B",shirt:"#8C9D74",style:1},
-{id:"vika",name:"Вика",stats:[7,5,1,7,5],hair:"#805A3E",skin:"#EEC3A0",shirt:"#C47C75",style:5}
-];
-const statNames=["Харизма","Интеллект","Абсурдность","Сарказм","Сыгранность"];
-const audiences=[
- {name:"Маша",pref:"Интеллект",stat:1,happy:15,color:"#E6B2A0"},
- {name:"Игорь",pref:"Абсурдность",stat:2,happy:15,color:"#9BB9D4"},
- {name:"Лена",pref:"Сарказм",stat:3,happy:15,color:"#D5A4C7"},
- {name:"Паша",pref:"Обаяние",stat:0,happy:15,color:"#A8C69F"}
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const W = 1000;
+const H = 680;
+
+const characters = [
+  {name:"Денис", short:"Д", color:"#9a6b4f", hair:"#24212a", glasses:true, charisma:9, intellect:5, absurd:3, sarcasm:7},
+  {name:"Яна", short:"Я", color:"#e1b48c", hair:"#b98b54", glasses:false, charisma:5, intellect:3, absurd:5, sarcasm:9},
+  {name:"Андрей", short:"А", color:"#bd8c6b", hair:"#28232b", glasses:false, charisma:9, intellect:5, absurd:7, sarcasm:5},
+  {name:"Слава", short:"С", color:"#d2a17e", hair:"#30232a", glasses:false, charisma:5, intellect:5, absurd:5, sarcasm:5},
+  {name:"Даша", short:"Д", color:"#e6b99e", hair:"#34232d", glasses:false, charisma:7, intellect:3, absurd:9, sarcasm:7},
+  {name:"Даша Экзотика", short:"Э", color:"#edc7a4", hair:"#d9c18a", glasses:false, charisma:7, intellect:3, absurd:7, sarcasm:5},
+  {name:"Алла", short:"А", color:"#e5b99b", hair:"#9a704f", glasses:true, charisma:5, intellect:9, absurd:7, sarcasm:3},
+  {name:"Катя", short:"К", color:"#e2b69b", hair:"#30232d", glasses:false, charisma:5, intellect:7, absurd:3, sarcasm:3},
+  {name:"Оля", short:"О", color:"#d8a88a", hair:"#50372e", glasses:false, charisma:7, intellect:7, absurd:5, sarcasm:7},
+  {name:"Вика", short:"В", color:"#e5b99b", hair:"#a87950", glasses:false, charisma:7, intellect:5, absurd:1, sarcasm:7}
 ];
 
-let chosen=cast[6],player=null,game=false,paused=false;
-let time=180,raf=null,lastTime=0,lastTick=0;
-let tomato=null,tomatoCooldown=18;
-let x=400,y=240,keys={},joy=null;
-const canvas=document.getElementById("gameCanvas");
-const ctx=canvas.getContext("2d");
-let message="Подойди к центру сцены и начинай выступление!";
-let lastJoke=0;
+let selected = 0;
 
-function avatar(c,x,y,size=1){
- ctx.save();ctx.translate(x,y);ctx.scale(size,size);
- // shadow
- ctx.fillStyle="#11101d";ctx.fillRect(-13,15,26,5);
- // body
- ctx.fillStyle=c.shirt;ctx.fillRect(-11,-2,22,19);
- ctx.fillRect(-15,4,5,12);ctx.fillRect(10,4,5,12);
- // neck and face
- ctx.fillStyle=c.skin;ctx.fillRect(-4,-9,8,9);
- ctx.fillRect(-10,-26,20,21);
- // ears
- ctx.fillRect(-13,-20,3,6);ctx.fillRect(10,-20,3,6);
- // hair
- ctx.fillStyle=c.hair;
- if(c.style===1||c.style===3||c.style===4){
-  ctx.fillRect(-12,-31,24,8);
-  ctx.fillRect(-14,-24,5,20);ctx.fillRect(9,-24,5,20);
-  if(c.style===3)ctx.fillRect(-14,-5,5,7);
-  if(c.style===4)ctx.fillRect(10,-5,5,7);
- }else{
-  ctx.fillRect(-12,-31,24,8);ctx.fillRect(-12,-27,5,6);
-  ctx.fillRect(7,-27,5,6);
- }
- if(c.style===5)ctx.fillRect(10,-25,6,19);
- // eyes
- ctx.fillStyle="#292238";ctx.fillRect(-6,-19,3,3);ctx.fillRect(4,-19,3,3);
- ctx.fillRect(-2,-10,5,2);
- if(c.glasses){
-  ctx.strokeStyle="#282438";ctx.lineWidth=2;
-  ctx.strokeRect(-9,-22,9,7);ctx.strokeRect(1,-22,9,7);
-  ctx.beginPath();ctx.moveTo(0,-19);ctx.lineTo(1,-19);ctx.stroke();
- }
- ctx.restore();
-}
-function showScreen(id){
- document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
-}
-function renderCharacters(){
- const el=document.getElementById("characters");
- el.innerHTML="";
- cast.forEach(c=>{
-  const b=document.createElement("button");
-  b.className="char"+(chosen.id===c.id?" selected":"");
-  b.innerHTML=`<canvas width="80" height="80"></canvas><b>${c.name}</b><small>${chosen.id===c.id?"ВЫБРАН":"ВЫБРАТЬ"}</small>`;
-  const cc=b.querySelector("canvas").getContext("2d");
-  cc.imageSmoothingEnabled=false;
-  avatar(c,40,49,1.6);
-  // redraw avatar into the correct canvas
-  const target=b.querySelector("canvas").getContext("2d");
-  target.imageSmoothingEnabled=false;
-  target.save();target.scale(1,1);
-  drawSmallAvatar(target,c);
-  target.restore();
-  b.onclick=()=>{chosen=c;renderCharacters();renderStats()};
-  el.appendChild(b);
- });
-}
-function drawSmallAvatar(c2,c){
- c2.clearRect(0,0,80,80);
- c2.fillStyle="#242238";c2.fillRect(0,0,80,80);
- c2.save();c2.translate(40,50);c2.scale(1.6,1.6);
- const old=ctx;
- // draw same pixel figure using target context
- c2.fillStyle="#11101d";c2.fillRect(-13,15,26,5);
- c2.fillStyle=c.shirt;c2.fillRect(-11,-2,22,19);
- c2.fillRect(-15,4,5,12);c2.fillRect(10,4,5,12);
- c2.fillStyle=c.skin;c2.fillRect(-4,-9,8,9);c2.fillRect(-10,-26,20,21);
- c2.fillRect(-13,-20,3,6);c2.fillRect(10,-20,3,6);
- c2.fillStyle=c.hair;
- if([1,3,4].includes(c.style)){c2.fillRect(-12,-31,24,8);c2.fillRect(-14,-24,5,20);c2.fillRect(9,-24,5,20)}
- else{c2.fillRect(-12,-31,24,8);c2.fillRect(-12,-27,5,6);c2.fillRect(7,-27,5,6)}
- if(c.style===5)c2.fillRect(10,-25,6,19);
- c2.fillStyle="#292238";c2.fillRect(-6,-19,3,3);c2.fillRect(4,-19,3,3);c2.fillRect(-2,-10,5,2);
- if(c.glasses){c2.strokeStyle="#282438";c2.lineWidth=2;c2.strokeRect(-9,-22,9,7);c2.strokeRect(1,-22,9,7)}
- c2.restore();
-}
-function renderStats(){
- document.getElementById("stats").innerHTML=chosen.stats.map((v,i)=>`
- <div class="stat"><b>${statNames[i]}</b><strong>${v}/10</strong>
- <div class="bar"><i style="width:${v*10}%"></i></div></div>`).join("");
-}
-function start(){
- player={...chosen,energy:100,mood:75,confidence:70};
- audiences.forEach(a=>a.happy=15);
- x=400;y=245;time=180;tomato=null;tomatoCooldown=18;
- game=true;paused=false;lastTick=performance.now();lastJoke=0;
- showScreen("gameScreen");message="Подойди к центру сцены и начинай выступление!";
- renderAudience();updateUI();requestAnimationFrame(loop);
-}
-function drawRoom(){
- const c=ctx;
- c.clearRect(0,0,800,470);
- // room floor
- c.fillStyle="#35324b";c.fillRect(0,0,800,470);
- // floor tiles
- for(let yy=0;yy<470;yy+=32)for(let xx=0;xx<800;xx+=32){
-  c.fillStyle=((xx/32+yy/32)%2)?"#39364f":"#35324a";
-  c.fillRect(xx,yy,32,32);
- }
- // backstage
- c.fillStyle="#252238";c.fillRect(0,0,145,470);
- c.fillStyle="#413B60";c.fillRect(10,10,125,450);
- c.strokeStyle="#8f87d5";c.lineWidth=3;c.strokeRect(10,10,125,450);
- c.fillStyle="#e9e5ff";c.font="bold 17px Arial";c.textAlign="center";
- c.fillText("OFFSTAGE",72,43);
- c.font="11px Arial";c.fillStyle="#bdb5e7";c.fillText("ЗАКУЛИСЬЕ",72,60);
- // recharge station
- c.fillStyle="#655A91";c.fillRect(30,90,84,52);
- c.fillStyle="#fff";c.font="bold 11px Arial";c.fillText("ЗАРЯДКА",72,121);
- c.fillStyle="#8f87d5";c.fillRect(40,150,64,7);
- // stage
- c.fillStyle="#594D75";c.fillRect(160,30,620,260);
- c.fillStyle="#76648F";c.fillRect(160,30,620,18);
- c.fillStyle="#403651";c.fillRect(160,275,620,15);
- c.strokeStyle="#e4c77d";c.lineWidth=3;c.strokeRect(160,30,620,260);
- // curtains
- c.fillStyle="#8D415F";
- for(let i=0;i<8;i++){c.fillRect(160+i*78,30,12,245)}
- c.fillStyle="#f3d47d";c.font="bold 18px Arial";c.textAlign="center";
- c.fillText("СЦЕНА",470,72);
- // spotlight
- c.fillStyle="#f5df9c12";c.beginPath();c.moveTo(470,75);c.lineTo(330,270);c.lineTo(610,270);c.closePath();c.fill();
- // audience
- c.fillStyle="#27243A";c.fillRect(160,310,620,145);
- c.fillStyle="#aaa6bd";c.font="bold 13px Arial";c.fillText("ЗРИТЕЛЬНЫЙ ЗАЛ",470,330);
- audiences.forEach((a,i)=>{
-  const ax=260+i*135,ay=380;
-  c.fillStyle="#514967";c.fillRect(ax-22,ay+8,44,29);
-  c.fillStyle=a.color;c.fillRect(ax-12,ay-17,24,24);
-  c.fillStyle="#33283c";c.fillRect(ax-7,ay-9,3,3);c.fillRect(ax+5,ay-9,3,3);
-  c.fillStyle="#fff";c.font="10px Arial";c.fillText(a.name,ax,ay+51);
- });
- // labels
- c.fillStyle="#c9c3df";c.font="11px Arial";c.textAlign="left";
- c.fillText("← УЙТИ ЗА КУЛИСЫ",170,450);
- // player
- avatar(player,x,y,1.5);
- if(x<145){
-  c.fillStyle="#9bd6b4";c.font="bold 11px Arial";c.textAlign="center";
-  c.fillText("+ ЭНЕРГИЯ",x,y-42);
- }
- // tomato enemy
- if(tomato){
-  c.fillStyle="#ed777d";c.beginPath();c.arc(tomato.x,tomato.y,13,0,Math.PI*2);c.fill();
-  c.fillStyle="#5B9B62";c.fillRect(tomato.x-3,tomato.y-17,6,7);
-  c.fillStyle="#fff";c.font="bold 11px Arial";c.textAlign="center";
-  c.fillText("ЗЛОЙ ЗРИТЕЛЬ",tomato.x,tomato.y-27);
-  c.fillText(tomato.left+" сек.",tomato.x,tomato.y+30);
-  c.strokeStyle="#ed777d";c.lineWidth=2;c.strokeRect(147,8,646,290);
- }
-}
-function loop(now){
- if(!game)return;
- if(!paused){
-  let dt=Math.min((now-lastTick)/1000,.05);lastTick=now;
-  update(dt);
- }
- drawRoom();
- if(game)raf=requestAnimationFrame(loop);
-}
-function update(dt){
- time-=dt;
- if(time<=0){time=0;endGame(false);return}
- const speed=190;
- let dx=0,dy=0;
- if(keys.ArrowLeft||keys.a||keys.A||keys.left)dx--;
- if(keys.ArrowRight||keys.d||keys.D||keys.right)dx++;
- if(keys.ArrowUp||keys.w||keys.W||keys.up)dy--;
- if(keys.ArrowDown||keys.s||keys.S||keys.down)dy++;
- if(dx&&dy){dx*=.707;dy*=.707}
- x=Math.max(28,Math.min(770,x+dx*speed*dt));
- y=Math.max(90,Math.min(440,y+dy*speed*dt));
- const offstage=x<145;
- if(offstage){
-  player.energy=Math.min(100,player.energy+19*dt);
-  player.mood=Math.min(100,player.mood+.5*dt);
- }else{
-  player.energy=Math.max(0,player.energy-.45*dt);
- }
- audiences.forEach(a=>a.happy=Math.max(0,a.happy-.09*dt));
- tomatoCooldown-=dt;
- if(!tomato&&tomatoCooldown<=0){
-  tomato={x:650,y:350,left:10};
-  tomatoCooldown=26+Math.random()*12;
-  message="⚠ ЗЛОЙ ЗРИТЕЛЬ! Беги в OFFSTAGE!";
- }
- if(tomato){
-  tomato.left-=dt;
-  if(tomato.left<=0){
-   if(!offstage){
-    player.energy=Math.max(0,player.energy-25);
-    player.mood=Math.max(0,player.mood-20);
-    player.confidence=Math.max(0,player.confidence-15);
-    audiences.forEach(a=>a.happy=Math.max(0,a.happy-10));
-    message="🍅 В тебя попали помидором! Ты потерял энергию и уверенность.";
-   }else{
-    message="Ты спрятался! Злой зритель ушёл.";
-   }
-   tomato=null;
-  }
- }
- if(player.energy<=0&&!offstage){
-  player.confidence=Math.max(0,player.confidence-.12*dt);
- }
- if(audiences.every(a=>a.happy>=100)){endGame(true);return}
- updateUI();
-}
-function joke(){
- if(!game||paused)return;
- if(x<145){message="Ты за кулисами. Вернись на сцену, чтобы шутить.";return}
- if(y>300){message="Ты слишком далеко от сцены. Подойди к прожектору.";return}
- if(tomato){message="Сейчас не до шуток! Спрячься от злого зрителя.";return}
- if(player.energy<8){message="Ты выдохся. Уйди в OFFSTAGE и подзарядись.";return}
- const now=Date.now();
- if(now-lastJoke<500)return;
- lastJoke=now;
- player.energy-=8;
- player.confidence=Math.min(100,player.confidence+2);
- player.mood=Math.min(100,player.mood+1);
- audiences.forEach(a=>{
-  const talent=player.stats[a.stat];
-  const gain=2.5+talent*.65+player.stats[0]*.15+player.confidence*.018;
-  a.happy=Math.min(100,a.happy+gain);
- });
- message="Ты выдал шутку! Все зрители немного счастливее.";
- renderAudience();updateUI();
- if(audiences.every(a=>a.happy>=100))endGame(true);
-}
-function updateUI(){
- document.getElementById("time").textContent=`${String(Math.floor(time/60)).padStart(2,"0")}:${String(Math.floor(time%60)).padStart(2,"0")}`;
- for(const k of ["energy","mood","confidence"]){
-  document.getElementById(k).textContent=Math.round(player[k]);
-  document.getElementById(k+"Bar").style.width=player[k]+"%";
- }
- document.getElementById("status").innerHTML=tomato?`<span class="warning">🍅 ${message}</span>`:message;
- document.getElementById("actionBtn").textContent=x<145?"⚡ ВЕРНУТЬСЯ НА СЦЕНУ":"✦ РАССКАЗАТЬ ШУТКУ";
-}
-function renderAudience(){
- document.getElementById("audience").innerHTML=audiences.map(a=>`
- <div class="person"><b>${a.name}</b><small>${a.pref}</small>
- <div class="bar"><i style="width:${a.happy}%;background:#80ce9d"></i></div>
- <small>${Math.round(a.happy)}% счастья</small></div>`).join("");
-}
-function endGame(win){
- game=false;cancelAnimationFrame(raf);
- showScreen("resultScreen");
- document.getElementById("resultTitle").textContent=win?"ЗАЛ ПОКОРЁН!":"ВРЕМЯ ВЫШЛО!";
- const avg=Math.round(audiences.reduce((s,a)=>s+a.happy,0)/4);
- document.getElementById("resultText").textContent=win
- ?`Все зрители счастливы на 100%. Ты справился за ${formatTime(180-time)}!`
- :`Среднее счастье зала — ${avg}%. Попробуй ещё раз.`;
-}
-function formatTime(s){return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`}
-document.getElementById("start").onclick=start;
-document.getElementById("again").onclick=()=>{showScreen("selectScreen");renderCharacters();renderStats()};
-document.getElementById("actionBtn").onclick=joke;
-document.getElementById("pauseBtn").onclick=()=>{
- if(!game)return;
- paused=!paused;
- document.getElementById("pauseBtn").textContent=paused?"▶ ПРОДОЛЖИТЬ":"Ⅱ ПАУЗА";
- if(paused)message="Пауза. Нажми «Продолжить», когда будешь готов.";
- else{lastTick=performance.now();message="Игра продолжается!"}
- updateUI();
+const player = {
+  x: 500,
+  y: 190,
+  targetX: 500,
+  targetY: 350,
+  moving: false,
+  walkingTime: 0,
+  action: null,
+  actionTime: 0,
+  actionDuration: 4,
+  energy: 70,
+  confidence: 50,
+  happiness: [0,0,0,0]
 };
-document.addEventListener("keydown",e=>{
- if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
- keys[e.key]=true;
- if(e.key===" "){joke()}
-});
-document.addEventListener("keyup",e=>keys[e.key]=false);
-document.querySelectorAll("[data-dir]").forEach(b=>{
- const dir=b.dataset.dir;
- const map={up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"};
- const key=map[dir];
- b.addEventListener("pointerdown",e=>{e.preventDefault();keys[key]=true});
- ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>keys[key]=false));
-});
-renderCharacters();renderStats();
+
+let lastTime = performance.now();
+let message = "Выбери участника труппы сверху, а затем отправь его на сцену.";
+let gameWon = false;
+
+const stations = {
+  mic: {x:190, y:405, radius:95},
+  stage: {x:500, y:365, radius:145},
+  rest: {x:810, y:405, radius:95}
+};
+
+function clamp(n,min,max) {
+  return Math.max(min,Math.min(max,n));
+}
+
+function average(arr) {
+  return arr.reduce((a,b)=>a+b,0)/arr.length;
+}
+
+function setMessage(text) {
+  message = text;
+  document.getElementById("status").textContent = text;
+}
+
+function updateStats() {
+  document.getElementById("energyValue").textContent = Math.round(player.energy)+"%";
+  document.getElementById("confidenceValue").textContent = Math.round(player.confidence)+"%";
+  document.getElementById("happinessValue").textContent = Math.round(average(player.happiness))+"%";
+
+  document.getElementById("energyFill").style.width = player.energy+"%";
+  document.getElementById("confidenceFill").style.width = player.confidence+"%";
+  document.getElementById("happinessFill").style.width = average(player.happiness)+"%";
+}
+
+function roundedRect(x,y,w,h,r,fill,stroke) {
+  ctx.beginPath();
+  ctx.roundRect(x,y,w,h,r);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if(stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+  }
+}
+
+function drawText(text,x,y,size=18,color="#29263c",align="center",weight="normal") {
+  ctx.fillStyle = color;
+  ctx.font = weight+" "+size+"px Arial";
+  ctx.textAlign = align;
+  ctx.fillText(text,x,y);
+}
+
+function drawAvatar(x,y,char,scale=1,selectedAvatar=false) {
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(scale,scale);
+
+  // Тень
+  ctx.fillStyle = "rgba(35,30,55,0.17)";
+  ctx.beginPath();
+  ctx.ellipse(0,23,19,7,0,0,Math.PI*2);
+  ctx.fill();
+
+  // Тело
+  ctx.fillStyle = char.color;
+  ctx.beginPath();
+  ctx.roundRect(-13,2,26,24,6);
+  ctx.fill();
+
+  // Голова
+  ctx.fillStyle = char.color;
+  ctx.beginPath();
+  ctx.arc(0,-8,13,0,Math.PI*2);
+  ctx.fill();
+
+  // Волосы
+  ctx.fillStyle = char.hair;
+  ctx.beginPath();
+  ctx.arc(0,-12,13,Math.PI,Math.PI*2);
+  ctx.fill();
+  ctx.fillRect(-13,-12,5,12);
+  ctx.fillRect(8,-12,5,12);
+
+  // Глаза
+  ctx.fillStyle = "#29263c";
+  ctx.fillRect(-6,-8,3,3);
+  ctx.fillRect(4,-8,3,3);
+
+  // Очки
+  if(char.glasses) {
+    ctx.strokeStyle = "#29263c";
+    ctx.lineWidth = 1.7;
+    ctx.strokeRect(-9,-11,8,7);
+    ctx.strokeRect(2,-11,8,7);
+    ctx.beginPath();
+    ctx.moveTo(-1,-8);
+    ctx.lineTo(2,-8);
+    ctx.stroke();
+  }
+
+  // Улыбка
+  ctx.strokeStyle = "#7c4848";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(0,-3,4,0.15,Math.PI-0.15);
+  ctx.stroke();
+
+  if(selectedAvatar) {
+    ctx.strokeStyle = "#f2c75c";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(0,-5,19,0,Math.PI*2);
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+function drawBackground() {
+  // Пол
+  ctx.fillStyle = "#eae8f8";
+  ctx.fillRect(0,0,W,H);
+
+  // Верхняя зона команды
+  ctx.fillStyle = "#d8d3eb";
+  ctx.fillRect(0,0,W,125);
+
+  drawText("ТРУППА КОМ.ЮНИТИ",500,25,17,"#51476b","center","bold");
+  drawText("Нажми на участника, чтобы выбрать персонажа",500,45,12,"#77708f");
+
+  // Карточки игроков
+  const startX = 50;
+  const gap = 100;
+
+  characters.forEach((char,i)=>{
+    const x = startX+i*gap;
+    const isSelected = i===selected;
+
+    roundedRect(
+      x-39,53,78,65,9,
+      isSelected ? "#fff1c9" : "#eeeaf8",
+      isSelected ? "#c99c38" : "#c4bddb"
+    );
+
+    drawAvatar(x,78,char,0.75,isSelected);
+    drawText(char.name,x,111,10,"#393550","center",isSelected?"bold":"normal");
+  });
+
+  // Разделитель
+  ctx.fillStyle = "#aaa3c9";
+  ctx.fillRect(0,125,W,4);
+
+  // Зал и сцена
+  ctx.fillStyle = "#e4e1f2";
+  ctx.fillRect(0,129,W,551);
+
+  // Декоративная рамка карты
+  ctx.strokeStyle = "#c6c0dd";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(15,143,970,520);
+
+  // Проходы
+  ctx.fillStyle = "#d8d3e9";
+  ctx.fillRect(105,310,790,125);
+  ctx.fillRect(435,145,130,510);
+
+  // Центральная светлая сцена
+  roundedRect(350,205,300,300,24,"#fff8e8","#d5c49e");
+
+  // Сцена и свет
+  ctx.fillStyle = "#f3e5bd";
+  ctx.beginPath();
+  ctx.arc(500,355,125,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.strokeStyle = "#e6d49f";
+  ctx.lineWidth = 3;
+  ctx.setLineDash([8,8]);
+  ctx.beginPath();
+  ctx.arc(500,355,115,0,Math.PI*2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Надпись сцены
+  drawText("ВЫСТУПАТЬ",500,325,25,"#51476b","center","bold");
+  drawText("НАЖИМАЙ, ЧТОБЫ РАССМЕШИТЬ ЗАЛ",500,350,11,"#8b7d59");
+
+  // Микрофоны слева
+  roundedRect(45,280,220,250,18,"#d9d2eb","#aaa0cd");
+  drawText("МИКРОФОНЫ",155,310,17,"#51476b","center","bold");
+
+  drawMicrophone(112,380);
+  drawMicrophone(190,380);
+
+  roundedRect(65,445,180,58,12,"#f0ebfa","#a99ecb");
+  drawText("ПОПРАВИТЬ МИКРОФОН",155,469,13,"#51476b","center","bold");
+  drawText("+ уверенность",155,488,12,"#6e648b");
+
+  // Закулисье справа
+  roundedRect(735,280,220,250,18,"#cfe2d4","#91b59c");
+  drawText("ЗАКУЛИСЬЕ",845,310,17,"#3f6850","center","bold");
+
+  // Диван
+  roundedRect(775,350,140,72,18,"#789b83","#52775e");
+  roundedRect(786,358,118,43,12,"#9bbba1");
+  ctx.fillStyle = "#52775e";
+  ctx.fillRect(780,410,10,14);
+  ctx.fillRect(900,410,10,14);
+
+  drawText("ОТДОХНУТЬ",845,469,15,"#3f6850","center","bold");
+  drawText("+ энергия",845,489,12,"#52775e");
+
+  // Зрители внизу
+  drawText("ЗРИТЕЛИ",500,558,15,"#51476b","center","bold");
+
+  const audienceX = [365,455,545,635];
+  const audienceColors = ["#d5a18b","#e3bd9a","#c99c82","#e0b7a1"];
+
+  audienceX.forEach((x,i)=>{
+    // кресло
+    roundedRect(x-29,575,58,57,10,"#aaa1c9");
+    ctx.fillStyle = audienceColors[i];
+    ctx.beginPath();
+    ctx.arc(x,583,12,0,Math.PI*2);
+    ctx.fill();
+
+    // выражение лица
+    ctx.fillStyle = "#29263c";
+    ctx.fillRect(x-5,581,2,2);
+    ctx.fillRect(x+4,581,2,2);
+
+    ctx.strokeStyle = "#754b4b";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    const happy = player.happiness[i]/100;
+    ctx.arc(x,588,4,0.15,Math.PI-0.15);
+    ctx.stroke();
+
+    drawText(Math.round(player.happiness[i])+"%",x,650,12,"#51476b","center","bold");
+  });
+
+  // Легенда
+  drawText("Выбери зону, куда отправить персонажа",500,675,11,"#77708f");
+}
+
+function drawMicrophone(x,y) {
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.strokeStyle = "#51476b";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.lineTo(0,38);
+  ctx.moveTo(-12,38);
+  ctx.lineTo(12,38);
+  ctx.stroke();
+
+  ctx.fillStyle = "#51476b";
+  ctx.beginPath();
+  ctx.roundRect(-7,-19,14,28,7);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function drawPlayer() {
+  const char = characters[selected];
+
+  // Маркер выбранного персонажа
+  ctx.fillStyle = "rgba(201,156,56,0.18)";
+  ctx.beginPath();
+  ctx.ellipse(player.x,player.y+22,29,12,0,0,Math.PI*2);
+  ctx.fill();
+
+  // Небольшое покачивание при ходьбе
+  const bounce = player.moving ? Math.sin(player.walkingTime*13)*3 : 0;
+
+  ctx.save();
+  ctx.translate(player.x,player.y+bounce);
+
+  drawAvatar(0,0,char,1.25,true);
+
+  // Индикатор выбранного игрока
+  ctx.fillStyle = "#51476b";
+  ctx.beginPath();
+  ctx.roundRect(-32,-48,64,18,7);
+  ctx.fill();
+
+  ctx.fillStyle = "#fff";
+  ctx.font = "bold 11px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText(char.name,0,-35);
+
+  ctx.restore();
+
+  // Прогресс действия
+  if(player.action) {
+    const progress = 1-player.actionTime/player.actionDuration;
+    roundedRect(player.x-31,player.y-61,62,8,4,"#d1cce0");
+    roundedRect(player.x-31,player.y-61,62*progress,8,4,"#8b80c7");
+
+    drawText(
+      player.action==="rest" ? "ОТДЫХ" : "МИКРОФОН",
+      player.x,
+      player.y-68,
+      10,
+      "#51476b",
+      "center",
+      "bold"
+    );
+  }
+}
+
+function drawMovementTarget() {
+  if(!player.moving) return;
+
+  ctx.strokeStyle = "#8b80c7";
+  ctx.lineWidth = 2;
+  ctx.setLineDash([5,6]);
+  ctx.beginPath();
+  ctx.moveTo(player.x,player.y);
+  ctx.lineTo(player.targetX,player.targetY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = "#8b80c7";
+  ctx.beginPath();
+  ctx.arc(player.targetX,player.targetY,7,0,Math.PI*2);
+  ctx.fill();
+}
+
+function drawActionOverlay() {
+  if(!player.action) return;
+
+  const remaining = Math.max(0,player.actionTime);
+  const label = player.action==="rest" ? "ПЕРЕДЫШКА" : "НАСТРОЙКА МИКРОФОНА";
+
+  roundedRect(365,155,270,45,12,"rgba(57,53,80,0.92)");
+  drawText(label,500,174,13,"#fff","center","bold");
+  drawText("Осталось: "+remaining.toFixed(1)+" сек.",500,190,12,"#f5dfa1");
+}
+
+function render() {
+  drawBackground();
+  drawMovementTarget();
+  drawPlayer();
+  drawActionOverlay();
+}
+
+function startMovement(x,y,action) {
+  if(player.action) {
+    setMessage("Персонаж занят. Дождись окончания действия.");
+    return;
+  }
+
+  player.targetX = x;
+  player.targetY = y;
+  player.moving = true;
+  player.action = null;
+  player.nextAction = action;
+  setMessage("Персонаж идёт к объекту...");
+}
+
+function beginAction(action) {
+  player.moving = false;
+  player.action = action;
+  player.actionDuration = 4;
+  player.actionTime = 4;
+
+  if(action==="rest") {
+    setMessage("Персонаж отдыхает. Через 4 секунды энергия восстановится.");
+  } else if(action==="mic") {
+    setMessage("Персонаж настраивает микрофон. Через 4 секунды уверенность повысится.");
+  }
+}
+
+function arriveAtDestination() {
+  const action = player.nextAction;
+  player.nextAction = null;
+
+  if(action==="rest" || action==="mic") {
+    beginAction(action);
+  } else {
+    player.moving = false;
+    setMessage("Ты на сцене. Нажимай на центральную зону, чтобы выступать!");
+  }
+}
+
+function perform() {
+  if(player.action) {
+    setMessage("Сначала закончи текущее действие.");
+    return;
+  }
+
+  if(player.moving) {
+    setMessage("Персонаж ещё идёт. Дождись, пока он дойдёт до сцены.");
+    return;
+  }
+
+  const distance = Math.hypot(player.x-500,player.y-365);
+
+  if(distance>155) {
+    setMessage("Сначала отправь персонажа на сцену.");
+    return;
+  }
+
+  if(player.energy<5) {
+    setMessage("Слишком мало энергии. Отправь персонажа отдохнуть.");
+    return;
+  }
+
+  const char = characters[selected];
+
+  // Харизма и уверенность влияют на силу выступления
+  const bonus = char.charisma*0.45 + player.confidence*0.025;
+  const gain = clamp(2.5+bonus,3,8);
+
+  player.happiness = player.happiness.map((value,i)=>{
+    const audienceBonus = [1,0.85,1.1,0.95][i];
+    return clamp(value+gain*audienceBonus,0,100);
+  });
+
+  player.energy = clamp(player.energy-2.5,0,100);
+
+  if(average(player.happiness)>=100) {
+    gameWon = true;
+    setMessage("Зал в восторге! Выступление удалось. Ты собрал счастливую публику!");
+  } else {
+    setMessage("Хорошая шутка! Счастье зрителей растёт. Продолжай выступать.");
+  }
+
+  updateStats();
+}
+
+function handleClick(e) {
+  const rect = canvas.getBoundingClientRect();
+  const x = (e.clientX-rect.left)*W/rect.width;
+  const y = (e.clientY-rect.top)*H/rect.height;
+
+  // Выбор участника
+  if(y<125) {
+    const index = Math.round((x-50)/100);
+    if(index>=0 && index<characters.length) {
+      if(player.action || player.moving) {
+        setMessage("Сначала закончи текущее действие и дождись остановки персонажа.");
+        return;
+      }
+      selected = index;
+      setMessage("Выбран персонаж: "+characters[selected].name+". Теперь выбери действие на карте.");
+    }
+    return;
+  }
+
+  if(player.action) {
+    setMessage("Персонаж занят. Дождись окончания действия.");
+    return;
+  }
+
+  // Микрофоны
+  if(x<290 && y>260 && y<550) {
+    startMovement(190,405,"mic");
+    return;
+  }
+
+  // Закулисье
+  if(x>710 && y>260 && y<550) {
+    startMovement(810,405,"rest");
+    return;
+  }
+
+  // Сцена
+  if(x>340 && x<660 && y>205 && y<510) {
+    const distance = Math.hypot(player.x-500,player.y-365);
+
+    if(distance>155) {
+      startMovement(500,365,"stage");
+    } else {
+      perform();
+    }
+  }
+}
+
+canvas.addEventListener("pointerdown",handleClick);
+
+function update(dt) {
+  if(player.moving) {
+    const dx = player.targetX-player.x;
+    const dy = player.targetY-player.y;
+    const distance = Math.hypot(dx,dy);
+
+    player.walkingTime += dt;
+
+    const speed = 190;
+    const step = speed*dt;
+
+    if(distance<=step+2) {
+      player.x = player.targetX;
+      player.y = player.targetY;
+      arriveAtDestination();
+    } else {
+      player.x += dx/distance*step;
+      player.y += dy/distance*step;
+    }
+  }
+
+  if(player.action) {
+    player.actionTime -= dt;
+
+    if(player.actionTime<=0) {
+      const finishedAction = player.action;
+      player.action = null;
+
+      if(finishedAction==="rest") {
+        player.energy = clamp(player.energy+35,0,100);
+        setMessage("Отдых окончен! Энергия восстановлена.");
+      }
+
+      if(finishedAction==="mic") {
+        player.confidence = clamp(player.confidence+30,0,100);
+        setMessage("Микрофон настроен! Уверенность повысилась.");
+      }
+
+      updateStats();
+    }
+  }
+
+  // Небольшой естественный расход энергии на сцене
+  if(!player.moving && !player.action &&
+     Math.hypot(player.x-500,player.y-365)<155) {
+    player.energy = clamp(player.energy-dt*0.15,0,100);
+  }
+}
+
+function loop(now) {
+  const dt = Math.min((now-lastTime)/1000,0.05);
+  lastTime = now;
+
+  update(dt);
+  render();
+  requestAnimationFrame(loop);
+}
+
+updateStats();
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>
