@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Труппа Импровс</title>
-
 <style>
 :root {
  --red: #C84B4B;
@@ -19,11 +18,9 @@
  --green: #86B99A;
  --gold: #D6B16E;
 }
-
 * {
  box-sizing: border-box;
 }
-
 body {
  margin: 0;
  min-height: 100vh;
@@ -32,53 +29,43 @@ body {
  color: var(--white);
  font-family: Arial, sans-serif;
 }
-
 button {
  font: inherit;
  cursor: pointer;
 }
-
 button:disabled {
  opacity: .4;
  cursor: not-allowed;
 }
-
 .screen {
  display: none;
  width: min(1500px, 100%);
  margin: 0 auto;
 }
-
 .screen.active {
  display: block;
 }
-
 .panel {
  background: var(--panel);
  border: 1px solid #555558;
  border-radius: 16px;
  padding: 25px;
 }
-
 h1, h2, h3, p {
  margin-top: 0;
 }
-
 h1 {
  font-size: clamp(34px, 6vw, 64px);
  letter-spacing: 3px;
 }
-
 h2 {
  font-size: clamp(23px, 4vw, 34px);
 }
-
 .subtitle {
  color: #BEBEC2;
  letter-spacing: 2px;
  font-size: 12px;
 }
-
 .primary-btn,
 .secondary-btn {
  border-radius: 10px;
@@ -86,39 +73,31 @@ h2 {
  font-weight: bold;
  transition: .15s;
 }
-
 .primary-btn {
  background: var(--red);
  color: white;
 }
-
 .primary-btn:hover {
  background: var(--red-light);
  transform: translateY(-2px);
 }
-
 .secondary-btn {
  background: var(--panel-light);
  color: white;
  border: 1px solid #77777C;
 }
-
 .secondary-btn:hover {
  background: #5A5A5E;
 }
-
 /* ГЛАВНОЕ МЕНЮ */
-
 .menu-content {
  text-align: center;
  padding: 35px 10px;
 }
-
 .menu-logo {
  font-size: clamp(70px, 15vw, 130px);
  margin: 25px 0;
 }
-
 .menu-buttons {
  display: flex;
  flex-direction: column;
@@ -126,19 +105,15 @@ h2 {
  max-width: 360px;
  margin: 35px auto 0;
 }
-
 .menu-buttons button {
  width: 100%;
  font-size: 17px;
 }
-
 /* ВЫБОР ПЕРСОНАЖА */
-
 .selection-header {
  text-align: center;
  margin-bottom: 20px;
 }
-
 .character-carousel {
  display: flex;
  gap: 16px;
@@ -147,7 +122,6 @@ h2 {
  scroll-snap-type: x mandatory;
  scrollbar-color: var(--red) var(--panel);
 }
-
 .character-card {
  flex: 0 0 255px;
  background: #29292C;
@@ -158,13 +132,11 @@ h2 {
  cursor: pointer;
  transition: .15s;
 }
-
 .character-card.selected {
  border: 3px solid var(--red);
  background: #414144;
  transform: translateY(-4px);
 }
-
 .portrait {
  height: 195px;
  border-radius: 10px;
@@ -175,66 +147,53 @@ h2 {
  font-size: 100px;
  margin-bottom: 12px;
 }
-
 .character-name {
  text-align: center;
  font-size: 21px;
  font-weight: bold;
  margin-bottom: 15px;
 }
-
 .stat {
  margin: 12px 0;
 }
-
 .stat-name {
  color: #D0D0D3;
  font-size: 11px;
  letter-spacing: 1px;
  margin-bottom: 6px;
 }
-
 .stat-bar {
  display: flex;
  gap: 3px;
 }
-
 .stat-segment {
  height: 9px;
  flex: 1;
  border-radius: 3px;
  background: #555558;
 }
-
 .stat-segment.filled {
  background: var(--red);
 }
-
 .selection-actions {
  display: flex;
  justify-content: center;
  gap: 12px;
  flex-wrap: wrap;
 }
-
 /* ОБУЧЕНИЕ */
-
 .tutorial-content {
  line-height: 1.65;
  color: #DEDEE1;
 }
-
 .tutorial-content h3 {
  color: white;
  margin-top: 22px;
 }
-
 .tutorial-content strong {
  color: #F08B8B;
 }
-
 /* ИГРОВОЙ ЭКРАН */
-
 #gameScreen.active {
  display: flex;
  flex-direction: column;
@@ -242,7 +201,6 @@ h2 {
  min-height: 0;
  gap: 9px;
 }
-
 .game-top {
  display: flex;
  justify-content: space-between;
@@ -251,18 +209,15 @@ h2 {
  flex-wrap: wrap;
  flex-shrink: 0;
 }
-
 .game-title {
  font-size: 21px;
  font-weight: bold;
 }
-
 .game-stats {
  display: flex;
  gap: 8px;
  flex-wrap: wrap;
 }
-
 .small-stat {
  background: var(--panel);
  border: 1px solid #555558;
@@ -270,9 +225,7 @@ h2 {
  padding: 8px 12px;
  font-size: 13px;
 }
-
 /* КАРТА */
-
 .map-area {
  position: relative;
  width: 100%;
@@ -287,9 +240,7 @@ h2 {
  background-position: center;
  background-repeat: no-repeat;
 }
-
 /* КОМАНДА */
-
 .team-layer {
  position: absolute;
  left: 16%;
@@ -301,7 +252,6 @@ h2 {
  align-items: start;
  z-index: 4;
 }
-
 .team-member {
  min-width: 0;
  position: relative;
@@ -313,16 +263,13 @@ h2 {
  text-shadow: 1px 2px 3px black;
  transition: .15s;
 }
-
 .team-member:hover {
  transform: scale(1.08);
 }
-
 .team-member.active-player .team-avatar {
  outline: 3px solid #F2A0A0;
  background: var(--red-dark);
 }
-
 .team-avatar {
  width: clamp(28px, 4.2vw, 55px);
  height: clamp(28px, 4.2vw, 55px);
@@ -336,14 +283,12 @@ h2 {
  font-size: clamp(19px, 3vw, 35px);
  position: relative;
 }
-
 .team-name {
  font-size: clamp(7px, .9vw, 12px);
  font-weight: bold;
  overflow-wrap: anywhere;
  line-height: 1.1;
 }
-
 .event-bubble {
  position: absolute;
  top: -10px;
@@ -360,22 +305,18 @@ h2 {
  box-shadow: 0 2px 5px #0008;
  z-index: 10;
 }
-
 .event-bubble.idea {
  display: flex;
  background: #FFE58A;
 }
-
 .event-bubble.problem {
  display: flex;
  background: #FF8989;
 }
-
 /* ЗОНЫ КАРТЫ */
-
 .map-zone {
  position: absolute;
- top: 30%;
+ top: 15%;
  height: 46%;
  border: 2px dashed #FFFFFFBB;
  background: #29292C55;
@@ -392,10 +333,6 @@ h2 {
  transition: .15s;
  z-index: 2;
 }
-
-/* Подписи остаются на прежнем уровне,
-   хотя области нажатия подняты выше */
-
 .zone-label {
  position: absolute;
  left: 50%;
@@ -404,19 +341,15 @@ h2 {
  width: calc(100% - 10px);
  pointer-events: none;
 }
-
 .map-zone:hover {
  background: #C84B4B77;
  border-color: white;
 }
-
 /* 14% + 68% + 14% = 96% */
-
 #micZone {
  left: 1%;
  width: 14%;
 }
-
 #stageZone {
  left: 16%;
  width: 68%;
@@ -424,14 +357,11 @@ h2 {
  background: #C84B4B22;
  font-size: clamp(16px, 2vw, 25px);
 }
-
 #restZone {
  left: 85%;
  width: 14%;
 }
-
 /* ИГРОК */
-
 .player-token {
  position: absolute;
  left: 50%;
@@ -443,7 +373,6 @@ h2 {
  pointer-events: none;
  transition: left .1s linear, top .1s linear;
 }
-
 .player-label {
  position: absolute;
  left: 50%;
@@ -457,9 +386,7 @@ h2 {
  pointer-events: none;
  white-space: nowrap;
 }
-
 /* ОБЩЕЕ СЧАСТЬЕ ВНИЗУ КАРТЫ */
-
 .mood-overlay {
  position: absolute;
  left: 17%;
@@ -472,7 +399,6 @@ h2 {
  padding: 9px 15px;
  box-shadow: 0 2px 8px #0008;
 }
-
 .mood-heading {
  display: flex;
  justify-content: space-between;
@@ -482,14 +408,12 @@ h2 {
  font-weight: bold;
  margin-bottom: 7px;
 }
-
 .mood-track {
  height: 13px;
  background: #555558;
  border-radius: 20px;
  overflow: hidden;
 }
-
 .mood-fill {
  height: 100%;
  width: 75%;
@@ -497,9 +421,7 @@ h2 {
  border-radius: 20px;
  transition: width .2s;
 }
-
 /* ПАНЕЛЬ УПРАВЛЕНИЯ */
-
 .game-controls {
  flex-shrink: 0;
  background: var(--panel);
@@ -507,20 +429,17 @@ h2 {
  border-radius: 12px;
  padding: 11px 13px;
 }
-
 .controls-buttons {
  display: flex;
  flex-wrap: wrap;
  gap: 8px;
 }
-
 .controls-buttons button {
  flex: 1;
  min-width: 140px;
  padding: 11px 13px;
  font-size: 13px;
 }
-
 .game-message {
  color: #D5D5D8;
  font-size: 13px;
@@ -528,7 +447,6 @@ h2 {
  margin-top: 8px;
  line-height: 1.4;
 }
-
 .event-status {
  margin-top: 7px;
  padding: 8px 11px;
@@ -538,19 +456,15 @@ h2 {
  line-height: 1.4;
  font-size: 12px;
 }
-
 .event-status.visible {
  display: block;
 }
-
 .event-status.idea-status {
  border-left: 4px solid #FFE58A;
 }
-
 .event-status.problem-status {
  border-left: 4px solid var(--red-light);
 }
-
 .back-btn {
  flex-shrink: 0;
  align-self: flex-start;
@@ -560,47 +474,37 @@ h2 {
  padding: 3px 5px;
  font-size: 12px;
 }
-
 /* ПОБЕДА И ПОРАЖЕНИЕ */
-
 .end-content {
  text-align: center;
  padding: 45px 15px;
 }
-
 .end-emoji {
  font-size: 85px;
  margin-bottom: 15px;
 }
-
 /* АДАПТАЦИЯ */
-
 @media (max-width: 700px) {
  body {
    padding: 6px;
  }
-
  #gameScreen.active {
    height: calc(100dvh - 12px);
    gap: 6px;
  }
-
  .game-title {
    font-size: 17px;
  }
-
  .game-stats {
    width: 100%;
    gap: 5px;
  }
-
  .small-stat {
    flex: 1;
    text-align: center;
    padding: 7px 4px;
    font-size: 11px;
  }
-
  .team-layer {
    left: 1%;
    width: 98%;
@@ -609,125 +513,99 @@ h2 {
    height: 31%;
    top: 1%;
  }
-
  .team-avatar {
    width: 27px;
    height: 27px;
    font-size: 18px;
  }
-
  .team-name {
    font-size: 7px;
  }
-
  .map-zone {
-   top: 32%;
+   top: 16%;
    height: 43%;
    font-size: 8px;
    padding: 2px;
  }
-
  .zone-label {
    top: 59.3%;
    width: calc(100% - 4px);
  }
-
  #stageZone {
    font-size: 13px;
  }
-
  .mood-overlay {
    left: 8%;
    right: 8%;
    padding: 7px 10px;
  }
-
  .mood-heading {
    font-size: 11px;
  }
-
  .mood-track {
    height: 11px;
  }
-
  .game-controls {
    padding: 8px;
  }
-
  .controls-buttons {
    gap: 5px;
  }
-
  .controls-buttons button {
    min-width: 0;
    padding: 10px 5px;
    font-size: 10px;
  }
-
  .game-message {
    font-size: 11px;
    margin-top: 6px;
  }
-
  .event-status {
    font-size: 11px;
  }
-
  .back-btn {
    font-size: 11px;
  }
 }
-
 @media (max-height: 650px) {
  body {
    padding-top: 5px;
    padding-bottom: 5px;
  }
-
  #gameScreen.active {
    height: calc(100dvh - 10px);
    gap: 5px;
  }
-
  .game-controls {
    padding: 7px 10px;
  }
-
  .controls-buttons button {
    padding: 8px 10px;
  }
-
  .game-message {
    margin-top: 4px;
  }
-
  .back-btn {
    padding: 1px 5px;
  }
 }
 </style>
 </head>
-
 <body>
-
 <!-- ГЛАВНОЕ МЕНЮ -->
-
 <section id="menuScreen" class="screen active">
  <div class="panel menu-content">
    <div class="subtitle">ИМПРОВИЗАЦИОННАЯ ИГРА</div>
    <h1>ТРУППА ИМПРОВС</h1>
    <div class="menu-logo">🎭</div>
    <div class="subtitle">ТВОЯ СЦЕНА. ТВОЯ КОМАНДА. ТВОЯ ИГРА.</div>
-
    <div class="menu-buttons">
      <button class="primary-btn" onclick="openSelection()">ИГРАТЬ</button>
      <button class="secondary-btn" onclick="showScreen('tutorialScreen')">ОБУЧЕНИЕ</button>
    </div>
  </div>
 </section>
-
 <!-- ВЫБОР ПЕРСОНАЖА -->
-
 <section id="selectionScreen" class="screen">
  <div class="panel">
    <div class="selection-header">
@@ -735,374 +613,222 @@ h2 {
      <h2>Выбери импровизатора</h2>
      <p class="subtitle">Листай персонажей и изучай их характеристики</p>
    </div>
-
    <div class="character-carousel" id="characterCarousel"></div>
-
    <div class="selection-actions">
      <button class="secondary-btn" onclick="showScreen('menuScreen')">НАЗАД</button>
      <button class="primary-btn" onclick="startGame()">ВЫБРАТЬ ПЕРСОНАЖА</button>
    </div>
  </div>
 </section>
-
 <!-- ОБУЧЕНИЕ -->
-
 <section id="tutorialScreen" class="screen">
  <div class="panel">
    <div class="subtitle">ПРАВИЛА ИГРЫ</div>
    <h2>Как покорить публику?</h2>
-
    <div class="tutorial-content">
      <h3>🎯 Твоя цель</h3>
      <p>Подними общую шкалу счастья аудитории до 100%. Если она упадёт до нуля — ты проиграл.</p>
-
      <h3>⏳ Следи за настроением</h3>
      <p>Настроение аудитории постепенно падает само по себе.</p>
-
      <h3>🎤 Выступай</h3>
      <p>Отправляйся на широкую центральную сцену. Каждое выступление повышает счастье аудитории, но расходует энергию.</p>
-
      <h3>💡 Подхватывай идеи</h3>
      <p>У коллег периодически появляются идеи новых шуток. Нажми на участника с лампочкой в течение 10 секунд. Команда получит общую шутку, которая повысит счастье аудитории.</p>
-
      <h3>❗ Помогай коллегам</h3>
      <p>У участников могут возникать проблемы. Нажми на коллегу с восклицательным знаком. Твой персонаж подойдёт к нему и потратит 3 секунды на помощь.</p>
-
      <h3>🎚 Поправь микрофон</h3>
      <p>Настройка занимает 4 секунды и повышает уверенность. Уверенность увеличивает эффективность выступлений.</p>
-
      <h3>🛋 Отдохни</h3>
      <p>Отдых занимает 4 секунды и восстанавливает энергию.</p>
    </div>
-
    <div class="menu-buttons">
      <button class="primary-btn" onclick="openSelection()">НАЧАТЬ ИГРУ</button>
      <button class="secondary-btn" onclick="showScreen('menuScreen')">В ГЛАВНОЕ МЕНЮ</button>
    </div>
  </div>
 </section>
-
 <!-- ИГРА -->
-
 <section id="gameScreen" class="screen">
-
  <div class="game-top">
    <div>
      <div class="subtitle">ТРУППА ИМПРОВС</div>
      <div class="game-title" id="currentCharacterName">Персонаж</div>
    </div>
-
    <div class="game-stats">
      <div class="small-stat">⚡ Энергия: <strong id="energyNumber">100</strong></div>
      <div class="small-stat">🎤 Уверенность: <strong id="confidenceNumber">0</strong></div>
      <div class="small-stat">⏱ <strong id="timer">00:00</strong></div>
    </div>
  </div>
-
  <div class="map-area" id="mapArea">
-
    <div class="team-layer" id="teamLayer"></div>
-
    <button class="map-zone" id="micZone" onclick="goToZone('mic')">
      <span class="zone-label">🎤 МИКРОФОНЫ</span>
    </button>
-
    <button class="map-zone" id="stageZone" onclick="goToZone('stage')">
      <span class="zone-label">🎭 СЦЕНА</span>
    </button>
-
    <button class="map-zone" id="restZone" onclick="goToZone('rest')">
      <span class="zone-label">🛋 OFFSTAGE</span>
    </button>
-
    <div class="player-token" id="playerToken">🧑</div>
    <div class="player-label" id="playerLabel">Игрок</div>
-
    <div class="mood-overlay">
      <div class="mood-heading">
        <span>СЧАСТЬЕ АУДИТОРИИ</span>
        <span id="overallNumber">75%</span>
      </div>
-
      <div class="mood-track">
        <div class="mood-fill" id="overallFill"></div>
      </div>
    </div>
-
  </div>
-
  <div class="game-controls">
    <div class="controls-buttons">
-
      <button class="secondary-btn" id="micButton" onclick="goToZone('mic')">
        🎤 ПОПРАВИТЬ МИКРОФОН
      </button>
-
      <button class="primary-btn" id="performButton" onclick="perform()">
        🎭 ВЫСТУПАТЬ
      </button>
-
      <button class="secondary-btn" id="restButton" onclick="goToZone('rest')">
        🛋 ОТДОХНУТЬ
      </button>
-
    </div>
-
    <div class="game-message" id="gameMessage">
      Отправляйся на сцену!
    </div>
-
    <div class="event-status" id="eventStatus"></div>
  </div>
-
  <button class="back-btn" onclick="confirmExit()">Выйти в меню</button>
-
 </section>
-
 <!-- ПОБЕДА / ПОРАЖЕНИЕ -->
-
 <section id="endScreen" class="screen">
  <div class="panel end-content">
    <div class="end-emoji" id="endEmoji">🏆</div>
    <h1 id="endTitle">ПОБЕДА!</h1>
    <p id="endDescription">Ты покорил публику!</p>
    <div class="menu-buttons">
-     <button class="primary-btn" onclick="openSelection()">ИГРАТЬ СНОВА</button>
+     <button class="primary-btn" onclick="openSelection()">ИГРАТЬ ЕЩЁ</button>
      <button class="secondary-btn" onclick="showScreen('menuScreen')">В ГЛАВНОЕ МЕНЮ</button>
    </div>
  </div>
 </section>
-
 <script>
-
 /* ==================================
-   ПЕРСОНАЖИ
+  ПЕРСОНАЖИ
 ================================== */
-
 const characters = [
- {
-   name: "Денис",
-   emoji: "👨🏻‍🦱",
-   charisma: 9,
-   intelligence: 5,
-   absurdity: 3,
-   sarcasm: 7,
-   chemistry: 3,
-   problem: "слишком увлёкся"
- },
- {
-   name: "Яна",
-   emoji: "👩🏼",
-   charisma: 5,
-   intelligence: 3,
-   absurdity: 5,
-   sarcasm: 9,
-   chemistry: 5,
-   problem: "начала волноваться"
- },
- {
-   name: "Андрей",
-   emoji: "🧔🏻",
-   charisma: 9,
-   intelligence: 5,
-   absurdity: 7,
-   sarcasm: 5,
-   chemistry: 7,
-   problem: "потерял сюжет"
- },
- {
-   name: "Слава",
-   emoji: "👨🏻",
-   charisma: 5,
-   intelligence: 5,
-   absurdity: 5,
-   sarcasm: 5,
-   chemistry: 5,
-   problem: "не услышал идею"
- },
- {
-   name: "Даша",
-   emoji: "👩🏻",
-   charisma: 7,
-   intelligence: 3,
-   absurdity: 9,
-   sarcasm: 7,
-   chemistry: 5,
-   problem: "начала сходить с ума"
- },
- {
-   name: "Даша Экзотика",
-   emoji: "👩🏼‍🦰",
-   charisma: 7,
-   intelligence: 3,
-   absurdity: 7,
-   sarcasm: 5,
-   chemistry: 5,
-   problem: "расхотела играть"
- },
- {
-   name: "Алла",
-   emoji: "👩🏻‍🦰",
-   charisma: 5,
-   intelligence: 9,
-   absurdity: 7,
-   sarcasm: 3,
-   chemistry: 5,
-   problem: "начала загоняться"
- },
- {
-   name: "Катя",
-   emoji: "👩🏻",
-   charisma: 5,
-   intelligence: 7,
-   absurdity: 3,
-   sarcasm: 3,
-   chemistry: 9,
-   problem: "потеряла мотивацию"
- },
- {
-   name: "Оля",
-   emoji: "👩🏽",
-   charisma: 7,
-   intelligence: 7,
-   absurdity: 5,
-   sarcasm: 7,
-   chemistry: 7,
-   problem: "ударилась головой"
- },
- {
-   name: "Вика",
-   emoji: "👩🏼",
-   charisma: 7,
-   intelligence: 5,
-   absurdity: 1,
-   sarcasm: 7,
-   chemistry: 5,
-   problem: "закатила глаза"
- }
+ {name:"Денис",emoji:"👨🏻‍🦱",charisma:9,intellect:5,absurdity:3,sarcasm:7,chemistry:3,problem:"Слишком увлёкся"},
+ {name:"Яна",emoji:"👩🏼",charisma:5,intellect:3,absurdity:5,sarcasm:9,chemistry:5,problem:"Начала волноваться"},
+ {name:"Андрей",emoji:"🧔🏻",charisma:9,intellect:5,absurdity:7,sarcasm:5,chemistry:7,problem:"Потерял сюжет"},
+ {name:"Слава",emoji:"👨🏻",charisma:5,intellect:5,absurdity:5,sarcasm:5,chemistry:5,problem:"Не услышал идею"},
+ {name:"Даша",emoji:"👩🏻",charisma:7,intellect:3,absurdity:9,sarcasm:7,chemistry:5,problem:"Начала сходить с ума"},
+ {name:"Даша Экзотика",emoji:"👩🏼‍🦰",charisma:7,intellect:3,absurdity:7,sarcasm:5,chemistry:5,problem:"Расхотела играть"},
+ {name:"Алла",emoji:"👩🏻‍🦰",charisma:5,intellect:9,absurdity:7,sarcasm:3,chemistry:5,problem:"Начала загоняться"},
+ {name:"Катя",emoji:"👩🏻",charisma:5,intellect:7,absurdity:3,sarcasm:3,chemistry:9,problem:"Потеряла мотивацию"},
+ {name:"Оля",emoji:"👩🏽",charisma:7,intellect:7,absurdity:5,sarcasm:7,chemistry:7,problem:"Ударилась головой"},
+ {name:"Вика",emoji:"👩🏼",charisma:7,intellect:5,absurdity:1,sarcasm:7,chemistry:5,problem:"Закатила глаза"}
 ];
-
+const statNames = [
+ ["charisma","ХАРИЗМА"],
+ ["intellect","ИНТЕЛЛЕКТ"],
+ ["absurdity","АБСУРДНОСТЬ"],
+ ["sarcasm","САРКАЗМ"],
+ ["chemistry","СЫГРАННОСТЬ"]
+];
 /* ==================================
-   СОСТОЯНИЕ ИГРЫ
+  СОСТОЯНИЕ ИГРЫ
 ================================== */
-
 let selectedCharacter = 0;
 let player = null;
 let team = [];
-
 let energy = 100;
 let confidence = 0;
 let audienceMood = 75;
-
 let playerX = 50;
 let playerY = 58;
-
 let destinationX = 50;
 let destinationY = 58;
-
 let currentZone = "start";
 let busy = false;
 let gameRunning = false;
-
 let startTime = 0;
 let elapsedTime = 0;
-
 let gameInterval = null;
 let movementInterval = null;
 let ideaTimer = null;
 let problemTimer = null;
 let actionTimeout = null;
 let ideaExpiryTimer = null;
-
 const MOOD_DECAY = 0.35;
-
 const IDEA_INTERVAL_MIN = 18000;
 const IDEA_INTERVAL_MAX = 30000;
-
 const PROBLEM_INTERVAL_MIN = 24000;
 const PROBLEM_INTERVAL_MAX = 40000;
-
 /* ==================================
-   ЭКРАНЫ
+  ЭКРАНЫ
 ================================== */
-
 function showScreen(id) {
  document.querySelectorAll(".screen").forEach(screen => {
    screen.classList.remove("active");
  });
-
  document.getElementById(id).classList.add("active");
 }
-
 /* ==================================
-   ВЫБОР ПЕРСОНАЖА
+  ВЫБОР ПЕРСОНАЖА
 ================================== */
-
 function openSelection() {
- showScreen("selectionScreen");
  renderCharacterCards();
+ showScreen("selectionScreen");
 }
-
 function renderCharacterCards() {
- const carousel = document.getElementById("characterCarousel");
-
- carousel.innerHTML = "";
-
+ const container = document.getElementById("characterCarousel");
+ container.innerHTML = "";
  characters.forEach((character,index) => {
    const card = document.createElement("div");
-
    card.className = "character-card" +
      (index === selectedCharacter ? " selected" : "");
-
+   let statsHTML = "";
+   statNames.forEach(([key,title]) => {
+     statsHTML += `
+       <div class="stat">
+         <div class="stat-name">${title}</div>
+         <div class="stat-bar">
+           ${Array.from({length:10},(_,i) =>
+             `<div class="stat-segment ${i < character[key] ? "filled" : ""}"></div>`
+           ).join("")}
+         </div>
+       </div>
+     `;
+   });
    card.innerHTML = `
      <div class="portrait">${character.emoji}</div>
      <div class="character-name">${character.name}</div>
-     ${renderStat("ХАРИЗМА",character.charisma)}
-     ${renderStat("ИНТЕЛЛЕКТ",character.intelligence)}
-     ${renderStat("АБСУРДНОСТЬ",character.absurdity)}
-     ${renderStat("САРКАЗМ",character.sarcasm)}
-     ${renderStat("СЫГРАННОСТЬ",character.chemistry)}
+     ${statsHTML}
    `;
-
-   card.addEventListener("click",() => {
+   card.onclick = () => {
      selectedCharacter = index;
      renderCharacterCards();
-   });
-
-   carousel.appendChild(card);
+   };
+   container.appendChild(card);
  });
+ setTimeout(() => {
+   const selected = container.children[selectedCharacter];
+   if (selected) {
+     selected.scrollIntoView({
+       block:"nearest",
+       inline:"center"
+     });
+   }
+ },50);
 }
-
-function renderStat(name,value) {
- let html = `
-   <div class="stat">
-     <div class="stat-name">${name}</div>
-     <div class="stat-bar">
- `;
-
- for (let i = 1; i <= 9; i++) {
-   html += `
-     <div class="stat-segment ${i <= value ? "filled" : ""}"></div>
-   `;
- }
-
- html += `
-     </div>
-   </div>
- `;
-
- return html;
-}
-
 /* ==================================
-   ЗАПУСК ИГРЫ
+  НАЧАЛО ИГРЫ
 ================================== */
-
 function startGame() {
  stopAllTimers();
-
  player = {...characters[selectedCharacter]};
-
  team = characters.map((character,index) => ({
    ...character,
    index,
@@ -1110,70 +836,47 @@ function startGame() {
    eventId:null,
    eventStarted:false
  }));
-
  energy = 100;
  confidence = 0;
  audienceMood = 75;
-
  playerX = 50;
  playerY = 58;
-
  destinationX = 50;
  destinationY = 58;
-
  currentZone = "start";
  busy = false;
  gameRunning = true;
-
  startTime = Date.now();
  elapsedTime = 0;
-
  document.getElementById("currentCharacterName").textContent =
    "Ты играешь за: " + player.name;
-
  document.getElementById("playerToken").textContent = player.emoji;
  document.getElementById("playerLabel").textContent = player.name;
-
  renderTeam();
-
  document.getElementById("playerToken").style.left = "50%";
  document.getElementById("playerToken").style.top = "58%";
-
  document.getElementById("playerLabel").style.left = "50%";
  document.getElementById("playerLabel").style.top = "58%";
-
  updateInterface();
-
  setMessage("Отправляйся на сцену и начинай выступление!");
-
  showEventStatus("");
-
  showScreen("gameScreen");
-
  gameInterval = setInterval(gameTick,1000);
  movementInterval = setInterval(movePlayer,40);
-
  scheduleIdea();
  scheduleProblem();
 }
-
 /* ==================================
-   КОМАНДА НА КАРТЕ
+  КОМАНДА НА КАРТЕ
 ================================== */
-
 function renderTeam() {
  const layer = document.getElementById("teamLayer");
-
  layer.innerHTML = "";
-
  team.forEach((member,index) => {
    const button = document.createElement("button");
-
    button.className = "team-member" +
      (index === selectedCharacter ? " active-player" : "");
-
    button.id = "teamMember" + index;
-
    button.innerHTML = `
      <div class="team-avatar">
        ${member.emoji}
@@ -1181,588 +884,429 @@ function renderTeam() {
      </div>
      <div class="team-name">${member.name}</div>
    `;
-
    button.addEventListener("click",() => {
      handleTeamClick(index);
    });
-
    layer.appendChild(button);
  });
 }
-
 function updateTeamEvents() {
  team.forEach((member,index) => {
    const bubble = document.getElementById("eventBubble" + index);
    const button = document.getElementById("teamMember" + index);
-
    if (!bubble || !button) return;
-
    bubble.className = "event-bubble";
-
    if (member.event === "idea") {
      bubble.classList.add("idea");
      bubble.textContent = "💡";
    }
-
    if (member.event === "problem") {
      bubble.classList.add("problem");
      bubble.textContent = "!";
    }
-
    button.classList.toggle(
      "active-player",
      index === selectedCharacter
    );
  });
 }
-
 /* ==================================
-   ИДЕИ НОВЫХ ШУТОК
+  ИДЕИ НОВЫХ ШУТОК
 ================================== */
-
 function scheduleIdea() {
  if (!gameRunning) return;
-
  ideaTimer = setTimeout(() => {
    createIdea();
  },randomBetween(18000,30000));
 }
-
 function createIdea() {
  if (!gameRunning) return;
-
  const candidates = team.filter(member =>
    member.index !== selectedCharacter &&
    member.event === null
  );
-
  if (candidates.length > 0) {
    const member = candidates[
      Math.floor(Math.random()*candidates.length)
    ];
-
    const id = Date.now() + Math.random();
-
    member.event = "idea";
    member.eventId = id;
-
    setMessage(
      member.name + " придумал новую шутку! Успей подхватить идею."
    );
-
    showEventStatus(
      "idea-status",
      "💡 " + member.name +
      " придумал новую шутку! Нажми на его персонажа в течение 10 секунд."
    );
-
    updateTeamEvents();
-
    ideaExpiryTimer = setTimeout(() => {
      if (member.event === "idea" && member.eventId === id) {
        member.event = null;
        member.eventId = null;
-
        setMessage("Идея " + member.name + " пропала.");
-
        showEventStatus("");
-
        updateTeamEvents();
      }
    },10000);
  }
-
  scheduleIdea();
 }
-
 function catchIdea(index) {
  const member = team[index];
-
  if (!member || member.event !== "idea") return;
-
  clearTimeout(ideaExpiryTimer);
-
  member.event = null;
  member.eventId = null;
-
  const bonus = 4 + player.chemistry * 0.8;
-
  audienceMood = Math.min(100,audienceMood + bonus);
-
  setMessage(
    member.name + " поделился идеей! Команда придумала общую шутку."
  );
-
  showEventStatus(
    "idea-status",
    "✨ Идея подхвачена! Счастье аудитории +" +
    bonus.toFixed(1) + "%."
  );
-
  updateTeamEvents();
  updateInterface();
  checkGameEnd();
 }
-
 /* ==================================
-   ПРОБЛЕМЫ УЧАСТНИКОВ
+  ПРОБЛЕМЫ УЧАСТНИКОВ
 ================================== */
-
 function scheduleProblem() {
  if (!gameRunning) return;
-
  problemTimer = setTimeout(() => {
    createProblem();
  },randomBetween(24000,40000));
 }
-
 function createProblem() {
  if (!gameRunning) return;
-
  const candidates = team.filter(member =>
    member.index !== selectedCharacter &&
    member.event === null
  );
-
  if (candidates.length > 0) {
    const member = candidates[
      Math.floor(Math.random()*candidates.length)
    ];
-
    member.event = "problem";
    member.eventId = Date.now() + Math.random();
-
    setMessage(
      member.name + ": " + member.problem +
      "! Нужно помочь коллеге."
    );
-
    showEventStatus(
      "problem-status",
      "❗ " + member.name + ": " + member.problem +
      ". Нажми на его персонажа, чтобы помочь."
    );
-
    updateTeamEvents();
  }
-
  scheduleProblem();
 }
-
 function solveProblem(index) {
  const member = team[index];
-
  if (!member || member.event !== "problem") return;
-
  member.event = null;
  member.eventId = null;
  member.eventStarted = false;
-
  setMessage(
    "Ты помог " + member.name + ". Он возвращается в игру!"
  );
-
  showEventStatus(
    "problem-status",
    "✓ " + member.name + " снова готов играть."
  );
-
  updateTeamEvents();
 }
-
 /* ==================================
-   ВЗАИМОДЕЙСТВИЕ С КОМАНДОЙ
+  ВЗАИМОДЕЙСТВИЕ С КОМАНДОЙ
 ================================== */
-
 function handleTeamClick(index) {
  if (!gameRunning || busy) return;
-
  if (index === selectedCharacter) {
    setMessage("Это твой персонаж. Ты управляешь им через игровые зоны.");
    return;
  }
-
  const member = team[index];
-
  if (member.event === "idea") {
    catchIdea(index);
    return;
  }
-
  if (member.event === "problem") {
    helpTeammate(index);
    return;
  }
-
  setMessage(member.name + " сейчас в порядке.");
 }
-
 /* ==================================
-   ПОМОЩЬ КОЛЛЕГЕ
+  ПОМОЩЬ КОЛЛЕГЕ
 ================================== */
-
 function helpTeammate(index) {
  if (!gameRunning || busy) return;
-
  const member = team[index];
-
  if (!member || member.event !== "problem") return;
-
  busy = true;
  member.eventStarted = true;
-
  const mobile = window.matchMedia("(max-width: 700px)").matches;
-
  const targetX = mobile
    ? 10 + (index % 5) * 20
    : 19.4 + index * 6.8;
-
  const targetY = mobile
    ? (index < 5 ? 10 : 24)
    : 14;
-
  destinationX = targetX;
  destinationY = targetY;
-
  currentZone = "teammate";
-
  setMessage("Ты идёшь к " + member.name + ", чтобы помочь...");
-
  showEventStatus(
    "problem-status",
    "❗ Помогаем " + member.name + "..."
  );
-
  const checkMovement = setInterval(() => {
    if (!gameRunning) {
      clearInterval(checkMovement);
      return;
    }
-
    const dx = playerX - destinationX;
    const dy = playerY - destinationY;
-
    if (Math.sqrt(dx*dx + dy*dy) < 1.5) {
      clearInterval(checkMovement);
-
      setMessage("Ты помогаешь " + member.name + "...");
-
      actionTimeout = setTimeout(() => {
        if (!gameRunning) return;
-
        solveProblem(index);
-
        busy = false;
-
        destinationX = 50;
        destinationY = 58;
-
        updateInterface();
      },3000);
    }
  },100);
 }
-
 /* ==================================
-   ПЕРЕМЕЩЕНИЕ
+  ПЕРЕМЕЩЕНИЕ
 ================================== */
-
 const zoneCoordinates = {
  mic:   {x:8,y:58},
  stage: {x:50,y:58},
  rest:  {x:92,y:58}
 };
-
 function goToZone(zone) {
  if (!gameRunning || busy) return;
-
  if (zone === "stage" && energy < 2) {
    setMessage("Мало энергии. Сначала отдохни!");
    return;
  }
-
  destinationX = zoneCoordinates[zone].x;
  destinationY = zoneCoordinates[zone].y;
-
  currentZone = zone;
-
  if (zone === "stage") {
    setMessage("Ты выходишь на широкую сцену.");
  }
-
  if (zone === "mic") {
    setMessage("Ты идёшь к микрофонам...");
  }
-
  if (zone === "rest") {
    setMessage("Ты идёшь за кулисы...");
  }
 }
-
 function movePlayer() {
  if (!gameRunning) return;
-
  const dx = destinationX - playerX;
  const dy = destinationY - playerY;
-
  const distance = Math.sqrt(dx*dx + dy*dy);
-
  if (distance < 0.5) {
    playerX = destinationX;
    playerY = destinationY;
  } else {
    const speed = 0.65;
-
    playerX += dx / distance * Math.min(speed,distance);
    playerY += dy / distance * Math.min(speed,distance);
  }
-
  const token = document.getElementById("playerToken");
  const label = document.getElementById("playerLabel");
-
  token.style.left = playerX + "%";
  token.style.top = playerY + "%";
-
  label.style.left = playerX + "%";
  label.style.top = playerY + "%";
-
  if (!busy) checkArrival();
 }
-
 function playerIsAt(zone) {
  const target = zoneCoordinates[zone];
-
  const dx = playerX - target.x;
  const dy = playerY - target.y;
-
  return Math.sqrt(dx*dx + dy*dy) < 1.5;
 }
-
 function checkArrival() {
  if (!gameRunning || busy) return;
-
  if (currentZone === "mic" && playerIsAt("mic")) {
    startAction("mic");
  }
-
  if (currentZone === "rest" && playerIsAt("rest")) {
    startAction("rest");
  }
 }
-
 /* ==================================
-   ВЫСТУПЛЕНИЕ
+  ВЫСТУПЛЕНИЕ
 ================================== */
-
 function perform() {
  if (!gameRunning || busy) return;
-
  if (!playerIsAt("stage")) {
    setMessage("Сначала подойди к сцене!");
    return;
  }
-
  if (energy < 2) {
    setMessage("Закончилась энергия. Нужно отдохнуть!");
    return;
  }
-
  const increase =
    3 +
    player.charisma * 0.65 +
    confidence * 0.035;
-
  audienceMood = Math.min(100,audienceMood + increase);
-
  energy = Math.max(0,energy - 2.5);
-
  setMessage(
    "Ты выступил! Счастье аудитории +" +
    increase.toFixed(1) + "%."
  );
-
  updateInterface();
  checkGameEnd();
 }
-
 /* ==================================
-   МИКРОФОНЫ И ОТДЫХ
+  МИКРОФОНЫ И ОТДЫХ
 ================================== */
-
 function startAction(zone) {
  if (!gameRunning || busy) return;
  if (!playerIsAt(zone)) return;
-
+ // Сбрасываем выбранную зону сразу: checkArrival вызывается постоянно,
+ // и без этого действие запускается заново после каждого завершения.
+ currentZone = null;
  busy = true;
-
  if (zone === "mic") {
    setMessage("Настраиваешь микрофон...");
-
    actionTimeout = setTimeout(() => {
      if (!gameRunning) return;
-
      confidence = Math.min(100,confidence + 30);
      busy = false;
-
      setMessage("Микрофон настроен! Уверенность +30.");
-
      updateInterface();
    },4000);
  }
-
  if (zone === "rest") {
    setMessage("Ты отдыхаешь за кулисами...");
-
    actionTimeout = setTimeout(() => {
      if (!gameRunning) return;
-
      energy = Math.min(100,energy + 35);
      busy = false;
-
      setMessage("Ты отдохнул! Энергия +35.");
-
      updateInterface();
    },4000);
  }
 }
-
 /* ==================================
-   ТАЙМЕР
+  ТАЙМЕР
 ================================== */
-
 function gameTick() {
  if (!gameRunning) return;
-
  elapsedTime = Math.floor((Date.now()-startTime)/1000);
-
  const minutes = Math.floor(elapsedTime/60);
  const seconds = elapsedTime%60;
-
  document.getElementById("timer").textContent =
    String(minutes).padStart(2,"0") + ":" +
    String(seconds).padStart(2,"0");
-
  audienceMood = Math.max(0,audienceMood-MOOD_DECAY);
-
  updateInterface();
  checkGameEnd();
 }
-
 /* ==================================
-   ИНТЕРФЕЙС
+  ИНТЕРФЕЙС
 ================================== */
-
 function updateInterface() {
  document.getElementById("energyNumber").textContent =
    Math.round(energy);
-
  document.getElementById("confidenceNumber").textContent =
    Math.round(confidence);
-
  document.getElementById("overallNumber").textContent =
    Math.round(audienceMood) + "%";
-
  document.getElementById("overallFill").style.width =
    audienceMood + "%";
-
  const fill = document.getElementById("overallFill");
-
  fill.style.background =
    audienceMood <= 25 ? "#8F3038" :
    audienceMood <= 50 ? "#C17A62" :
    "#C84B4B";
-
  document.getElementById("performButton").disabled =
    !gameRunning ||
    busy ||
    !playerIsAt("stage") ||
    energy < 2;
-
  document.getElementById("micButton").disabled =
    !gameRunning || busy;
-
  document.getElementById("restButton").disabled =
    !gameRunning || busy;
-
  updateTeamEvents();
 }
-
 function setMessage(message) {
  document.getElementById("gameMessage").textContent = message;
 }
-
 function showEventStatus(type,message) {
  const box = document.getElementById("eventStatus");
-
  if (!message) {
    box.className = "event-status";
    box.textContent = "";
    return;
  }
-
  box.className = "event-status visible " + type;
  box.textContent = message;
 }
-
 /* ==================================
-   ПОБЕДА И ПОРАЖЕНИЕ
+  ПОБЕДА И ПОРАЖЕНИЕ
 ================================== */
-
 function checkGameEnd() {
  if (!gameRunning) return;
-
  if (audienceMood <= 0) {
    finishGame(false);
    return;
  }
-
  if (audienceMood >= 100) {
    finishGame(true);
  }
 }
-
 function finishGame(victory) {
  if (!gameRunning) return;
-
  gameRunning = false;
  busy = false;
-
  stopAllTimers();
-
  if (victory) {
    document.getElementById("endEmoji").textContent = "🏆";
    document.getElementById("endTitle").textContent = "ПОБЕДА!";
-
    document.getElementById("endDescription").textContent =
      "Ты покорил публику! Труппа Импровс сорвала овации.";
  } else {
    document.getElementById("endEmoji").textContent = "🍅";
    document.getElementById("endTitle").textContent = "ПОРАЖЕНИЕ";
-
    document.getElementById("endDescription").textContent =
      "Аудитория потеряла всё настроение. Публика не простила тебе этого выступления.";
  }
-
  showScreen("endScreen");
 }
-
 /* ==================================
-   СЛУЖЕБНЫЕ ФУНКЦИИ
+  СЛУЖЕБНЫЕ ФУНКЦИИ
 ================================== */
-
 function randomBetween(min,max) {
  return Math.floor(Math.random()*(max-min+1))+min;
 }
-
 function stopAllTimers() {
  if (gameInterval) clearInterval(gameInterval);
  if (movementInterval) clearInterval(movementInterval);
-
  if (ideaTimer) clearTimeout(ideaTimer);
  if (problemTimer) clearTimeout(problemTimer);
  if (actionTimeout) clearTimeout(actionTimeout);
  if (ideaExpiryTimer) clearTimeout(ideaExpiryTimer);
-
  gameInterval = null;
  movementInterval = null;
  ideaTimer = null;
@@ -1770,7 +1314,6 @@ function stopAllTimers() {
  actionTimeout = null;
  ideaExpiryTimer = null;
 }
-
 function confirmExit() {
  if (confirm("Выйти в меню? Текущий прогресс будет потерян.")) {
    gameRunning = false;
@@ -1778,13 +1321,10 @@ function confirmExit() {
    showScreen("menuScreen");
  }
 }
-
 /* ==================================
-   ЗАПУСК
+  ЗАПУСК
 ================================== */
-
 renderCharacterCards();
-
 </script>
 </body>
-  </html>
+ </html>
