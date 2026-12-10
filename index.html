@@ -89,7 +89,6 @@ h2 {
 .secondary-btn:hover {
  background: #5A5A5E;
 }
-/* ПОДСКАЗКА НА КНОПКЕ */
 .btn-hint {
  display: block;
  font-size: 11px;
@@ -249,6 +248,16 @@ h2 {
  border-radius: 8px;
  padding: 8px 12px;
  font-size: 13px;
+ transition: .2s;
+}
+.small-stat.timer-warning {
+ border-color: var(--red);
+ background: #4B2424;
+ animation: timerPulse .8s infinite;
+}
+@keyframes timerPulse {
+ 0%, 100% { opacity: 1; }
+ 50% { opacity: .55; }
 }
 /* КАРТА */
 .map-area {
@@ -540,6 +549,60 @@ h2 {
  font-size: 85px;
  margin-bottom: 15px;
 }
+/* КАРТОЧКИ-ПОДСКАЗКИ */
+.hint-overlay {
+ display: none;
+ position: fixed;
+ inset: 0;
+ background: rgba(0, 0, 0, .78);
+ z-index: 1000;
+ align-items: center;
+ justify-content: center;
+ padding: 20px;
+}
+.hint-overlay.visible {
+ display: flex;
+}
+.hint-card {
+ background: var(--panel);
+ border: 2px solid var(--red);
+ border-radius: 16px;
+ padding: 30px 26px;
+ max-width: 480px;
+ width: 100%;
+ text-align: center;
+ animation: hintPop .3s ease-out;
+ box-shadow: 0 10px 40px #000a;
+}
+@keyframes hintPop {
+ from { transform: scale(.9); opacity: 0; }
+ to { transform: scale(1); opacity: 1; }
+}
+.hint-icon {
+ font-size: 64px;
+ margin-bottom: 8px;
+ line-height: 1;
+}
+.hint-title {
+ font-size: 24px;
+ margin-bottom: 14px;
+ color: var(--white);
+}
+.hint-text {
+ font-size: 15px;
+ line-height: 1.55;
+ color: #DEDEE1;
+ margin-bottom: 20px;
+}
+.hint-progress {
+ font-size: 12px;
+ color: var(--grey);
+ margin-bottom: 14px;
+ letter-spacing: 2px;
+}
+.hint-card .primary-btn {
+ width: 100%;
+}
 /* АДАПТАЦИЯ */
 @media (max-width: 700px) {
  body {
@@ -634,6 +697,12 @@ h2 {
  .back-btn {
    font-size: 11px;
  }
+ .hint-card {
+   padding: 22px 18px;
+ }
+ .hint-icon { font-size: 48px; }
+ .hint-title { font-size: 20px; }
+ .hint-text { font-size: 14px; }
 }
 @media (max-height: 650px) {
  body {
@@ -695,15 +764,15 @@ h2 {
    <h2>Как покорить публику?</h2>
    <div class="tutorial-content">
      <h3>🎯 Твоя цель</h3>
-     <p>Подними общую шкалу счастья аудитории до 100%. Если она упадёт до нуля — ты проиграл.</p>
-     <h3>⏳ Следи за настроением</h3>
-     <p>Настроение аудитории постепенно падает само по себе.</p>
+     <p>Подними общую шкалу счастья аудитории до 100% <strong>за 2 минуты</strong>. Если время выйдет или шкала упадёт до нуля — ты проиграл.</p>
+     <h3>⏳ Следи за временем</h3>
+     <p>Настроение аудитории постепенно падает само по себе, а таймер тикает. Не медли!</p>
      <h3>🎤 Выступай</h3>
      <p>Отправляйся на широкую центральную сцену. Каждое выступление повышает счастье аудитории, но расходует энергию.</p>
      <h3>💡 Подхватывай идеи</h3>
-     <p>У коллег периодически появляются идеи новых шуток. Нажми на участника с лампочкой в течение 10 секунд. Команда получит общую шутку, которая повысит счастье аудитории.</p>
+     <p>У коллег периодически появляются идеи новых шуток. Нажми на участника с лампочкой в течение 10 секунд. Команда получит общую шутку, которая повысит счастье аудитории. <strong>Пропустишь 3 идеи — проиграешь!</strong></p>
      <h3>❗ Помогай коллегам</h3>
-     <p>У участников могут возникать проблемы. Нажми на коллегу с восклицательным знаком. Твой персонаж подойдёт к нему и потратит 3 секунды на помощь.</p>
+     <p>У участников могут возникать проблемы. Нажми на коллегу с восклицательным знаком. Твой персонаж подойдёт к нему и потратит 3 секунды на помощь. <strong>Если не помочь в течение 20 секунд — коллега обидится. 3 обиженных — и ты проиграл!</strong></p>
      <h3>🎚 Поправь микрофон</h3>
      <p>Настройка занимает 4 секунды и повышает уверенность. Уверенность увеличивает эффективность выступлений.</p>
      <h3>🛋 Отдохни</h3>
@@ -725,7 +794,7 @@ h2 {
    <div class="game-stats">
      <div class="small-stat">⚡ Энергия: <strong id="energyNumber">100</strong></div>
      <div class="small-stat">🎤 Уверенность: <strong id="confidenceNumber">0</strong></div>
-     <div class="small-stat">⏱ <strong id="timer">00:00</strong></div>
+     <div class="small-stat">⏱ <strong id="timer">2:00</strong></div>
    </div>
  </div>
  <div class="map-area" id="mapArea">
@@ -742,7 +811,7 @@ h2 {
    <div class="player-token" id="playerToken"></div>
    <div class="player-label" id="playerLabel">Игрок</div>
    <div class="map-hints" id="mapHints">
-     Нажми на кнопку "Выступать", чтобы развеселить зал.
+     🎯 Нажимай на карте: 🎤 микрофоны · 🎭 сцена · 🛋 offstage &nbsp;•&nbsp; 💡 лови идеи коллег · ❗ помогай с проблемами
    </div>
    <div class="mood-overlay">
      <div class="mood-heading">
@@ -787,11 +856,19 @@ h2 {
    </div>
  </div>
 </section>
+<!-- ПОДСКАЗКИ -->
+<div class="hint-overlay" id="hintOverlay">
+ <div class="hint-card">
+   <div class="hint-icon" id="hintIcon">🎭</div>
+   <h2 class="hint-title" id="hintTitle">Как играть</h2>
+   <p class="hint-text" id="hintText">…</p>
+   <div class="hint-progress" id="hintProgress">1 / 3</div>
+   <button class="primary-btn" id="hintBtn" onclick="nextHint()">Далее</button>
+ </div>
+</div>
 <script>
 /* ==================================
   ПЕРСОНАЖИ
-  image — путь к твоей картинке,
-  emoji — запасной вариант, если картинка не найдётся.
 ================================== */
 const characters = [
  {name:"Денис",image:"images/characters/denis.png",emoji:"👨🏻‍🦱",charisma:9,intellect:5,absurdity:3,sarcasm:7,chemistry:3,problem:"Слишком увлёкся сценой"},
@@ -816,7 +893,7 @@ const statNames = [
   ХЕЛПЕРЫ ДЛЯ КАРТИНОК
 ================================== */
 function avatarHTML(character) {
- return `<img src="${character.image}" alt="${character.name}" data-emoji="${character.emoji}" onerror="avatarError(this)">`;
+ return `<img src="character.image"alt="{character.name}" data-emoji="${character.emoji}" onerror="avatarError(this)">`;
 }
 function avatarError(img) {
  const fallback = document.createElement("span");
@@ -825,6 +902,18 @@ function avatarError(img) {
  img.replaceWith(fallback);
 }
 /* ==================================
+  КОНСТАНТЫ БАЛАНСА
+================================== */
+const GAME_DURATION = 120;            // 2 минуты
+const PERFORM_ENERGY_COST = 5;        // энергия тратится быстрее
+const PROBLEM_TIMEOUT = 20000;        // 20 секунд на помощь коллеге
+const MAX_MISSED = 3;                 // 3 пропущенные идеи / 3 брошенные проблемы
+const MOOD_DECAY = 0.35;
+const IDEA_INTERVAL_MIN = 18000;
+const IDEA_INTERVAL_MAX = 30000;
+const PROBLEM_INTERVAL_MIN = 24000;
+const PROBLEM_INTERVAL_MAX = 40000;
+/* ==================================
   СОСТОЯНИЕ ИГРЫ
 ================================== */
 let selectedCharacter = 0;
@@ -832,7 +921,7 @@ let player = null;
 let team = [];
 let energy = 100;
 let confidence = 0;
-let audienceMood = 30;      // старт с 30%
+let audienceMood = 30;
 let playerX = 50;
 let playerY = 58;
 let destinationX = 50;
@@ -842,18 +931,52 @@ let busy = false;
 let gameRunning = false;
 let startTime = 0;
 let elapsedTime = 0;
+let missedIdeas = 0;
+let ignoredProblems = 0;
+let currentHint = 0;
 let gameInterval = null;
 let movementInterval = null;
 let ideaTimer = null;
 let problemTimer = null;
 let actionTimeout = null;
 let ideaExpiryTimer = null;
-const MOOD_DECAY = 0.35;
-const PERFORM_ENERGY_COST = 4;      // энергия тратится быстрее
-const IDEA_INTERVAL_MIN = 18000;
-const IDEA_INTERVAL_MAX = 30000;
-const PROBLEM_INTERVAL_MIN = 24000;
-const PROBLEM_INTERVAL_MAX = 40000;
+/* ==================================
+  ПОДСКАЗКИ
+================================== */
+const hints = [
+ {
+   icon: "🎭",
+   title: "Выступай!",
+   text: "Увеличивай счастье зала, нажимая на кнопку «Выступать». Пополняй энергию и уверенность — они делают выступления эффективнее."
+ },
+ {
+   icon: "👥",
+   title: "Твои сокомандники",
+   text: "Твои сокомандники помогают тебе, но нуждаются в помощи. 💡 Когда у коллеги появляется идея — нажми на него, чтобы подхватить шутку и поднять счастье зала. ❗ Когда у коллеги проблема — поспеши помочь в течение 20 секунд, иначе он обидится."
+ },
+ {
+   icon: "🏆",
+   title: "Цель игры",
+   text: "Чтобы победить, подними счастье зала до 100%. У тебя всего 2 минуты — не теряй времени!"
+ }
+];
+function showHint(index) {
+ currentHint = index;
+ const hint = hints[index];
+ document.getElementById("hintIcon").textContent = hint.icon;
+ document.getElementById("hintTitle").textContent = hint.title;
+ document.getElementById("hintText").textContent = hint.text;
+ document.getElementById("hintProgress").textContent = (index + 1) + " / " + hints.length;
+ document.getElementById("hintBtn").textContent = index < hints.length - 1 ? "Далее" : "Начать!";
+}
+function nextHint() {
+ if (currentHint < hints.length - 1) {
+   showHint(currentHint + 1);
+ } else {
+   document.getElementById("hintOverlay").classList.remove("visible");
+   beginPlay();
+ }
+}
 /* ==================================
   ЭКРАНЫ
 ================================== */
@@ -912,7 +1035,7 @@ function renderCharacterCards() {
  },50);
 }
 /* ==================================
-  НАЧАЛО ИГРЫ
+  НАЧАЛО ИГРЫ — подготовка + подсказки
 ================================== */
 function startGame() {
  stopAllTimers();
@@ -922,7 +1045,8 @@ function startGame() {
    index,
    event:null,
    eventId:null,
-   eventStarted:false
+   eventStarted:false,
+   problemStartedAt:null
  }));
  energy = 100;
  confidence = 0;
@@ -933,9 +1057,10 @@ function startGame() {
  destinationY = 58;
  currentZone = "start";
  busy = false;
- gameRunning = true;
- startTime = Date.now();
+ gameRunning = false;      // запустится в beginPlay
  elapsedTime = 0;
+ missedIdeas = 0;
+ ignoredProblems = 0;
  document.getElementById("currentCharacterName").textContent =
    "Ты играешь за: " + player.name;
  document.getElementById("playerToken").innerHTML = avatarHTML(player);
@@ -945,12 +1070,23 @@ function startGame() {
  document.getElementById("playerToken").style.top = "58%";
  document.getElementById("playerLabel").style.left = "50%";
  document.getElementById("playerLabel").style.top = "58%";
+ const timerStat = document.getElementById("timer").closest(".small-stat");
+ timerStat.classList.remove("timer-warning");
+ document.getElementById("timer").textContent = "02:00";
  updateInterface();
- setMessage("Отправляйся на сцену и начинай выступление!");
  showEventStatus("");
  showScreen("gameScreen");
- gameInterval = setInterval(gameTick,1000);
- movementInterval = setInterval(movePlayer,40);
+ // Показываем подсказки поверх игры
+ showHint(0);
+ document.getElementById("hintOverlay").classList.add("visible");
+}
+function beginPlay() {
+ gameRunning = true;
+ startTime = Date.now();
+ setMessage("Отправляйся на сцену и начинай выступление!");
+ updateInterface();
+ gameInterval = setInterval(gameTick, 1000);
+ movementInterval = setInterval(movePlayer, 40);
  scheduleIdea();
  scheduleProblem();
 }
@@ -1005,7 +1141,7 @@ function scheduleIdea() {
  if (!gameRunning) return;
  ideaTimer = setTimeout(() => {
    createIdea();
- },randomBetween(18000,30000));
+ },randomBetween(IDEA_INTERVAL_MIN,IDEA_INTERVAL_MAX));
 }
 function createIdea() {
  if (!gameRunning) return;
@@ -1033,9 +1169,14 @@ function createIdea() {
      if (member.event === "idea" && member.eventId === id) {
        member.event = null;
        member.eventId = null;
-       setMessage("Идея " + member.name + " пропала.");
-       showEventStatus("");
+       missedIdeas++;
        updateTeamEvents();
+       if (missedIdeas >= MAX_MISSED) {
+         finishGame(false, "missed_ideas");
+         return;
+       }
+       setMessage("Идея " + member.name + " пропала! Пропущено идей: " + missedIdeas + "/" + MAX_MISSED);
+       showEventStatus("idea-status", "⚠ Пропущено идей: " + missedIdeas + "/" + MAX_MISSED);
      }
    },10000);
  }
@@ -1047,7 +1188,6 @@ function catchIdea(index) {
  clearTimeout(ideaExpiryTimer);
  member.event = null;
  member.eventId = null;
- // Бонус уменьшен, чтобы счастье росло медленнее
  const bonus = 2 + player.chemistry * 0.4;
  audienceMood = Math.min(100,audienceMood + bonus);
  setMessage(
@@ -1069,7 +1209,7 @@ function scheduleProblem() {
  if (!gameRunning) return;
  problemTimer = setTimeout(() => {
    createProblem();
- },randomBetween(24000,40000));
+ },randomBetween(PROBLEM_INTERVAL_MIN,PROBLEM_INTERVAL_MAX));
 }
 function createProblem() {
  if (!gameRunning) return;
@@ -1083,6 +1223,7 @@ function createProblem() {
    ];
    member.event = "problem";
    member.eventId = Date.now() + Math.random();
+   member.problemStartedAt = Date.now();
    setMessage(
      member.name + ": " + member.problem +
      "! Нужно помочь коллеге."
@@ -1090,7 +1231,7 @@ function createProblem() {
    showEventStatus(
      "problem-status",
      "❗ " + member.name + ": " + member.problem +
-     ". Нажми на его персонажа, чтобы помочь."
+     ". Нажми на его персонажа, чтобы помочь (20 секунд)."
    );
    updateTeamEvents();
  }
@@ -1102,6 +1243,7 @@ function solveProblem(index) {
  member.event = null;
  member.eventId = null;
  member.eventStarted = false;
+ member.problemStartedAt = null;
  setMessage(
    "Ты помог " + member.name + ". Он возвращается в игру!"
  );
@@ -1252,13 +1394,11 @@ function perform() {
    setMessage("Закончилась энергия. Нужно отдохнуть!");
    return;
  }
- // Счастье растёт медленнее, чем раньше
  const increase =
    2 +
    player.charisma * 0.4 +
    confidence * 0.02;
  audienceMood = Math.min(100,audienceMood + increase);
- // Энергия тратится быстрее
  energy = Math.max(0,energy - PERFORM_ENERGY_COST);
  setMessage(
    "Ты выступил! Счастье аудитории +" +
@@ -1297,16 +1437,52 @@ function startAction(zone) {
  }
 }
 /* ==================================
-  ТАЙМЕР
+  ТАЙМЕР / ГЛАВНЫЙ ТИК
 ================================== */
 function gameTick() {
  if (!gameRunning) return;
  elapsedTime = Math.floor((Date.now()-startTime)/1000);
- const minutes = Math.floor(elapsedTime/60);
- const seconds = elapsedTime%60;
- document.getElementById("timer").textContent =
+ const remainingTime = Math.max(0, GAME_DURATION - elapsedTime);
+ // Отображаем оставшееся время
+ const minutes = Math.floor(remainingTime/60);
+ const seconds = remainingTime%60;
+ const timerEl = document.getElementById("timer");
+ timerEl.textContent =
    String(minutes).padStart(2,"0") + ":" +
    String(seconds).padStart(2,"0");
+ // Подсветка, если осталось мало времени
+ const timerStat = timerEl.closest(".small-stat");
+ if (remainingTime <= 30 && remainingTime > 0) {
+   timerStat.classList.add("timer-warning");
+ } else {
+   timerStat.classList.remove("timer-warning");
+ }
+ // Время вышло
+ if (remainingTime <= 0) {
+   finishGame(false, "timeout");
+   return;
+ }
+ // Проверка брошенных проблем
+ team.forEach(member => {
+   if (!gameRunning) return;
+   if (member.event === "problem" && member.problemStartedAt &&
+       Date.now() - member.problemStartedAt > PROBLEM_TIMEOUT) {
+     member.event = null;
+     member.eventId = null;
+     member.problemStartedAt = null;
+     member.eventStarted = false;
+     ignoredProblems++;
+     updateTeamEvents();
+     if (ignoredProblems >= MAX_MISSED) {
+       finishGame(false, "ignored_problems");
+       return;
+     }
+     setMessage("Ты не успел помочь " + member.name + "! Брошенных коллег: " + ignoredProblems + "/" + MAX_MISSED);
+     showEventStatus("problem-status", "⚠ " + member.name + " обиделся. Брошенных коллег: " + ignoredProblems + "/" + MAX_MISSED);
+   }
+ });
+ if (!gameRunning) return;
+ // Падение настроения
  audienceMood = Math.max(0,audienceMood-MOOD_DECAY);
  updateInterface();
  checkGameEnd();
@@ -1365,21 +1541,39 @@ function checkGameEnd() {
    finishGame(true);
  }
 }
-function finishGame(victory) {
+function finishGame(victory, reason) {
  if (!gameRunning) return;
  gameRunning = false;
  busy = false;
  stopAllTimers();
+ const endEmoji = document.getElementById("endEmoji");
+ const endTitle = document.getElementById("endTitle");
+ const endDescription = document.getElementById("endDescription");
  if (victory) {
-   document.getElementById("endEmoji").textContent = "🏆";
-   document.getElementById("endTitle").textContent = "ПОБЕДА!";
-   document.getElementById("endDescription").textContent =
+   endEmoji.textContent = "🏆";
+   endTitle.textContent = "ПОБЕДА!";
+   endDescription.textContent =
      "Ты покорил публику! Труппа Импровс сорвала овации.";
  } else {
-   document.getElementById("endEmoji").textContent = "🍅";
-   document.getElementById("endTitle").textContent = "ПОРАЖЕНИЕ";
-   document.getElementById("endDescription").textContent =
-     "Аудитория потеряла всё настроение. Публика не простила тебе этого выступления.";
+   endEmoji.textContent = "🍅";
+   endTitle.textContent = "ПОРАЖЕНИЕ";
+   switch (reason) {
+     case "timeout":
+       endDescription.textContent =
+         "Вы не успели развеселить зрителя за отведённое время. К вам пришёл хозяин площадки и выгнал вас.";
+       break;
+     case "missed_ideas":
+       endDescription.textContent =
+         "Вы слишком часто игнорировали идеи коллег. Без новых шуток труппа растеряла вдохновение, и зал заскучал.";
+       break;
+     case "ignored_problems":
+       endDescription.textContent =
+         "Вы бросили коллег в беде. Один за другим они уходили со сцены, и выступление развалилось.";
+       break;
+     default:
+       endDescription.textContent =
+         "Аудитория потеряла всё настроение. Публика не простила тебе этого выступления.";
+   }
  }
  showScreen("endScreen");
 }
@@ -1417,3 +1611,4 @@ renderCharacterCards();
 </script>
 </body>
 </html>
+
