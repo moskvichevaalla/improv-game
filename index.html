@@ -89,6 +89,15 @@ h2 {
 .secondary-btn:hover {
  background: #5A5A5E;
 }
+/* ПОДСКАЗКА НА КНОПКЕ */
+.btn-hint {
+ display: block;
+ font-size: 11px;
+ font-weight: normal;
+ color: #C8C8CC;
+ margin-top: 3px;
+ line-height: 1.2;
+}
 /* ГЛАВНОЕ МЕНЮ */
 .menu-content {
  text-align: center;
@@ -146,6 +155,22 @@ h2 {
  justify-content: center;
  font-size: 100px;
  margin-bottom: 12px;
+ overflow: hidden;
+}
+.portrait img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ display: block;
+}
+.avatar-fallback {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ width: 100%;
+ height: 100%;
+ font-size: inherit;
+ line-height: 1;
 }
 .character-name {
  text-align: center;
@@ -283,6 +308,14 @@ h2 {
  font-size: clamp(19px, 3vw, 35px);
  position: relative;
 }
+.team-avatar img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ border-radius: 8px;
+ display: block;
+ pointer-events: none;
+}
 .team-name {
  font-size: clamp(7px, .9vw, 12px);
  font-weight: bold;
@@ -345,7 +378,6 @@ h2 {
  background: #C84B4B77;
  border-color: white;
 }
-/* 14% + 68% + 14% = 96% */
 #micZone {
  left: 1%;
  width: 14%;
@@ -373,6 +405,14 @@ h2 {
  pointer-events: none;
  transition: left .1s linear, top .1s linear;
 }
+.player-token img {
+ width: clamp(36px, 5vw, 62px);
+ height: clamp(36px, 5vw, 62px);
+ object-fit: cover;
+ border-radius: 12px;
+ border: 2px solid #FFFFFFCC;
+ display: block;
+}
 .player-label {
  position: absolute;
  left: 50%;
@@ -385,6 +425,23 @@ h2 {
  text-shadow: 1px 1px 3px black;
  pointer-events: none;
  white-space: nowrap;
+}
+/* ПОДСКАЗКИ НА КАРТЕ */
+.map-hints {
+ position: absolute;
+ left: 17%;
+ right: 17%;
+ bottom: 20%;
+ z-index: 8;
+ background: #242426E0;
+ border: 1px solid #FFFFFF44;
+ border-radius: 8px;
+ padding: 7px 12px;
+ text-align: center;
+ font-size: clamp(9px, 1.2vw, 13px);
+ color: #E8E8E8;
+ text-shadow: 1px 1px 2px black;
+ line-height: 1.35;
 }
 /* ОБЩЕЕ СЧАСТЬЕ ВНИЗУ КАРТЫ */
 .mood-overlay {
@@ -416,7 +473,7 @@ h2 {
 }
 .mood-fill {
  height: 100%;
- width: 75%;
+ width: 30%;
  background: var(--red);
  border-radius: 20px;
  transition: width .2s;
@@ -534,6 +591,13 @@ h2 {
  #stageZone {
    font-size: 13px;
  }
+ .map-hints {
+   left: 4%;
+   right: 4%;
+   bottom: 24%;
+   font-size: 9px;
+   padding: 5px 7px;
+ }
  .mood-overlay {
    left: 8%;
    right: 8%;
@@ -555,6 +619,10 @@ h2 {
    min-width: 0;
    padding: 10px 5px;
    font-size: 10px;
+ }
+ .btn-hint {
+   font-size: 9px;
+   margin-top: 2px;
  }
  .game-message {
    font-size: 11px;
@@ -671,12 +739,15 @@ h2 {
    <button class="map-zone" id="restZone" onclick="goToZone('rest')">
      <span class="zone-label">🛋 OFFSTAGE</span>
    </button>
-   <div class="player-token" id="playerToken">🧑</div>
+   <div class="player-token" id="playerToken"></div>
    <div class="player-label" id="playerLabel">Игрок</div>
+   <div class="map-hints" id="mapHints">
+     🎯 Нажимай на карте: 🎤 микрофоны · 🎭 сцена · 🛋 offstage &nbsp;•&nbsp; 💡 лови идеи коллег · ❗ помогай с проблемами
+   </div>
    <div class="mood-overlay">
      <div class="mood-heading">
        <span>СЧАСТЬЕ АУДИТОРИИ</span>
-       <span id="overallNumber">75%</span>
+       <span id="overallNumber">30%</span>
      </div>
      <div class="mood-track">
        <div class="mood-fill" id="overallFill"></div>
@@ -687,12 +758,14 @@ h2 {
    <div class="controls-buttons">
      <button class="secondary-btn" id="micButton" onclick="goToZone('mic')">
        🎤 ПОПРАВИТЬ МИКРОФОН
+       <span class="btn-hint">(повышает уверенность)</span>
      </button>
      <button class="primary-btn" id="performButton" onclick="perform()">
        🎭 ВЫСТУПАТЬ
      </button>
      <button class="secondary-btn" id="restButton" onclick="goToZone('rest')">
        🛋 ОТДОХНУТЬ
+       <span class="btn-hint">(повышает энергию)</span>
      </button>
    </div>
    <div class="game-message" id="gameMessage">
@@ -717,18 +790,20 @@ h2 {
 <script>
 /* ==================================
   ПЕРСОНАЖИ
+  image — путь к твоей картинке,
+  emoji — запасной вариант, если картинка не найдётся.
 ================================== */
 const characters = [
- {name:"Денис",emoji:"👨🏻‍🦱",charisma:9,intellect:5,absurdity:3,sarcasm:7,chemistry:3,problem:"Слишком увлёкся сценой"},
- {name:"Яна",emoji:"👩🏼",charisma:5,intellect:3,absurdity:5,sarcasm:9,chemistry:5,problem:"Начала волноваться"},
- {name:"Андрей",emoji:"🧔🏻",charisma:9,intellect:5,absurdity:7,sarcasm:5,chemistry:7,problem:"Потерял сюжет"},
- {name:"Слава",emoji:"👨🏻",charisma:5,intellect:5,absurdity:5,sarcasm:5,chemistry:5,problem:"Потерял брошь от жилетки"},
- {name:"Даша",emoji:"👩🏻",charisma:7,intellect:3,absurdity:9,sarcasm:7,chemistry:5,problem:"Начала сходить с ума"},
- {name:"Даша Экзотика",emoji:"👩🏼‍🦰",charisma:7,intellect:3,absurdity:7,sarcasm:5,chemistry:5,problem:"Расхотела играть"},
- {name:"Алла",emoji:"👩🏻‍🦰",charisma:5,intellect:9,absurdity:7,sarcasm:3,chemistry:5,problem:"Начала загоняться"},
- {name:"Катя",emoji:"👩🏻",charisma:5,intellect:7,absurdity:3,sarcasm:3,chemistry:9,problem:"Потеряла мотивацию"},
- {name:"Оля",emoji:"👩🏽",charisma:7,intellect:7,absurdity:5,sarcasm:7,chemistry:7,problem:"Ударилась головой о потолок"},
- {name:"Вика",emoji:"👩🏼",charisma:7,intellect:5,absurdity:1,sarcasm:7,chemistry:5,problem:"Закатила глаза слишком сильно"}
+ {name:"Денис",image:"images/characters/denis.png",emoji:"👨🏻‍🦱",charisma:9,intellect:5,absurdity:3,sarcasm:7,chemistry:3,problem:"Слишком увлёкся сценой"},
+ {name:"Яна",image:"images/characters/yana.png",emoji:"👩🏼",charisma:5,intellect:3,absurdity:5,sarcasm:9,chemistry:5,problem:"Начала волноваться"},
+ {name:"Андрей",image:"images/characters/andrey.png",emoji:"🧔🏻",charisma:9,intellect:5,absurdity:7,sarcasm:5,chemistry:7,problem:"Потерял сюжет"},
+ {name:"Слава",image:"images/characters/slava.png",emoji:"👨🏻",charisma:5,intellect:5,absurdity:5,sarcasm:5,chemistry:5,problem:"Потерял брошь от жилетки"},
+ {name:"Даша",image:"images/characters/dasha.png",emoji:"👩🏻",charisma:7,intellect:3,absurdity:9,sarcasm:7,chemistry:5,problem:"Начала сходить с ума"},
+ {name:"Даша Экзотика",image:"images/characters/dasha-ekzotika.png",emoji:"👩🏼‍🦰",charisma:7,intellect:3,absurdity:7,sarcasm:5,chemistry:5,problem:"Расхотела играть"},
+ {name:"Алла",image:"images/characters/alla.png",emoji:"👩🏻‍🦰",charisma:5,intellect:9,absurdity:7,sarcasm:3,chemistry:5,problem:"Начала загоняться"},
+ {name:"Катя",image:"images/characters/katya.png",emoji:"👩🏻",charisma:5,intellect:7,absurdity:3,sarcasm:3,chemistry:9,problem:"Потеряла мотивацию"},
+ {name:"Оля",image:"images/characters/olya.png",emoji:"👩🏽",charisma:7,intellect:7,absurdity:5,sarcasm:7,chemistry:7,problem:"Ударилась головой о потолок"},
+ {name:"Вика",image:"images/characters/vika.png",emoji:"👩🏼",charisma:7,intellect:5,absurdity:1,sarcasm:7,chemistry:5,problem:"Закатила глаза слишком сильно"}
 ];
 const statNames = [
  ["charisma","ХАРИЗМА"],
@@ -738,6 +813,18 @@ const statNames = [
  ["chemistry","СЫГРАННОСТЬ"]
 ];
 /* ==================================
+  ХЕЛПЕРЫ ДЛЯ КАРТИНОК
+================================== */
+function avatarHTML(character) {
+ return `<img src="${character.image}" alt="${character.name}" data-emoji="${character.emoji}" onerror="avatarError(this)">`;
+}
+function avatarError(img) {
+ const fallback = document.createElement("span");
+ fallback.className = "avatar-fallback";
+ fallback.textContent = img.dataset.emoji || "🎭";
+ img.replaceWith(fallback);
+}
+/* ==================================
   СОСТОЯНИЕ ИГРЫ
 ================================== */
 let selectedCharacter = 0;
@@ -745,7 +832,7 @@ let player = null;
 let team = [];
 let energy = 100;
 let confidence = 0;
-let audienceMood = 30;
+let audienceMood = 30;      // старт с 30%
 let playerX = 50;
 let playerY = 58;
 let destinationX = 50;
@@ -762,6 +849,7 @@ let problemTimer = null;
 let actionTimeout = null;
 let ideaExpiryTimer = null;
 const MOOD_DECAY = 0.35;
+const PERFORM_ENERGY_COST = 4;      // энергия тратится быстрее
 const IDEA_INTERVAL_MIN = 18000;
 const IDEA_INTERVAL_MAX = 30000;
 const PROBLEM_INTERVAL_MIN = 24000;
@@ -803,7 +891,7 @@ function renderCharacterCards() {
      `;
    });
    card.innerHTML = `
-     <div class="portrait">${character.emoji}</div>
+     <div class="portrait">${avatarHTML(character)}</div>
      <div class="character-name">${character.name}</div>
      ${statsHTML}
    `;
@@ -838,7 +926,7 @@ function startGame() {
  }));
  energy = 100;
  confidence = 0;
- audienceMood = 75;
+ audienceMood = 30;
  playerX = 50;
  playerY = 58;
  destinationX = 50;
@@ -850,7 +938,7 @@ function startGame() {
  elapsedTime = 0;
  document.getElementById("currentCharacterName").textContent =
    "Ты играешь за: " + player.name;
- document.getElementById("playerToken").textContent = player.emoji;
+ document.getElementById("playerToken").innerHTML = avatarHTML(player);
  document.getElementById("playerLabel").textContent = player.name;
  renderTeam();
  document.getElementById("playerToken").style.left = "50%";
@@ -879,7 +967,7 @@ function renderTeam() {
    button.id = "teamMember" + index;
    button.innerHTML = `
      <div class="team-avatar">
-       ${member.emoji}
+       ${avatarHTML(member)}
        <span class="event-bubble" id="eventBubble${index}"></span>
      </div>
      <div class="team-name">${member.name}</div>
@@ -959,7 +1047,8 @@ function catchIdea(index) {
  clearTimeout(ideaExpiryTimer);
  member.event = null;
  member.eventId = null;
- const bonus = 4 + player.chemistry * 0.8;
+ // Бонус уменьшен, чтобы счастье росло медленнее
+ const bonus = 2 + player.chemistry * 0.4;
  audienceMood = Math.min(100,audienceMood + bonus);
  setMessage(
    member.name + " поделился идеей! Команда придумала общую шутку."
@@ -1163,12 +1252,14 @@ function perform() {
    setMessage("Закончилась энергия. Нужно отдохнуть!");
    return;
  }
+ // Счастье растёт медленнее, чем раньше
  const increase =
-   3 +
-   player.charisma * 0.65 +
-   confidence * 0.035;
+   2 +
+   player.charisma * 0.4 +
+   confidence * 0.02;
  audienceMood = Math.min(100,audienceMood + increase);
- energy = Math.max(0,energy - 2.5);
+ // Энергия тратится быстрее
+ energy = Math.max(0,energy - PERFORM_ENERGY_COST);
  setMessage(
    "Ты выступил! Счастье аудитории +" +
    increase.toFixed(1) + "%."
@@ -1182,8 +1273,6 @@ function perform() {
 function startAction(zone) {
  if (!gameRunning || busy) return;
  if (!playerIsAt(zone)) return;
- // Сбрасываем выбранную зону сразу: checkArrival вызывается постоянно,
- // и без этого действие запускается заново после каждого завершения.
  currentZone = null;
  busy = true;
  if (zone === "mic") {
@@ -1327,4 +1416,4 @@ function confirmExit() {
 renderCharacterCards();
 </script>
 </body>
- </html>
+</html>
