@@ -598,7 +598,7 @@ h2 {
    <div class="subtitle">ИМПРОВИЗАЦИОННАЯ ИГРА</div>
    <h1>ТРУППА ИМПРОВС</h1>
    <div class="menu-logo">🎭</div>
-   <div class="subtitle">ТВОЯ СЦЕНА. ТВОЯ КОМАНДА. ТВОЯ ИГРА.</div>
+   <div class="subtitle">ПОМОГИ ТРУППЕ РАССМЕШИТЬ ЗАЛ.</div>
    <div class="menu-buttons">
      <button class="primary-btn" onclick="openSelection()">ИГРАТЬ</button>
      <button class="secondary-btn" onclick="showScreen('tutorialScreen')">ОБУЧЕНИЕ</button>
@@ -719,16 +719,16 @@ h2 {
   ПЕРСОНАЖИ
 ================================== */
 const characters = [
- {name:"Денис",emoji:"👨🏻‍🦱",charisma:9,intellect:5,absurdity:3,sarcasm:7,chemistry:3,problem:"Слишком увлёкся"},
+ {name:"Денис",emoji:"👨🏻‍🦱",charisma:9,intellect:5,absurdity:3,sarcasm:7,chemistry:3,problem:"Слишком увлёкся сценой"},
  {name:"Яна",emoji:"👩🏼",charisma:5,intellect:3,absurdity:5,sarcasm:9,chemistry:5,problem:"Начала волноваться"},
  {name:"Андрей",emoji:"🧔🏻",charisma:9,intellect:5,absurdity:7,sarcasm:5,chemistry:7,problem:"Потерял сюжет"},
- {name:"Слава",emoji:"👨🏻",charisma:5,intellect:5,absurdity:5,sarcasm:5,chemistry:5,problem:"Не услышал идею"},
+ {name:"Слава",emoji:"👨🏻",charisma:5,intellect:5,absurdity:5,sarcasm:5,chemistry:5,problem:"Потерял брошь от жилетки"},
  {name:"Даша",emoji:"👩🏻",charisma:7,intellect:3,absurdity:9,sarcasm:7,chemistry:5,problem:"Начала сходить с ума"},
  {name:"Даша Экзотика",emoji:"👩🏼‍🦰",charisma:7,intellect:3,absurdity:7,sarcasm:5,chemistry:5,problem:"Расхотела играть"},
  {name:"Алла",emoji:"👩🏻‍🦰",charisma:5,intellect:9,absurdity:7,sarcasm:3,chemistry:5,problem:"Начала загоняться"},
  {name:"Катя",emoji:"👩🏻",charisma:5,intellect:7,absurdity:3,sarcasm:3,chemistry:9,problem:"Потеряла мотивацию"},
- {name:"Оля",emoji:"👩🏽",charisma:7,intellect:7,absurdity:5,sarcasm:7,chemistry:7,problem:"Ударилась головой"},
- {name:"Вика",emoji:"👩🏼",charisma:7,intellect:5,absurdity:1,sarcasm:7,chemistry:5,problem:"Закатила глаза"}
+ {name:"Оля",emoji:"👩🏽",charisma:7,intellect:7,absurdity:5,sarcasm:7,chemistry:7,problem:"Ударилась головой о потолок"},
+ {name:"Вика",emoji:"👩🏼",charisma:7,intellect:5,absurdity:1,sarcasm:7,chemistry:5,problem:"Закатила глаза слишком сильно"}
 ];
 const statNames = [
  ["charisma","ХАРИЗМА"],
@@ -745,7 +745,7 @@ let player = null;
 let team = [];
 let energy = 100;
 let confidence = 0;
-let audienceMood = 75;
+let audienceMood = 30;
 let playerX = 50;
 let playerY = 58;
 let destinationX = 50;
