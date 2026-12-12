@@ -255,9 +255,25 @@ h2 {
  background: #4B2424;
  animation: timerPulse .8s infinite;
 }
+/* ИНДИКАТОР ЖИЗНЕЙ */
+.small-stat.life-stat {
+ border-color: #6E6E72;
+}
+.small-stat.life-stat.danger {
+ border-color: var(--red);
+ background: #4B2424;
+ animation: lifePulse 1.2s infinite;
+}
+.small-stat.life-stat strong {
+ letter-spacing: 1px;
+}
 @keyframes timerPulse {
  0%, 100% { opacity: 1; }
  50% { opacity: .55; }
+}
+@keyframes lifePulse {
+ 0%, 100% { opacity: 1; }
+ 50% { opacity: .7; }
 }
 /* КАРТА */
 .map-area {
@@ -617,13 +633,19 @@ h2 {
  }
  .game-stats {
    width: 100%;
-   gap: 5px;
+   gap: 4px;
  }
  .small-stat {
-   flex: 1;
+   flex: 1 1 auto;
    text-align: center;
-   padding: 7px 4px;
-   font-size: 11px;
+   padding: 6px 4px;
+   font-size: 10px;
+ }
+ .small-stat.life-stat {
+   flex: 1 1 45%;
+ }
+ .small-stat.life-stat strong {
+   letter-spacing: 0;
  }
  .team-layer {
    left: 1%;
@@ -768,11 +790,11 @@ h2 {
      <h3>⏳ Следи за временем</h3>
      <p>Настроение аудитории постепенно падает само по себе, а таймер тикает. Не медли!</p>
      <h3>🎤 Выступай</h3>
-     <p>Отправляйся на широкую центральную сцену. Каждое выступление повышает счастье аудитории, но расходует энергию.</p>
+     <p>Отправляйся на широкую центральную сцену. Каждое выступление повышает счастье аудитории, но <strong>сильно</strong> расходует энергию.</p>
      <h3>💡 Подхватывай идеи</h3>
-     <p>У коллег периодически появляются идеи новых шуток. Нажми на участника с лампочкой в течение 10 секунд. Команда получит общую шутку, которая повысит счастье аудитории. <strong>Пропустишь 3 идеи — проиграешь!</strong></p>
+     <p>У коллег периодически появляются идеи новых шуток. Нажми на участника с лампочкой в течение 10 секунд. Команда получит общую шутку, которая повысит счастье аудитории. <strong>Пропустишь 3 идеи — проиграешь! Верхний счётчик 💡 показывает оставшиеся «жизни».</strong></p>
      <h3>❗ Помогай коллегам</h3>
-     <p>У участников могут возникать проблемы. Нажми на коллегу с восклицательным знаком. Твой персонаж подойдёт к нему и потратит 3 секунды на помощь. <strong>Если не помочь в течение 20 секунд — коллега обидится. 3 обиженных — и ты проиграл!</strong></p>
+     <p>У участников могут возникать проблемы. Нажми на коллегу с восклицательным знаком. Твой персонаж подойдёт к нему и потратит 3 секунды на помощь. <strong>Если не помочь в течение 20 секунд — коллега обидится. 3 обиженных — и ты проиграл! Счётчик ❗ показывает оставшиеся «жизни».</strong></p>
      <h3>🎚 Поправь микрофон</h3>
      <p>Настройка занимает 4 секунды и повышает уверенность. Уверенность увеличивает эффективность выступлений.</p>
      <h3>🛋 Отдохни</h3>
@@ -795,6 +817,8 @@ h2 {
      <div class="small-stat">⚡ Энергия: <strong id="energyNumber">100</strong></div>
      <div class="small-stat">🎤 Уверенность: <strong id="confidenceNumber">0</strong></div>
      <div class="small-stat">⏱ <strong id="timer">2:00</strong></div>
+     <div class="small-stat life-stat" id="ideaStat" title="Пропущенные идеи — 3 и проигрыш">💡 Идеи: <strong id="ideaLives">❤️❤️❤️</strong></div>
+     <div class="small-stat life-stat" id="problemStat" title="Брошенные коллеги — 3 и проигрыш">❗ Помощь: <strong id="problemLives">❤️❤️❤️</strong></div>
    </div>
  </div>
  <div class="map-area" id="mapArea">
@@ -893,7 +917,7 @@ const statNames = [
   ХЕЛПЕРЫ ДЛЯ КАРТИНОК
 ================================== */
 function avatarHTML(character) {
- return `<img src="character.image"alt="{character.name}" data-emoji="${character.emoji}" onerror="avatarError(this)">`;
+ return `<img src="${character.image}" alt="${character.name}" data-emoji="${character.emoji}" onerror="avatarError(this)">`;
 }
 function avatarError(img) {
  const fallback = document.createElement("span");
@@ -905,7 +929,7 @@ function avatarError(img) {
   КОНСТАНТЫ БАЛАНСА
 ================================== */
 const GAME_DURATION = 120;            // 2 минуты
-const PERFORM_ENERGY_COST = 5;        // энергия тратится быстрее
+const PERFORM_ENERGY_COST = 8;        // энергия тратится быстрее
 const PROBLEM_TIMEOUT = 20000;        // 20 секунд на помощь коллеге
 const MAX_MISSED = 3;                 // 3 пропущенные идеи / 3 брошенные проблемы
 const MOOD_DECAY = 0.35;
@@ -952,7 +976,7 @@ const hints = [
  {
    icon: "👥",
    title: "Твои сокомандники",
-   text: "Твои сокомандники помогают тебе, но нуждаются в помощи. 💡 Когда у коллеги появляется идея — нажми на него, чтобы подхватить шутку и поднять счастье зала. ❗ Когда у коллеги проблема — поспеши помочь в течение 20 секунд, иначе он обидится."
+   text: "Твои сокомандники помогают тебе, но нуждаются в помощи. 💡 Когда у коллеги появляется идея — нажми на него, чтобы подхватить шутку. ❗ Когда у коллеги проблема — поспеши помочь в течение 20 секунд, иначе он обидится. Пропустишь 3 идеи или бросишь 3 коллег — проиграешь. Следи за сердечками в верхней панели!"
  },
  {
    icon: "🏆",
@@ -976,6 +1000,25 @@ function nextHint() {
    document.getElementById("hintOverlay").classList.remove("visible");
    beginPlay();
  }
+}
+/* ==================================
+  СЧЁТЧИК ЖИЗНЕЙ
+================================== */
+function renderLives() {
+ const ideaLivesEl = document.getElementById("ideaLives");
+ const problemLivesEl = document.getElementById("problemLives");
+ if (!ideaLivesEl || !problemLivesEl) return;
+
+ const ideaRemaining = Math.max(0, MAX_MISSED - missedIdeas);
+ const problemRemaining = Math.max(0, MAX_MISSED - ignoredProblems);
+
+ ideaLivesEl.textContent = "❤️".repeat(ideaRemaining) + "🖤".repeat(missedIdeas);
+ problemLivesEl.textContent = "❤️".repeat(problemRemaining) + "🖤".repeat(ignoredProblems);
+
+ const ideaStat = document.getElementById("ideaStat");
+ const problemStat = document.getElementById("problemStat");
+ if (ideaStat) ideaStat.classList.toggle("danger", ideaRemaining <= 1 && ideaRemaining > 0);
+ if (problemStat) problemStat.classList.toggle("danger", problemRemaining <= 1 && problemRemaining > 0);
 }
 /* ==================================
   ЭКРАНЫ
@@ -1035,7 +1078,7 @@ function renderCharacterCards() {
  },50);
 }
 /* ==================================
-  НАЧАЛО ИГРЫ — подготовка + подсказки
+  НАЧАЛО ИГРЫ
 ================================== */
 function startGame() {
  stopAllTimers();
@@ -1057,7 +1100,7 @@ function startGame() {
  destinationY = 58;
  currentZone = "start";
  busy = false;
- gameRunning = false;      // запустится в beginPlay
+ gameRunning = false;
  elapsedTime = 0;
  missedIdeas = 0;
  ignoredProblems = 0;
@@ -1073,10 +1116,10 @@ function startGame() {
  const timerStat = document.getElementById("timer").closest(".small-stat");
  timerStat.classList.remove("timer-warning");
  document.getElementById("timer").textContent = "02:00";
+ renderLives();
  updateInterface();
  showEventStatus("");
  showScreen("gameScreen");
- // Показываем подсказки поверх игры
  showHint(0);
  document.getElementById("hintOverlay").classList.add("visible");
 }
@@ -1171,6 +1214,7 @@ function createIdea() {
        member.eventId = null;
        missedIdeas++;
        updateTeamEvents();
+       renderLives();
        if (missedIdeas >= MAX_MISSED) {
          finishGame(false, "missed_ideas");
          return;
@@ -1188,7 +1232,8 @@ function catchIdea(index) {
  clearTimeout(ideaExpiryTimer);
  member.event = null;
  member.eventId = null;
- const bonus = 2 + player.chemistry * 0.4;
+ // Бонус уменьшен — счастье растёт медленнее
+ const bonus = 0.75 + player.chemistry * 0.2;
  audienceMood = Math.min(100,audienceMood + bonus);
  setMessage(
    member.name + " поделился идеей! Команда придумала общую шутку."
@@ -1394,11 +1439,13 @@ function perform() {
    setMessage("Закончилась энергия. Нужно отдохнуть!");
    return;
  }
+ // Счастье растёт намного медленнее
  const increase =
-   2 +
-   player.charisma * 0.4 +
-   confidence * 0.02;
+   0.5 +
+   player.charisma * 0.22 +
+   confidence * 0.012;
  audienceMood = Math.min(100,audienceMood + increase);
+ // Энергия тратится быстрее
  energy = Math.max(0,energy - PERFORM_ENERGY_COST);
  setMessage(
    "Ты выступил! Счастье аудитории +" +
@@ -1443,28 +1490,30 @@ function gameTick() {
  if (!gameRunning) return;
  elapsedTime = Math.floor((Date.now()-startTime)/1000);
  const remainingTime = Math.max(0, GAME_DURATION - elapsedTime);
- // Отображаем оставшееся время
+
  const minutes = Math.floor(remainingTime/60);
  const seconds = remainingTime%60;
  const timerEl = document.getElementById("timer");
  timerEl.textContent =
    String(minutes).padStart(2,"0") + ":" +
    String(seconds).padStart(2,"0");
- // Подсветка, если осталось мало времени
+
  const timerStat = timerEl.closest(".small-stat");
  if (remainingTime <= 30 && remainingTime > 0) {
    timerStat.classList.add("timer-warning");
  } else {
    timerStat.classList.remove("timer-warning");
  }
- // Время вышло
+
  if (remainingTime <= 0) {
    finishGame(false, "timeout");
    return;
  }
+
  // Проверка брошенных проблем
+ let brokeByProblems = false;
  team.forEach(member => {
-   if (!gameRunning) return;
+   if (brokeByProblems) return;
    if (member.event === "problem" && member.problemStartedAt &&
        Date.now() - member.problemStartedAt > PROBLEM_TIMEOUT) {
      member.event = null;
@@ -1473,7 +1522,9 @@ function gameTick() {
      member.eventStarted = false;
      ignoredProblems++;
      updateTeamEvents();
+     renderLives();
      if (ignoredProblems >= MAX_MISSED) {
+       brokeByProblems = true;
        finishGame(false, "ignored_problems");
        return;
      }
@@ -1481,7 +1532,8 @@ function gameTick() {
      showEventStatus("problem-status", "⚠ " + member.name + " обиделся. Брошенных коллег: " + ignoredProblems + "/" + MAX_MISSED);
    }
  });
- if (!gameRunning) return;
+ if (brokeByProblems) return;
+
  // Падение настроения
  audienceMood = Math.max(0,audienceMood-MOOD_DECAY);
  updateInterface();
@@ -1564,11 +1616,11 @@ function finishGame(victory, reason) {
        break;
      case "missed_ideas":
        endDescription.textContent =
-         "Вы слишком часто игнорировали идеи коллег. Без новых шуток труппа растеряла вдохновение, и зал заскучал.";
+         "Вы пропустили 3 идеи коллег. Без новых шуток труппа растеряла вдохновение, и зал заскучал.";
        break;
      case "ignored_problems":
        endDescription.textContent =
-         "Вы бросили коллег в беде. Один за другим они уходили со сцены, и выступление развалилось.";
+         "Вы бросили 3 коллег в беде. Один за другим они уходили со сцены, и выступление развалилось.";
        break;
      default:
        endDescription.textContent =
@@ -1611,4 +1663,3 @@ renderCharacterCards();
 </script>
 </body>
 </html>
-
