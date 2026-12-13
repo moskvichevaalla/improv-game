@@ -122,6 +122,12 @@ h2 {
  text-align: center;
  margin-bottom: 20px;
 }
+.selection-header .stats-legend {
+ color: #A8A8AE;
+ font-size: 12px;
+ margin-top: 6px;
+ line-height: 1.5;
+}
 .character-carousel {
  display: flex;
  gap: 16px;
@@ -185,6 +191,14 @@ h2 {
  font-size: 11px;
  letter-spacing: 1px;
  margin-bottom: 6px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+}
+.stat-value {
+ color: var(--white);
+ font-weight: bold;
+ font-size: 13px;
 }
 .stat-bar {
  display: flex;
@@ -241,7 +255,6 @@ h2 {
  display: flex;
  gap: 8px;
  flex-wrap: wrap;
- align-items: center;
 }
 .small-stat {
  background: var(--panel);
@@ -256,7 +269,6 @@ h2 {
  background: #4B2424;
  animation: timerPulse .8s infinite;
 }
-/* ИНДИКАТОР ЖИЗНЕЙ */
 .small-stat.life-stat {
  border-color: #6E6E72;
 }
@@ -267,23 +279,6 @@ h2 {
 }
 .small-stat.life-stat strong {
  letter-spacing: 1px;
-}
-/* КНОПКА ЗВУКА */
-.sound-toggle {
- background: var(--panel);
- border: 1px solid #555558;
- border-radius: 8px;
- padding: 7px 10px;
- font-size: 16px;
- line-height: 1;
- color: white;
- transition: .15s;
-}
-.sound-toggle:hover {
- background: var(--panel-light);
-}
-.sound-toggle.muted {
- opacity: .55;
 }
 @keyframes timerPulse {
  0%, 100% { opacity: 1; }
@@ -665,10 +660,6 @@ h2 {
  .small-stat.life-stat strong {
    letter-spacing: 0;
  }
- .sound-toggle {
-   padding: 6px 8px;
-   font-size: 14px;
- }
  .team-layer {
    left: 1%;
    width: 98%;
@@ -793,6 +784,9 @@ h2 {
      <div class="subtitle">НОВАЯ ИГРА</div>
      <h2>Выбери импровизатора</h2>
      <p class="subtitle">Листай персонажей и изучай их характеристики</p>
+     <div class="stats-legend">
+       Харизма — сила шутки · Уверенность — стартовый запас (можно докрутить до 100 микрофоном) · Выносливость — меньше тратит энергию за выступление
+     </div>
    </div>
    <div class="character-carousel" id="characterCarousel"></div>
    <div class="selection-actions">
@@ -809,10 +803,12 @@ h2 {
    <div class="tutorial-content">
      <h3>🎯 Твоя цель</h3>
      <p>Подними общую шкалу счастья аудитории до 100% <strong>за 2 минуты</strong>. Если время выйдет или шкала упадёт до нуля — ты проиграл.</p>
+     <h3>📊 Характеристики персонажа</h3>
+     <p>У каждого импровизатора три характеристики: <strong>Харизма</strong> — эффективность каждой шутки, <strong>Уверенность</strong> — стартовый запас уверенности (в игре её можно докрутить до 100 микрофоном), <strong>Выносливость</strong> — сколько энергии тратится на выступление (чем выше, тем меньше расход). Все персонажи сбалансированы: если один силён в чём-то одном — он слабее в другом.</p>
      <h3>⏳ Следи за временем</h3>
      <p>Настроение аудитории постепенно падает само по себе, а таймер тикает. Не медли!</p>
      <h3>🎤 Выступай</h3>
-     <p>Отправляйся на широкую центральную сцену. Каждое выступление повышает счастье аудитории, но <strong>сильно</strong> расходует энергию.</p>
+     <p>Отправляйся на широкую центральную сцену. Каждое выступление повышает счастье аудитории, но <strong>сильно</strong> расходует энергию — расход зависит от выносливости.</p>
      <h3>💡 Подхватывай идеи</h3>
      <p>У коллег периодически появляются идеи новых шуток. Нажми на участника с лампочкой в течение 10 секунд. Команда получит общую шутку, которая повысит счастье аудитории. <strong>Пропустишь 3 идеи — проиграешь! Верхний счётчик 💡 показывает оставшиеся «жизни».</strong></p>
      <h3>❗ Помогай коллегам</h3>
@@ -841,7 +837,6 @@ h2 {
      <div class="small-stat">⏱ <strong id="timer">2:00</strong></div>
      <div class="small-stat life-stat" id="ideaStat" title="Пропущенные идеи — 3 и проигрыш">💡 Идеи: <strong id="ideaLives">❤️❤️❤️</strong></div>
      <div class="small-stat life-stat" id="problemStat" title="Брошенные коллеги — 3 и проигрыш">❗ Помощь: <strong id="problemLives">❤️❤️❤️</strong></div>
-     <button class="sound-toggle" id="soundToggle" onclick="toggleSound()" title="Включить/выключить звук">🔊</button>
    </div>
  </div>
  <div class="map-area" id="mapArea">
@@ -916,31 +911,34 @@ h2 {
 <script>
 /* ==================================
   ПЕРСОНАЖИ
+  charisma  — харизма (1–10): сила шутки
+  confidence — уверенность (5–50): стартовый запас (в игре до 100)
+  stamina    — выносливость (3–10): меньше расход энергии
 ================================== */
 const characters = [
- {name:"Денис",image:"images/characters/denis.png",emoji:"👨🏻‍🦱",charisma:9,intellect:5,absurdity:3,sarcasm:7,chemistry:3,problem:"Слишком увлёкся сценой"},
- {name:"Яна",image:"images/characters/yana.png",emoji:"👩🏼",charisma:5,intellect:3,absurdity:5,sarcasm:9,chemistry:5,problem:"Начала волноваться"},
- {name:"Андрей",image:"images/characters/andrey.png",emoji:"🧔🏻",charisma:9,intellect:5,absurdity:7,sarcasm:5,chemistry:7,problem:"Потерял сюжет"},
- {name:"Слава",image:"images/characters/slava.png",emoji:"👨🏻",charisma:5,intellect:5,absurdity:5,sarcasm:5,chemistry:5,problem:"Потерял брошь от жилетки"},
- {name:"Даша",image:"images/characters/dasha.png",emoji:"👩🏻",charisma:7,intellect:3,absurdity:9,sarcasm:7,chemistry:5,problem:"Начала сходить с ума"},
- {name:"Даша Экзотика",image:"images/characters/dasha-ekzotika.png",emoji:"👩🏼‍🦰",charisma:7,intellect:3,absurdity:7,sarcasm:5,chemistry:5,problem:"Расхотела играть"},
- {name:"Алла",image:"images/characters/alla.png",emoji:"👩🏻‍🦰",charisma:5,intellect:9,absurdity:7,sarcasm:3,chemistry:5,problem:"Начала загоняться"},
- {name:"Катя",image:"images/characters/katya.png",emoji:"👩🏻",charisma:5,intellect:7,absurdity:3,sarcasm:3,chemistry:9,problem:"Потеряла мотивацию"},
- {name:"Оля",image:"images/characters/olya.png",emoji:"👩🏽",charisma:7,intellect:7,absurdity:5,sarcasm:7,chemistry:7,problem:"Ударилась головой о потолок"},
- {name:"Вика",image:"images/characters/vika.png",emoji:"👩🏼",charisma:7,intellect:5,absurdity:1,sarcasm:7,chemistry:5,problem:"Закатила глаза слишком сильно"}
+ {name:"Денис",          image:"images/characters/denis.png",          emoji:"👨🏻‍🦱", charisma:9,  confidence:10, stamina:4, problem:"Слишком увлёкся сценой"},
+ {name:"Яна",            image:"images/characters/yana.png",           emoji:"👩🏼", charisma:7,  confidence:25, stamina:5, problem:"Начала волноваться"},
+ {name:"Андрей",         image:"images/characters/andrey.png",         emoji:"🧔🏻", charisma:9,  confidence:15, stamina:4, problem:"Потерял сюжет"},
+ {name:"Слава",          image:"images/characters/slava.png",          emoji:"👨🏻", charisma:6,  confidence:50, stamina:5, problem:"Потерял брошь от жилетки"},
+ {name:"Даша",           image:"images/characters/dasha.png",          emoji:"👩🏻", charisma:5,  confidence:50, stamina:6, problem:"Начала сходить с ума"},
+ {name:"Даша Экзотика",  image:"images/characters/dasha-ekzotika.png", emoji:"👩🏼‍🦰", charisma:6,  confidence:45, stamina:5, problem:"Расхотела играть"},
+ {name:"Алла",           image:"images/characters/alla.png",           emoji:"👩🏻‍🦰", charisma:6,  confidence:30, stamina:6, problem:"Начала загоняться"},
+ {name:"Катя",           image:"images/characters/katya.png",          emoji:"👩🏻", charisma:7,  confidence:20, stamina:6, problem:"Потеряла мотивацию"},
+ {name:"Оля",            image:"images/characters/olya.png",           emoji:"👩🏽", charisma:6,  confidence:30, stamina:6, problem:"Ударилась головой о потолок"},
+ {name:"Вика",           image:"images/characters/vika.png",           emoji:"👩🏼", charisma:10, confidence:5,  stamina:3, problem:"Закатила глаза слишком сильно"}
 ];
+
+/* Название стата, ключ в данных, максимум для полоски */
 const statNames = [
- ["charisma","ХАРИЗМА"],
- ["intellect","ИНТЕЛЛЕКТ"],
- ["absurdity","АБСУРДНОСТЬ"],
- ["sarcasm","САРКАЗМ"],
- ["chemistry","СЫГРАННОСТЬ"]
+ ["charisma",   "ХАРИЗМА",       10],
+ ["confidence", "УВЕРЕННОСТЬ",   50],
+ ["stamina",    "ВЫНОСЛИВОСТЬ",  10]
 ];
 /* ==================================
   ХЕЛПЕРЫ ДЛЯ КАРТИНОК
 ================================== */
 function avatarHTML(character) {
- return `<img src="character.image"alt="{character.name}" data-emoji="${character.emoji}" onerror="avatarError(this)">`;
+ return `<img src="${character.image}" alt="${character.name}" data-emoji="${character.emoji}" onerror="avatarError(this)">`;
 }
 function avatarError(img) {
  const fallback = document.createElement("span");
@@ -949,103 +947,31 @@ function avatarError(img) {
  img.replaceWith(fallback);
 }
 /* ==================================
-  ЗВУКИ (Web Audio API — без файлов)
+  БАЛАНС
 ================================== */
-let audioCtx = null;
-let soundEnabled = true;
-
-function getAudioCtx() {
- if (!audioCtx) {
-   try {
-     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-   } catch (e) {
-     return null;
-   }
- }
- if (audioCtx.state === "suspended") {
-   audioCtx.resume();
- }
- return audioCtx;
-}
-
-function playTone(freq, duration, type = "sine", volume = 0.12, delay = 0) {
- if (!soundEnabled) return;
- const ctx = getAudioCtx();
- if (!ctx) return;
- const t0 = ctx.currentTime + delay;
- const osc = ctx.createOscillator();
- const gain = ctx.createGain();
- osc.type = type;
- osc.frequency.setValueAtTime(freq, t0);
- gain.gain.setValueAtTime(0.0001, t0);
- gain.gain.linearRampToValueAtTime(volume, t0 + 0.008);
- gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
- osc.connect(gain);
- gain.connect(ctx.destination);
- osc.start(t0);
- osc.stop(t0 + duration + 0.02);
-}
-
-function playClick() {
- playTone(550, 0.045, "square", 0.045);
-}
-function playLifeLoss() {
- playTone(440, 0.10, "sawtooth", 0.12, 0);
- playTone(330, 0.10, "sawtooth", 0.12, 0.10);
- playTone(220, 0.18, "sawtooth", 0.12, 0.22);
-}
-function playPerform() {
- playTone(650, 0.06, "triangle", 0.08, 0);
- playTone(900, 0.10, "triangle", 0.08, 0.05);
-}
-function playIdeaCatch() {
- playTone(880, 0.08, "triangle", 0.10, 0);
- playTone(1174.66, 0.12, "triangle", 0.10, 0.07);
- playTone(1567.98, 0.15, "triangle", 0.08, 0.14);
-}
-function playHelpSolved() {
- playTone(660, 0.08, "sine", 0.10, 0);
- playTone(880, 0.12, "sine", 0.10, 0.07);
-}
-function playVictory() {
- // Торжественная фанфара C-dur
- playTone(523.25, 0.18, "triangle", 0.16, 0);      // C5
- playTone(659.25, 0.18, "triangle", 0.16, 0.10);    // E5
- playTone(783.99, 0.18, "triangle", 0.16, 0.20);    // G5
- playTone(1046.50, 0.35, "triangle", 0.16, 0.30);   // C6
- // Финальный аккорд
- playTone(523.25, 0.60, "triangle", 0.13, 0.60);
- playTone(659.25, 0.60, "triangle", 0.13, 0.60);
- playTone(783.99, 0.60, "triangle", 0.13, 0.60);
- playTone(1046.50, 0.60, "triangle", 0.13, 0.60);
-}
-function playDefeat() {
- // Небольшая задержка, чтобы не наложиться на звук потери жизни
- const d = 0.35;
- playTone(392, 0.25, "sawtooth", 0.14, d);           // G4
- playTone(349.23, 0.25, "sawtooth", 0.14, d + 0.20); // F4
- playTone(293.66, 0.35, "sawtooth", 0.14, d + 0.40); // D4
- playTone(196, 0.90, "sawtooth", 0.13, d + 0.65);    // G3
-}
-
-function toggleSound() {
- soundEnabled = !soundEnabled;
- const btn = document.getElementById("soundToggle");
- btn.textContent = soundEnabled ? "🔊" : "🔇";
- btn.classList.toggle("muted", !soundEnabled);
-}
-/* ==================================
-  КОНСТАНТЫ БАЛАНСА
-================================== */
-const GAME_DURATION = 120;
-const PERFORM_ENERGY_COST = 8;
-const PROBLEM_TIMEOUT = 20000;
-const MAX_MISSED = 3;
+const GAME_DURATION = 120;            // 2 минуты
+const PROBLEM_TIMEOUT = 20000;        // 20 секунд на помощь коллеге
+const MAX_MISSED = 3;                 // 3 пропущенные идеи / 3 брошенные проблемы
 const MOOD_DECAY = 0.35;
 const IDEA_INTERVAL_MIN = 18000;
 const IDEA_INTERVAL_MAX = 30000;
 const PROBLEM_INTERVAL_MIN = 24000;
 const PROBLEM_INTERVAL_MAX = 40000;
+
+/* Формулы (в одном месте, чтобы легко крутить):
+   gain   = 0.5 + charisma*0.18 + confidence*0.010
+   cost   = 12 - stamina*0.6
+   idea   = 0.75 + charisma*0.10
+*/
+function performanceGain() {
+ return 0.5 + player.charisma * 0.18 + confidence * 0.010;
+}
+function performanceCost() {
+ return 12 - player.stamina * 0.6;
+}
+function ideaBonus() {
+ return 0.75 + player.charisma * 0.10;
+}
 /* ==================================
   СОСТОЯНИЕ ИГРЫ
 ================================== */
@@ -1153,13 +1079,18 @@ function renderCharacterCards() {
    card.className = "character-card" +
      (index === selectedCharacter ? " selected" : "");
    let statsHTML = "";
-   statNames.forEach(([key,title]) => {
+   statNames.forEach(([key,title,maxVal]) => {
+     const val = character[key];
+     const filled = Math.round(val / maxVal * 10);
      statsHTML += `
        <div class="stat">
-         <div class="stat-name">${title}</div>
+         <div class="stat-name">
+           <span>${title}</span>
+           <span class="stat-value">${val}</span>
+         </div>
          <div class="stat-bar">
            ${Array.from({length:10},(_,i) =>
-             `<div class="stat-segment ${i < character[key] ? "filled" : ""}"></div>`
+             `<div class="stat-segment ${i < filled ? "filled" : ""}"></div>`
            ).join("")}
          </div>
        </div>
@@ -1171,7 +1102,6 @@ function renderCharacterCards() {
      ${statsHTML}
    `;
    card.onclick = () => {
-     playClick();
      selectedCharacter = index;
      renderCharacterCards();
    };
@@ -1202,7 +1132,7 @@ function startGame() {
    problemStartedAt:null
  }));
  energy = 100;
- confidence = 0;
+ confidence = player.confidence;   // стартовая уверенность из стата
  audienceMood = 30;
  playerX = 50;
  playerY = 58;
@@ -1325,7 +1255,6 @@ function createIdea() {
        missedIdeas++;
        updateTeamEvents();
        renderLives();
-       playLifeLoss();
        if (missedIdeas >= MAX_MISSED) {
          finishGame(false, "missed_ideas");
          return;
@@ -1343,9 +1272,8 @@ function catchIdea(index) {
  clearTimeout(ideaExpiryTimer);
  member.event = null;
  member.eventId = null;
- const bonus = 0.75 + player.chemistry * 0.2;
+ const bonus = ideaBonus();
  audienceMood = Math.min(100,audienceMood + bonus);
- playIdeaCatch();
  setMessage(
    member.name + " поделился идеей! Команда придумала общую шутку."
  );
@@ -1400,7 +1328,6 @@ function solveProblem(index) {
  member.eventId = null;
  member.eventStarted = false;
  member.problemStartedAt = null;
- playHelpSolved();
  setMessage(
    "Ты помог " + member.name + ". Он возвращается в игру!"
  );
@@ -1551,16 +1478,14 @@ function perform() {
    setMessage("Закончилась энергия. Нужно отдохнуть!");
    return;
  }
- const increase =
-   0.5 +
-   player.charisma * 0.22 +
-   confidence * 0.012;
+ const increase = performanceGain();
+ const cost = performanceCost();
  audienceMood = Math.min(100,audienceMood + increase);
- energy = Math.max(0,energy - PERFORM_ENERGY_COST);
- playPerform();
+ energy = Math.max(0,energy - cost);
  setMessage(
    "Ты выступил! Счастье аудитории +" +
-   increase.toFixed(1) + "%."
+   increase.toFixed(1) + "%, энергия −" +
+   cost.toFixed(1) + "."
  );
  updateInterface();
  checkGameEnd();
@@ -1621,7 +1546,6 @@ function gameTick() {
    return;
  }
 
- // Проверка брошенных проблем
  let brokeByProblems = false;
  team.forEach(member => {
    if (brokeByProblems) return;
@@ -1634,7 +1558,6 @@ function gameTick() {
      ignoredProblems++;
      updateTeamEvents();
      renderLives();
-     playLifeLoss();
      if (ignoredProblems >= MAX_MISSED) {
        brokeByProblems = true;
        finishGame(false, "ignored_problems");
@@ -1713,13 +1636,11 @@ function finishGame(victory, reason) {
  const endTitle = document.getElementById("endTitle");
  const endDescription = document.getElementById("endDescription");
  if (victory) {
-   playVictory();
    endEmoji.textContent = "🏆";
    endTitle.textContent = "ПОБЕДА!";
    endDescription.textContent =
      "Ты покорил публику! Труппа Импровс сорвала овации.";
  } else {
-   playDefeat();
    endEmoji.textContent = "🍅";
    endTitle.textContent = "ПОРАЖЕНИЕ";
    switch (reason) {
@@ -1770,19 +1691,9 @@ function confirmExit() {
  }
 }
 /* ==================================
-  ГЛОБАЛЬНЫЙ ЗВУК КЛИКОВ
-  Ловит все кнопки: меню, карту, команду, подсказки, мьют.
-  Не срабатывает на div-карточки — у них свой playClick().
-================================== */
-document.addEventListener("click", (e) => {
- const btn = e.target.closest("button");
- if (btn) playClick();
-});
-/* ==================================
   ЗАПУСК
 ================================== */
 renderCharacterCards();
 </script>
 </body>
 </html>
-
